@@ -1,28 +1,39 @@
-# PROFILE.md: settings
+# PROFILE.md: pengaturan
 
 ```yaml
-data_root: <absolute path to the data repo on the VPS>
-timezone: Asia/Jakarta
-content_language: id          # language of scripts and captions
-notify_language: id           # language of Telegram messages
+data_root: <path absolut repo data di VPS>
+timezone: <mis. Asia/Jakarta>
+content_language: <mis. id>   # bahasa naskah dan caption
+notify_language: <mis. id>    # bahasa pesan Telegram
 
-platforms:                    # remove a line to stop posting there
-  tiktok:    { tebar_account_id: <id>, per_week: 5, post_time: "19:00", draft: false }   # draft: true sends to the TikTok app instead of posting
-  instagram: { tebar_account_id: <id>, per_week: 5, post_time: "19:00" }   # Business/Creator account required
-  linkedin:  { tebar_account_id: <id>, per_week: 3, post_time: "08:00" }
-  x:         { tebar_account_id: <id>, per_week: 5, post_time: "12:00" }   # paid per post from Tebar balance
+posting_tool: <tebar | postiz | buffer>   # adapter di crew/tools/posting-<tool>.md
+posting_api_base: <hanya untuk tool self-host, mis. https://postiz.example.com/api/public/v1>
 
-pieces_per_day: 1             # how many new briefs WF1 starts per run
-bank_min_ideas: 10            # Planner refills content-bank.md below this
+platforms:                    # hapus satu baris untuk berhenti posting di sana; account_id dari operasi accounts di adapter
+  tiktok:    { account_id: <id>, per_week: 5, post_time: "19:00", draft: false }   # draft: true mengirim ke aplikasi TikTok sebagai draf, bukan langsung posting
+  instagram: { account_id: <id>, per_week: 5, post_time: "19:00" }
+  linkedin:  { account_id: <id>, per_week: 3, post_time: "10:00" }
+  x:         { account_id: <id>, per_week: 5, post_time: "12:00" }
 
-elevenlabs:
+pieces_per_day: 1             # berapa brief baru yang dimulai WF1 per run
+bank_min_ideas: 10            # Planner mengisi ulang content-bank.md jika di bawah angka ini
+
+voice_tool: <elevenlabs>      # adapter di crew/tools/voice-<tool>.md
+voice:
   voice_id: <voice id>
-  model_id: eleven_multilingual_v2
-  monthly_char_budget: <e.g. 100000>
+  model_id: <mis. eleven_multilingual_v2>
+  monthly_char_budget: <mis. 100000>
 
-analytics_spreadsheet_id: <Google Sheet id with a tab named Snapshots; see CREW.md "Analytics sheet">
-drive_root_folder_id: <Google Drive folder id; media lives under produksi/<id>/ here>
+analytics_spreadsheet_id: <id Google Sheet dengan tab bernama Snapshots; lihat CREW.md "Sheet analitik">
+drive_root_folder_id: <id folder Google Drive; media disimpan di produksi/<id>/ di sini>
 
-research_sources:             # Planner starts here
-  - <site or feed URL>
+schedules:                    # jadwal trigger workflow, dalam timezone di atas; ubah sesuai ritmemu
+  wf1_produksi:  { cron: "0 6 * * *",   aktif: true }   # harian 06:00
+  wf2_publikasi: { cron: "0 15 * * *",  aktif: true }   # harian 15:00; minimal 3 jam sebelum post_time paling awal
+  wf3_analisis:  { cron: "0 7 * * 1",   aktif: true }   # Senin 07:00
+  wf4_snapshot:  { cron: "0 */6 * * *", aktif: true }   # tiap 6 jam
+  # workflow opsional atau buatan sendiri: tambahkan baris di sini (lihat workflows/opsional.md dan workflows/_template.md)
+
+research_sources:             # titik awal riset Planner; sumber primer untuk niche-mu
+  - <URL situs atau feed>
 ```

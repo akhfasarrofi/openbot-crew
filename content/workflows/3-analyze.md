@@ -1,10 +1,12 @@
-# WF3 Analyze (weekly)
+# WF3 Analisis (mingguan)
 
-Pipeline health report, then metrics → one insight + new ideas. Closes the loop: Planner reads `insights.md` and the new bank rows on its next run.
+Laporan kesehatan alur produksi, lalu metrik → satu insight + ide baru. Menutup loop: Planner membaca `insights.md` dan baris bank baru di run berikutnya.
 
-| # | node | config |
+| # | node | konfigurasi |
 |---|---|---|
-| 1 | Trigger: schedule | every Monday 07:00 |
-| 2 | Agent: Analyst | message: `Run PIPELINE, then your steps for the last 14 days.` |
+| 1 | Trigger: jadwal | `PROFILE.md` → `schedules.wf3_analisis` (dalam `timezone`) |
+| 2 | Agent: Analyst | pesan: `Jalankan PIPELINE, lalu langkahmu untuk 14 hari terakhir.` |
 
-No gate: the Analyst writes only `pipeline-report.md`, `insights.md`, and new `idea` rows, and both pass through G1/G2 before anything goes public.
+Aturan jadwal: seminggu sekali, setelah minggu sebelumnya penuh (Senin pagi cocok), karena laporan membandingkan minggu ini dengan minggu lalu.
+
+Tanpa gate: Analyst hanya menulis `pipeline-report.md`, `insights.md`, dan baris `idea` baru, dan semuanya tetap melewati G1/G2 sebelum ada yang tayang.

@@ -1,17 +1,19 @@
-# WF1 Produce (daily)
+# WF1 Produksi (harian)
 
-Idea → brief → script → gate G1 → voice-over. Ends with the owner producing the video.
+Ide → brief → naskah → gate G1 → voice-over. Berakhir dengan owner memproduksi video.
 
-| # | node | config |
+| # | node | konfigurasi |
 |---|---|---|
-| 1 | Trigger: schedule | every day 06:00 (`timezone` from PROFILE.md) |
-| 2 | Agent: Planner | message: `Run your steps.` |
-| 3 | Agent: Writer | message: `Run your steps for STATUS briefed.` Pass Planner's reply as context. |
-| 4 | Approval: G1 | show Writer's reply. Approve → node 5. Deny → node 6. |
-| 5 | Agent: Voice | message: `Write approved to STATUS for <ids>, then run your steps.` |
-| 6 | Agent: Writer | message: `Owner denied <ids> at G1 with reason: <deny note>. Write rejected to STATUS and REJECTION.md (first line gate: G1, then the reason), then commit.` |
+| 1 | Trigger: jadwal | `PROFILE.md` → `schedules.wf1_produksi` (dalam `timezone`) |
+| 2 | Agent: Planner | pesan: `Jalankan langkahmu.` |
+| 3 | Agent: Writer | pesan: `Jalankan langkahmu untuk STATUS briefed.` Teruskan balasan Planner sebagai konteks. |
+| 4 | Approval: G1 | tampilkan balasan Writer. Approve → node 5. Deny → node 6. |
+| 5 | Agent: Voice | pesan: `Tulis approved ke STATUS untuk <ids>, lalu jalankan langkahmu.` |
+| 6 | Agent: Writer | pesan: `Owner menolak <ids> di G1 dengan alasan: <catatan deny>. Tulis rejected ke STATUS dan REJECTION.md (baris pertama gate: G1, lalu alasannya), lalu commit.` |
 
-Notes:
-- If the approval step can approve per item, use it per <id>; otherwise one card covers the whole run, so keep `pieces_per_day: 1` at first.
-- Re-running a rejected idea: the owner sets its bank row back to `idea` (Planner picks it again and carries the old REJECTION.md reason into the new brief).
-- Node names follow the OpenBot Workflows canvas as seen on openbot.run; match them to the labels in your installed version.
+Aturan jadwal: jalankan sebelum WF2 di hari yang sama, supaya naskah yang disetujui hari ini bisa masuk produksi.
+
+Catatan:
+- Jika node approval bisa menyetujui per item, pakai per <id>; jika tidak, satu kartu mencakup seluruh run, jadi pakai `pieces_per_day: 1` dulu.
+- Menjalankan ulang ide yang ditolak: owner mengembalikan baris bank-nya ke `idea` (Planner memilihnya lagi dan membawa alasan REJECTION.md lama ke brief baru).
+- Nama node mengikuti kanvas Workflows OpenBot seperti di openbot.run; sesuaikan dengan label di versi yang terpasang.

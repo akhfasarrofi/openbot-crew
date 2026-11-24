@@ -1,7 +1,6 @@
 # X
 
-- Asset: `final.mp4` attached.
-- Text: max 280 characters, including spaces. One sharp claim or question from the hook.
-- Hashtags: 0–1.
-- Links: leave them out. Tebar charges Rp400 per post and Rp4.000 when the post contains a link.
-- Cost: owner keeps Tebar balance above `per_week` × Rp400. A failed post is refunded; Publisher reports it as failed.
+- Aset: `final.mp4` dilampirkan.
+- Teks: maksimal 280 karakter, termasuk spasi. Satu klaim atau pertanyaan tajam dari hook.
+- Hashtag: 0–1.
+- Link: jangan dipakai kecuali link sumber memang intinya; link menurunkan jangkauan, dan sebagian posting tool menagih lebih untuk link (lihat catatan biaya di adapter).

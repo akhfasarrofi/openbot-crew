@@ -1,10 +1,10 @@
 # TikTok
 
-- Asset: `final.mp4`, vertical 9:16. Tebar limit: 10 minutes.
-- Caption: 1–2 lines, max 150 characters before hashtags. Restate the hook as a question or promise.
-- Hashtags: 3–5, niche first, then one broad tag.
-- On-screen hook: same text as `## Hook` in `script.md`, visible in the first 2 seconds.
-- On-screen text: carries the message for sound-off viewers (from the Shot list).
-- CTA: one action only (follow for the series, or comment a keyword). Promise a "part 2" only when part 2 is already a row in `content-bank.md`.
-- Tebar: video post. Option to send as a draft to the TikTok app; use it when `PROFILE.md` has `tiktok.draft: true`.
-- Limits to verify against the platform: caption max 4000 characters.
+- Aset: `final.mp4`, vertikal 9:16.
+- Caption: 1–2 baris, maksimal 150 karakter sebelum hashtag. Ulangi hook sebagai pertanyaan atau janji.
+- Hashtag: 3–5, niche dulu, lalu satu tag umum.
+- Hook di layar: teks yang sama dengan `## Hook` di `script.md`, terlihat di 2 detik pertama.
+- Teks layar: membawa pesan untuk penonton tanpa suara (dari Shot list).
+- CTA: satu aksi saja (follow untuk seri ini, atau komentar satu kata kunci). Janjikan "part 2" hanya jika part 2 sudah ada sebagai baris di `content-bank.md`.
+- Draf: jika `PROFILE.md` berisi `tiktok.draft: true`, kirim ke aplikasi TikTok sebagai draf (adapter: flag draft di create_post).
+- Batas yang perlu dicek ke platform: caption maksimal 4000 karakter.

@@ -1,8 +1,8 @@
 # LinkedIn
 
-- Account: personal profile (Tebar supports personal only).
-- Asset: `final.mp4` (Tebar: MP4 up to 30 minutes, 500 MB) plus a long text post.
-- Text: 120–250 words. Line 1 is the hook, max 150 characters (shows before "see more"). Short paragraphs of 1–2 sentences. End with one question for comments.
-- Tone: more professional than TikTok. Same claims and sources as `script.md`.
-- Hashtags: 0–3 at the end.
-- Links: put the source link in the text only when it adds value; the post max is 3000 characters.
+- Akun: profil personal atau Page, sesuai yang didukung posting tool (lihat adapter).
+- Aset: `final.mp4` ditambah postingan teks panjang.
+- Teks: 120–250 kata. Baris 1 adalah hook, maksimal 150 karakter (tampil sebelum "lihat selengkapnya"). Paragraf pendek 1–2 kalimat. Tutup dengan satu pertanyaan untuk komentar.
+- Nada: lebih profesional daripada TikTok. Klaim dan sumber sama dengan `script.md`.
+- Hashtag: 0–3 di akhir.
+- Link: taruh link sumber di teks hanya jika menambah nilai; postingan maksimal 3000 karakter.

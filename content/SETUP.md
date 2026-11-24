@@ -41,13 +41,27 @@ Selesai jika owner menyetujui secara eksplisit. Ada permintaan perubahan → kem
 Selesai jika `grep -rn "<" crew content-bank.md` hanya menemukan field yang ditandai owner "nanti", dan commit sudah di-push.
 
 ### 4. Pasang skill
-Skill per agent tercantum di header setiap `agents/*.md`. Berjalan di server OpenBot → clone https://github.com/coreyhaines31/marketingskills dan salin folder skill itu ke folder skill lokal OpenBot. Di tempat lain → tulis perintah persisnya di checklist (langkah 5).
+Pasang skill dari https://github.com/coreyhaines31/marketingskills langsung lewat installer, tanpa clone repo, hanya skill yang dipakai agent:
 
-Selesai jika setiap folder skill yang tercantum sudah ada di server, atau perintahnya sudah ada di checklist.
+| agent | skill |
+|---|---|
+| Planner | `content-strategy`, `customer-research`, `marketing-ideas` |
+| Writer | `social`, `copywriting`, `copy-editing` |
+| Voice | — |
+| Publisher | `social` |
+| Analyst | `analytics`, `marketing-loops` |
+
+1. Berjalan di server OpenBot → pasang gabungannya sekali:
+   `npx skills add coreyhaines31/marketingskills --skill content-strategy customer-research marketing-ideas social copywriting copy-editing analytics marketing-loops`
+   lalu pastikan kedelapan skill muncul di OpenBot (Settings → Skills → Local skills). Jika installer tidak menaruhnya di folder skill OpenBot, pasang lewat Settings → Skills di OpenBot.
+2. Di tempat lain → tulis perintah di atas di checklist (langkah 5).
+3. Hubungkan skill ke agent sesuai tabel; agent tanpa skill di tabel tidak diberi skill.
+
+Selesai jika setiap agent punya persis skill di tabel, atau perintah dan tabelnya sudah ada di checklist.
 
 ### 5. Checklist serah terima
 Tulis `SETUP-CHECKLIST.md` di repo data berisi langkah yang hanya bisa dikerjakan owner, masing-masing dengan nilai atau blok persis yang harus ditempel:
-1. Buat 5 agent OpenBot dari `agents/*.md`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path repo data di server. Pasang skill-nya.
+1. Buat 5 agent OpenBot dari `agents/*.md`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path repo data di server. Hubungkan skill sesuai tabel di langkah 4.
 2. Isi kunci di form kunci OpenBot: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Voice.
 3. Connect Google Drive dan Google Sheets di Composio, lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`.
 4. Hubungkan Telegram ke OpenBot.

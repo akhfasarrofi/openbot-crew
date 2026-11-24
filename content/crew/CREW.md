@@ -10,15 +10,16 @@ All work lives in `<DATA>`, a private git repo on the VPS (its path is set in `c
 <DATA>/
   crew/                 filled copies of CREW, CREATOR, PROFILE, platforms/
   content-bank.md       idea table (Planner + Analyst append, Planner picks)
+  scripts-batch-*.md    owner's ready scripts, referenced by the bank's `script` column
   published.md          one row per live post (Publisher)
   insights.md           weekly insight log (Analyst)
   produksi/<id>/        one folder per piece; <id> = YYYY-MM-DD-<slug>
     STATUS              one word, the current status
     brief.md            Planner
     script.md           Writer
-    vo.mp3              Voice
+    vo.json             Voice: Drive file id + link of vo.mp3, characters, duration
     timestamps.json     Voice
-    final.mp4           owner (or final.url holding a public link)
+    final.json          Publisher: Drive file id of final.mp4, how it arrived
     captions.md         Publisher
     tebar.json          Publisher: Tebar media id + post ids per platform
     REJECTION.md        agent running a Deny node: the owner's reason
@@ -33,8 +34,8 @@ All work lives in `<DATA>`, a private git repo on the VPS (its path is set in `c
 | `briefed` | Planner | `brief.md` written, idea row in bank marked `in-progress` |
 | `scripted` | Writer | `script.md` written, waiting for gate G1 |
 | `approved` | workflow, G1 Approve | owner approved the script |
-| `voiced` | Voice | `vo.mp3` + `timestamps.json` exist, owner notified to produce video |
-| `final` | Publisher | `final.mp4` or `final.url` found |
+| `voiced` | Voice | `vo.mp3` in Drive, `vo.json` + `timestamps.json` committed, owner notified to produce video |
+| `final` | Publisher | `final.mp4` in Drive, `final.json` committed |
 | `captioned` | Publisher | `captions.md` written, waiting for gate G2 |
 | `scheduled` | Publisher | G2 approved, every platform post created in Tebar |
 | `published` | Publisher | Tebar confirmed every post live, row added to `published.md` |
@@ -67,6 +68,9 @@ target_seconds: <30-60>
 
 ## Sources
 - <claim> — <primary URL>
+
+## Caption draft
+<optional: caption carried over from a ready script; Publisher starts from it>
 ```
 
 Word budget for `## VO`: `target_seconds × 2.3` words (about 140 words/minute), ±10%.
@@ -79,14 +83,24 @@ One file, one writing agent. Read anything; write only your own files.
 |---|---|
 | `brief.md`, `content-bank.md` (status column, new rows) | Planner |
 | `script.md` | Writer |
-| `vo.mp3`, `timestamps.json`, `produksi/voice-usage.md` | Voice |
-| `captions.md`, `tebar.json`, `published.md` | Publisher |
+| `vo.json`, `timestamps.json`, `produksi/voice-usage.md` | Voice |
+| `final.json`, `captions.md`, `tebar.json`, `published.md` | Publisher |
 | `insights.md`, `content-bank.md` (new rows only) | Analyst |
-| `final.mp4` / `final.url`, all of `crew/` | owner |
+| all of `crew/`, `scripts-batch-*.md` | owner |
+
+## Media storage
+
+Media (audio, video, images) lives only in Google Drive, accessed through the Composio Google Drive tools installed in OpenBot. Text files stay in git.
+
+- Drive layout: `<drive_root>/produksi/<id>/vo.mp3` and `<drive_root>/produksi/<id>/final.mp4` (`drive_root_folder_id` in `PROFILE.md`). Create the `<id>` folder with `GOOGLEDRIVE_CREATE_FOLDER` when missing; find folders and files with `GOOGLEDRIVE_FIND_FILE`.
+- Upload: files up to 5 MB with `GOOGLEDRIVE_UPLOAD_FILE`, larger ones with `GOOGLEDRIVE_RESUMABLE_UPLOAD`, a file at a public HTTPS URL with `GOOGLEDRIVE_UPLOAD_FROM_URL`. Pass the folder id explicitly: an invalid id silently lands the file in Drive root, so check the parent of the returned file.
+- Transit: when bytes must pass through the VPS (ElevenLabs response, Telegram attachment, Tebar upload), write them to one file under `$(mktemp -d)` and delete that directory in the same step, right after the upload succeeds or fails. Hard guardrail: media never stays in `<DATA>` or on disk after the step ends. Each step's completion criterion includes "temp directory deleted".
+- Sharing: files stay private. Publisher opens "anyone with the link" on `final.mp4` only for Tebar's fetch, then removes that permission.
+- Record every Drive file id in the owning agent's json file; other agents look media up by that id.
 
 ## Git
 
-After each finished step: `git add` the files you own, commit `<agent>: <id> <status>`, push. Media stays out of git through `.gitignore` (`*.mp3`, `*.mp4`, `*.wav`, `raw/`). If push fails, pull with rebase once, then retry; if it fails again, report the error to the owner and stop.
+After each finished step: `git add` the files you own, commit `<agent>: <id> <status>`, push. `.gitignore` (`*.mp3`, `*.mp4`, `*.wav`, `*.mov`, `raw/`) is a safety net behind the media storage rule. If push fails, pull with rebase once, then retry; if it fails again, report the error to the owner and stop.
 
 ## Secrets
 

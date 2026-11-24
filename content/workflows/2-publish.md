@@ -1,6 +1,6 @@
 # WF2 Publish (daily)
 
-Final video → captions → gate G2 → Tebar schedule. Video intake happens outside the workflow: the owner sends `final.mp4` or a link to Publisher in Telegram chat (INTAKE moves it to Drive), or drops it straight into the Drive folder `produksi/<id>/` (FIND picks it up).
+Final video → captions → gate G2 → schedule with the posting tool. Video intake happens outside the workflow: the owner sends `final.mp4` or a link to Publisher in Telegram chat (INTAKE moves it to Drive), or drops it straight into the Drive folder `produksi/<id>/` (FIND picks it up).
 
 | # | node | config |
 |---|---|---|

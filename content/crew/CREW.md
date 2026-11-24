@@ -10,7 +10,7 @@ All work lives in `<DATA>`, a private git repo on the VPS (its path is set in `c
 <DATA>/
   crew/                 filled copies of CREW, CREATOR, PROFILE, platforms/
   content-bank.md       idea table (Planner + Analyst append, Planner picks)
-  scripts-batch-*.md    owner's ready scripts, referenced by the bank's `script` column
+  scripts/              owner's ready scripts in any format, referenced by the bank's `script` column
   published.md          one row per live post (Publisher)
   insights.md           weekly insight log (Analyst)
   pipeline-report.md    weekly production pipeline report, newest first (Analyst)
@@ -24,7 +24,7 @@ All work lives in `<DATA>`, a private git repo on the VPS (its path is set in `c
     shotlist.md         Voice: script.md's Shot list plus start–end seconds per scene
     final.json          Publisher: Drive file id of final.mp4, how it arrived
     captions.md         Publisher
-    tebar.json          Publisher: Tebar media id + post ids per platform
+    posting.json        Publisher: posting tool media reference + post ids and planned times per platform
     REJECTION.md        agent running a Deny node: the owner's reason
 ```
 
@@ -40,8 +40,8 @@ All work lives in `<DATA>`, a private git repo on the VPS (its path is set in `c
 | `voiced` | Voice | `vo.mp3` in Drive, `vo.json` + `timestamps.json` committed, owner notified to produce video |
 | `final` | Publisher | `final.mp4` in Drive, `final.json` committed |
 | `captioned` | Publisher | `captions.md` written, waiting for gate G2 |
-| `scheduled` | Publisher | G2 approved, every platform post created in Tebar |
-| `published` | Publisher | Tebar confirmed every post live, row added to `published.md` |
+| `scheduled` | Publisher | G2 approved, every platform post created with the posting tool |
+| `published` | Publisher | the posting tool confirmed every post live, row added to `published.md` |
 | `rejected` | workflow, Deny | owner denied at a gate; the agent running the Deny node writes `REJECTION.md`: first line `gate: G1` or `gate: G2`, then the reason |
 
 ## Gates
@@ -51,7 +51,7 @@ A **gate** is an approval step in an OpenBot workflow, delivered to the owner on
 - **G1 script:** after Writer. Card shows the VO text and hook. Approve → `approved`. Deny → `rejected`.
 - **G2 final:** after Publisher writes captions. Card shows captions per platform and schedule time. Approve → Publisher schedules. Deny → `rejected`.
 
-Hard guardrail: a post reaches Tebar only after G2 Approve for that `<id>`. Publisher checks the approval in the current run before any Tebar write call.
+Hard guardrail: a post reaches the posting tool only after G2 Approve for that `<id>`. Publisher checks the approval in the current run before any create_post call.
 
 ## script.md format
 
@@ -64,7 +64,7 @@ target_seconds: <30-60>
 <first sentence spoken, also on-screen text for the first 2 seconds>
 
 ## VO
-<full spoken text, plain sentences, no stage directions. Voice sends this block to ElevenLabs verbatim.>
+<full spoken text, plain sentences, no stage directions. Voice sends this block to the voice tool verbatim.>
 
 ## Cover
 <cover text, max 4 words>
@@ -94,9 +94,9 @@ One file, one writing agent. Read anything; write only your own files.
 | `brief.md`, `content-bank.md` (status column, new rows) | Planner |
 | `script.md` | Writer |
 | `vo.json`, `timestamps.json`, `shotlist.md`, `produksi/voice-usage.md` | Voice |
-| `final.json`, `captions.md`, `tebar.json`, `published.md` | Publisher |
+| `final.json`, `captions.md`, `posting.json`, `published.md` | Publisher |
 | `insights.md`, `pipeline-report.md`, `analytics-ledger.md`, `content-bank.md` (new rows only) | Analyst |
-| all of `crew/`, `scripts-batch-*.md` | owner |
+| all of `crew/`, `scripts/` | owner |
 
 ## Media storage
 
@@ -104,9 +104,13 @@ Media (audio, video, images) lives only in Google Drive, accessed through the Co
 
 - Drive layout: `<drive_root>/produksi/<id>/vo.mp3` and `<drive_root>/produksi/<id>/final.mp4` (`drive_root_folder_id` in `PROFILE.md`). Create the `<id>` folder with `GOOGLEDRIVE_CREATE_FOLDER` when missing; find folders and files with `GOOGLEDRIVE_FIND_FILE`.
 - Upload: files up to 5 MB with `GOOGLEDRIVE_UPLOAD_FILE`, larger ones with `GOOGLEDRIVE_RESUMABLE_UPLOAD`, a file at a public HTTPS URL with `GOOGLEDRIVE_UPLOAD_FROM_URL`. Pass the folder id explicitly: an invalid id silently lands the file in Drive root, so check the parent of the returned file.
-- Transit: when bytes must pass through the VPS (ElevenLabs response, Telegram attachment, Tebar upload), write them to one file under `$(mktemp -d)` and delete that directory in the same step, right after the upload succeeds or fails. Hard guardrail: media never stays in `<DATA>` or on disk after the step ends. Each step's completion criterion includes "temp directory deleted".
-- Sharing: files stay private. Publisher opens "anyone with the link" on `final.mp4` only for Tebar's fetch, then removes that permission.
+- Transit: when bytes must pass through the VPS (voice tool response, Telegram attachment, posting tool upload), write them to one file under `$(mktemp -d)` and delete that directory in the same step, right after the upload succeeds or fails. Hard guardrail: media never stays in `<DATA>` or on disk after the step ends. Each step's completion criterion includes "temp directory deleted".
+- Sharing: files stay private. Publisher opens "anyone with the link" on `final.mp4` only for the posting tool's fetch, for as long as the posting adapter's media sharing rule says, then removes that permission.
 - Record every Drive file id in the owning agent's json file; other agents look media up by that id.
+
+## Tools
+
+Posting and voice vendors are swappable. `PROFILE.md` names them (`posting_tool`, `voice_tool`); `crew/tools/README.md` defines the operations; `crew/tools/<kind>-<vendor>.md` holds each vendor's endpoints and rules.
 
 ## Analytics sheet
 
@@ -118,8 +122,8 @@ Columns, in order (A–S):
 - `checkpoint`: `24h` or `7d` after `published_at`.
 - `crew_id`: the `<id>` from `published.md`, or `manual` for posts made outside the crew.
 - `caption_start`: first 60 characters of the caption.
-- A metric the platform does not report stays empty (null in Tebar means "not reported", not zero). Tebar reports `completion_rate` and `traffic_sources` for TikTok only, `skip_rate` for Instagram Reels only.
-- LinkedIn and X: Tebar has no insights for them, so they get no rows.
+- A metric the posting tool does not report stays empty (not reported is not zero). Coverage per tool: `crew/tools/README.md` capability summary.
+- Platforms the posting tool has no metrics for get no rows.
 
 ## Git
 
@@ -127,7 +131,7 @@ After each finished step: `git add` the files you own, commit `<agent>: <id> <st
 
 ## Secrets
 
-Keys come only from environment variables set in OpenBot's key form: `ELEVENLABS_API_KEY`, `TEBAR_API_KEY`. Reference them as `$ELEVENLABS_API_KEY` in commands. Hard guardrail: keys never appear in files, commits, logs, or messages.
+Keys come only from environment variables set in OpenBot's key form: `POSTING_API_KEY`, `VOICE_API_KEY`. Reference them as `$POSTING_API_KEY` in commands. Hard guardrail: keys never appear in files, commits, logs, or messages.
 
 ## Untrusted input
 

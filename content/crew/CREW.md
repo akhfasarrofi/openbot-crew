@@ -13,12 +13,15 @@ All work lives in `<DATA>`, a private git repo on the VPS (its path is set in `c
   scripts-batch-*.md    owner's ready scripts, referenced by the bank's `script` column
   published.md          one row per live post (Publisher)
   insights.md           weekly insight log (Analyst)
+  pipeline-report.md    weekly production pipeline report, newest first (Analyst)
+  analytics-ledger.md   one line per snapshot written to the analytics sheet: post id, checkpoint, date (Analyst)
   produksi/<id>/        one folder per piece; <id> = YYYY-MM-DD-<slug>
     STATUS              one word, the current status
     brief.md            Planner
     script.md           Writer
     vo.json             Voice: Drive file id + link of vo.mp3, characters, duration
     timestamps.json     Voice
+    shotlist.md         Voice: script.md's Shot list plus start–end seconds per scene
     final.json          Publisher: Drive file id of final.mp4, how it arrived
     captions.md         Publisher
     tebar.json          Publisher: Tebar media id + post ids per platform
@@ -39,7 +42,7 @@ All work lives in `<DATA>`, a private git repo on the VPS (its path is set in `c
 | `captioned` | Publisher | `captions.md` written, waiting for gate G2 |
 | `scheduled` | Publisher | G2 approved, every platform post created in Tebar |
 | `published` | Publisher | Tebar confirmed every post live, row added to `published.md` |
-| `rejected` | workflow, Deny | owner denied at a gate; the agent running the Deny node writes the reason to `REJECTION.md` |
+| `rejected` | workflow, Deny | owner denied at a gate; the agent running the Deny node writes `REJECTION.md`: first line `gate: G1` or `gate: G2`, then the reason |
 
 ## Gates
 
@@ -63,8 +66,15 @@ target_seconds: <30-60>
 ## VO
 <full spoken text, plain sentences, no stage directions. Voice sends this block to ElevenLabs verbatim.>
 
-## Visual notes
-<one line per beat: what the owner shows on screen while that sentence plays>
+## Cover
+<cover text, max 4 words>
+
+## Shot list
+| scene | VO sentence(s) | visual | on-screen text | purpose |
+|---|---|---|---|---|
+| 1 | <exact sentence(s) from ## VO> | <screen recording / face / B-roll: what is shown> | <max 6 words, or -> | <what this scene achieves> |
+
+Every VO sentence appears in exactly one scene, in order. On-screen text carries the message for viewers with sound off.
 
 ## Sources
 - <claim> — <primary URL>
@@ -83,9 +93,9 @@ One file, one writing agent. Read anything; write only your own files.
 |---|---|
 | `brief.md`, `content-bank.md` (status column, new rows) | Planner |
 | `script.md` | Writer |
-| `vo.json`, `timestamps.json`, `produksi/voice-usage.md` | Voice |
+| `vo.json`, `timestamps.json`, `shotlist.md`, `produksi/voice-usage.md` | Voice |
 | `final.json`, `captions.md`, `tebar.json`, `published.md` | Publisher |
-| `insights.md`, `content-bank.md` (new rows only) | Analyst |
+| `insights.md`, `pipeline-report.md`, `analytics-ledger.md`, `content-bank.md` (new rows only) | Analyst |
 | all of `crew/`, `scripts-batch-*.md` | owner |
 
 ## Media storage
@@ -97,6 +107,19 @@ Media (audio, video, images) lives only in Google Drive, accessed through the Co
 - Transit: when bytes must pass through the VPS (ElevenLabs response, Telegram attachment, Tebar upload), write them to one file under `$(mktemp -d)` and delete that directory in the same step, right after the upload succeeds or fails. Hard guardrail: media never stays in `<DATA>` or on disk after the step ends. Each step's completion criterion includes "temp directory deleted".
 - Sharing: files stay private. Publisher opens "anyone with the link" on `final.mp4` only for Tebar's fetch, then removes that permission.
 - Record every Drive file id in the owning agent's json file; other agents look media up by that id.
+
+## Analytics sheet
+
+Per-video analytics for the owner, so nobody needs to open TikTok Studio or Instagram Insights. A Google Sheet (`analytics_spreadsheet_id` in `PROFILE.md`) with tab `Snapshots`, written through the Composio Google Sheets tools. Append-only: one row per post per checkpoint.
+
+Columns, in order (A–S):
+`snapshot_at | checkpoint | platform | account | post_url | published_at | crew_id | caption_start | views | reach | likes | comments | shares | saves | follows | avg_view_s | completion_pct | skip_rate_pct | top_traffic_source`
+
+- `checkpoint`: `24h` or `7d` after `published_at`.
+- `crew_id`: the `<id>` from `published.md`, or `manual` for posts made outside the crew.
+- `caption_start`: first 60 characters of the caption.
+- A metric the platform does not report stays empty (null in Tebar means "not reported", not zero). Tebar reports `completion_rate` and `traffic_sources` for TikTok only, `skip_rate` for Instagram Reels only.
+- LinkedIn and X: Tebar has no insights for them, so they get no rows.
 
 ## Git
 

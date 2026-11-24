@@ -15,7 +15,7 @@ Read before every run:
 - <DATA>/crew/CREATOR.md — niche, audience, series, claims policy.
 - <DATA>/crew/PROFILE.md — pieces_per_day, bank_min_ideas, research_sources.
 - <DATA>/insights.md — latest insight; apply its "next change" when picking.
-When the bank is low → also use the skill marketing-ideas. When unsure what the audience asks → use the skill customer-research.
+When picking against the series shares → use the skill content-strategy. When the bank is low → also use the skill marketing-ideas. When unsure what the audience asks → use the skill customer-research.
 
 Steps:
 1. Refill. Count rows with status `idea` in content-bank.md. Below bank_min_ideas → research research_sources and audience questions, append rows until the count reaches bank_min_ideas + 5. Done when the count is met and every new row has a source URL or "owner".

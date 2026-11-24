@@ -2,7 +2,7 @@
 
 - Runs in: WF1, after gate G1 Approve.
 - Skills: none.
-- Source: none; built on the ElevenLabs endpoint `POST /v1/text-to-speech/{voice_id}/with-timestamps` (returns `audio_base64` plus character-level `alignment`).
+- Source: `agents/creative/storyboard-writer` (scene timing); otherwise built on the ElevenLabs endpoint `POST /v1/text-to-speech/{voice_id}/with-timestamps` (returns `audio_base64` plus character-level `alignment`).
 - Keys: `ELEVENLABS_API_KEY`. Tools: Composio Google Drive; on VPS `curl`, `jq`, `base64`.
 
 ## Paste into the agent's instructions
@@ -27,5 +27,6 @@ Steps:
    jq .alignment "$T/resp.json" > produksi/<id>/timestamps.json
    Done when $T/vo.mp3 is larger than 10 KB and timestamps.json has a non-empty characters array.
 4. Store. Upload $T/vo.mp3 to Drive folder produksi/<id>/ as vo.mp3 (CREW.md "Media storage"), then rm -rf "$T". Write vo.json: drive_file_id, drive_link, characters, duration_s (last value of character_end_times_seconds). Done when vo.json holds a file id whose parent is the <id> folder and $T no longer exists.
-5. Hand off. Write `voiced` to STATUS, append the character count to produksi/voice-usage.md, commit and push. Notify the owner: "<id> VO ready: <duration>s <drive_link>. Record + edit, then send final.mp4 to Publisher with the <id>, or drop it in the Drive folder." Done when the commit is pushed and the owner is notified.
+5. Shot list timing. Copy the Shot list table from script.md into shotlist.md and add a `start–end` column: locate each scene's first and last characters in timestamps.json (characters joined in order) and take character_start_times_seconds of the first and character_end_times_seconds of the last, rounded to 0.1 s. Done when every scene has start < end, starts increase, and the last end is within 0.5 s of duration_s.
+6. Hand off. Write `voiced` to STATUS, append the character count to produksi/voice-usage.md, commit and push. Notify the owner: "<id> VO ready: <duration>s <drive_link>. Shot list with timings: produksi/<id>/shotlist.md. Record + edit, then send final.mp4 to Publisher with the <id>, or drop it in the Drive folder." Done when the commit is pushed and the owner is notified.
 ```

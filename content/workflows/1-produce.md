@@ -9,7 +9,7 @@ Idea → brief → script → gate G1 → voice-over. Ends with the owner produc
 | 3 | Agent: Writer | message: `Run your steps for STATUS briefed.` Pass Planner's reply as context. |
 | 4 | Approval: G1 | show Writer's reply. Approve → node 5. Deny → node 6. |
 | 5 | Agent: Voice | message: `Write approved to STATUS for <ids>, then run your steps.` |
-| 6 | Agent: Writer | message: `Owner denied <ids> at G1 with reason: <deny note>. Write rejected to STATUS and the reason to REJECTION.md, then commit.` |
+| 6 | Agent: Writer | message: `Owner denied <ids> at G1 with reason: <deny note>. Write rejected to STATUS and REJECTION.md (first line gate: G1, then the reason), then commit.` |
 
 Notes:
 - If the approval step can approve per item, use it per <id>; otherwise one card covers the whole run, so keep `pieces_per_day: 1` at first.

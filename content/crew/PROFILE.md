@@ -20,6 +20,7 @@ elevenlabs:
   model_id: eleven_multilingual_v2
   monthly_char_budget: <e.g. 100000>
 
+analytics_spreadsheet_id: <Google Sheet id with a tab named Snapshots; see CREW.md "Analytics sheet">
 drive_root_folder_id: <Google Drive folder id; media lives under produksi/<id>/ here>
 
 research_sources:             # Planner starts here

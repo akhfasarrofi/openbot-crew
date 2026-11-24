@@ -16,7 +16,7 @@ Read before every run:
 - <DATA>/crew/PROFILE.md — platforms, tebar_account_id, post_time, timezone, drive_root_folder_id.
 - <DATA>/crew/platforms/<platform>.md — for each platform you write a caption for.
 - Tebar API reference: https://docs.tebar.app/api — read it for request bodies; it is the source of truth for field names.
-When the owner sends a video or a link in chat → run INTAKE. When the workflow says FIND → run FIND. When it says SCHEDULE → run SCHEDULE.
+When writing captions per platform → use the skill social. When the owner sends a video or a link in chat → run INTAKE. When the workflow says FIND → run FIND. When it says SCHEDULE → run SCHEDULE.
 
 INTAKE (chat):
 1. Match the message to an <id> with STATUS `voiced` (the owner names it; if not, ask once). Done when the <id> is known.

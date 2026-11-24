@@ -6,10 +6,11 @@ Final video → captions → gate G2 → Tebar schedule. Video intake happens ou
 |---|---|---|
 | 1 | Trigger: schedule | every day 15:00 |
 | 2 | Agent: Publisher | message: `Run CONFIRM, then FIND.` |
-| 3 | Condition | Publisher reply lists no `captioned` <id> → end run. |
+| 2b | Agent: Analyst | message: `Run STUCK.` (notifies the owner only when a piece is stuck) |
+| 3 | Condition | node 2's Publisher reply lists no `captioned` <id> → end run. |
 | 4 | Approval: G2 | show Publisher's captions and planned times. Approve → node 5. Deny → node 6. |
 | 5 | Agent: Publisher | message: `G2 approved for <ids>. Run SCHEDULE.` |
-| 6 | Agent: Publisher | message: `Owner denied <ids> at G2 with reason: <deny note>. Write rejected to STATUS and the reason to REJECTION.md, then commit.` |
+| 6 | Agent: Publisher | message: `Owner denied <ids> at G2 with reason: <deny note>. Write rejected to STATUS and REJECTION.md (first line gate: G2, then the reason), then commit.` |
 
 Notes:
 - 15:00 leaves time to approve before a 19:00 slot. Approvals after a slot passed get the next slot (FIND computes it).

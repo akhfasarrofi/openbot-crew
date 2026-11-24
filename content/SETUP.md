@@ -1,60 +1,60 @@
-# SETUP.md: set up the content crew for a creator
+# SETUP.md: siapkan content crew untuk seorang kreator
 
-You are an AI agent with shell and git access, setting up this crew for the person you are working with (the **owner**). Interview them first, show the setup plan, and build only after they approve it. Speak the owner's language.
+Kamu AI agent dengan akses shell dan git, yang menyiapkan crew ini untuk orang yang sedang bekerja denganmu (**owner**). Wawancarai owner dulu, tunjukkan rencana setup, dan bangun hanya setelah owner menyetujuinya. Bicaralah dalam bahasa owner.
 
-Read first: `README.md` (architecture), `crew/CREW.md` (the contract), `crew/tools/README.md` (tool choices). The approval gate in step 2 is a hard guardrail: before it, create, install, or change nothing outside this conversation; after it, build exactly what was approved.
+Baca dulu: `README.md` (arsitektur), `crew/CREW.md` (kontrak), `crew/tools/README.md` (pilihan tool). Gate approval di langkah 2 adalah guardrail keras: sebelum disetujui, jangan membuat, memasang, atau mengubah apa pun di luar percakapan ini; setelah disetujui, bangun persis yang disetujui.
 
-## Steps
+## Langkah
 
-### 1. Interview
-Ask one topic at a time. Offer a recommended default with each question, and record every answer.
-1. **Platforms:** which of TikTok, Instagram, LinkedIn, X, and the posting frequency and time for each.
-2. **Posting tool:** Tebar, Postiz, or Buffer. Show the capability summary from `crew/tools/README.md` (metrics coverage, media handling, cost). Postiz self-hosted → also ask for its API base URL.
-3. **Voice tool:** ElevenLabs (the only adapter so far); voice id, model, monthly character budget. Another TTS → it needs a new adapter (`crew/tools/README.md` "Adding an adapter"); offer to write it, and say that it needs character timings.
-4. **Languages:** language of the content and of the notifications.
-5. **Creator profile** (`crew/CREATOR.md`): niche, audience, voice, series, claims policy. Offer the `product-marketing` skill to draft it from their existing posts, scripts, or website. Ask for 3–5 real sentences in their own voice.
-6. **Content bank seed:** import their existing idea list, generate ideas with the `content-strategy` and `marketing-ideas` skills, or start empty. Ready scripts they already have go to `scripts/`.
-7. **Research sources:** primary sources for their niche (official blogs, changelogs, publications) for news slots and refills.
-8. **Infrastructure:** where OpenBot runs, the data repo (new private repo or existing), the Google Drive folder for media, the Google Sheet for analytics, Telegram for approvals.
+### 1. Wawancara
+Tanyakan satu topik per giliran. Tawarkan pilihan bawaan yang direkomendasikan di setiap pertanyaan, dan catat setiap jawaban.
+1. **Platform:** mana saja dari TikTok, Instagram, LinkedIn, X, beserta frekuensi dan jam posting masing-masing.
+2. **Posting tool:** Tebar, Postiz, atau Buffer. Tunjukkan ringkasan kemampuan dari `crew/tools/README.md` (cakupan metrik, penanganan media, biaya). Postiz self-host → tanyakan juga URL base API-nya.
+3. **Voice tool:** ElevenLabs (satu-satunya adapter saat ini); voice id, model, budget karakter per bulan. TTS lain → butuh adapter baru (`crew/tools/README.md` "Menambah adapter"); tawarkan untuk menuliskannya, dan jelaskan bahwa adapter itu harus menghasilkan timing per karakter.
+4. **Bahasa:** bahasa konten dan bahasa notifikasi.
+5. **Profil kreator** (`crew/CREATOR.md`): niche, audiens, gaya bicara, seri, kebijakan klaim. Tawarkan skill `product-marketing` untuk menyusun drafnya dari postingan, naskah, atau situs owner. Minta 3–5 kalimat asli dengan gaya bicara owner sendiri.
+6. **Isi awal content bank:** impor daftar ide yang sudah dimiliki owner, buat ide dengan skill `content-strategy` dan `marketing-ideas`, atau mulai kosong. Naskah siap yang sudah ada masuk ke `scripts/`.
+7. **Sumber riset:** sumber primer untuk niche owner (blog resmi, changelog, publikasi) untuk slot berita dan isi ulang bank.
+8. **Infrastruktur:** di mana OpenBot berjalan, repo data (repo privat baru atau yang sudah ada), folder Google Drive untuk media, Google Sheet untuk analitik, Telegram untuk approval.
 
-Done when every field in `crew/PROFILE.md` and `crew/CREATOR.md` has an answer or an explicit "later".
+Selesai jika setiap field di `crew/PROFILE.md` dan `crew/CREATOR.md` sudah punya jawaban atau ditandai "nanti" secara eksplisit.
 
-### 2. Setup plan (approval gate)
-Show one summary:
-- the chosen tools, with their monthly cost notes and metric coverage limits;
-- the files you will create, and where;
-- the first 10 content bank rows;
-- the keys the owner must create (`POSTING_API_KEY`, `VOICE_API_KEY`) and where to put them (OpenBot key form only, never in chat or files);
-- the manual steps you cannot do (see step 5).
+### 2. Rencana setup (gate approval)
+Tunjukkan satu ringkasan:
+- tool yang dipilih, beserta catatan biaya bulanan dan batas cakupan metriknya;
+- file yang akan dibuat, dan lokasinya;
+- 10 baris pertama content bank;
+- kunci yang harus dibuat owner (`POSTING_API_KEY`, `VOICE_API_KEY`) dan tempat mengisinya (hanya form kunci OpenBot, tidak pernah di chat atau file);
+- langkah manual yang tidak bisa kamu kerjakan (lihat langkah 5).
 
-Done when the owner explicitly approves. A requested change → return to that interview topic, then show the plan again.
+Selesai jika owner menyetujui secara eksplisit. Ada permintaan perubahan → kembali ke topik wawancara itu, lalu tunjukkan rencananya lagi.
 
-### 3. Build the data repo
-1. Create or clone the owner's private data repo.
-2. Copy `crew/` with only the chosen adapters in `crew/tools/` (keep `crew/tools/README.md`), then `content-bank.md`.
-3. Fill `crew/PROFILE.md` and `crew/CREATOR.md` from the interview. Seed `content-bank.md` (remove the placeholder rows). Put ready scripts in `scripts/`.
-4. Create empty `published.md`, `insights.md`, `pipeline-report.md`, `analytics-ledger.md`, and `.gitignore` with `*.mp3`, `*.mp4`, `*.mov`, `*.wav`, `raw/`.
-5. Commit and push.
+### 3. Bangun repo data
+1. Buat atau clone repo data privat owner.
+2. Salin `crew/` dengan hanya adapter yang dipilih di `crew/tools/` (tetap sertakan `crew/tools/README.md`), lalu `content-bank.md`.
+3. Isi `crew/PROFILE.md` dan `crew/CREATOR.md` dari hasil wawancara. Isi `content-bank.md` (hapus baris placeholder). Taruh naskah siap di `scripts/`.
+4. Buat `published.md`, `insights.md`, `pipeline-report.md`, `analytics-ledger.md` kosong, dan `.gitignore` berisi `*.mp3`, `*.mp4`, `*.mov`, `*.wav`, `raw/`.
+5. Commit dan push.
 
-Done when `grep -rn "<" crew content-bank.md` matches only fields the owner marked "later", and the commit is pushed.
+Selesai jika `grep -rn "<" crew content-bank.md` hanya menemukan field yang ditandai owner "nanti", dan commit sudah di-push.
 
-### 4. Install skills
-Skills per agent are listed in the header of each `agents/*.md`. Running on the OpenBot server → clone https://github.com/coreyhaines31/marketingskills and copy those skill folders into OpenBot's local skills folder. Elsewhere → put the exact commands in the checklist (step 5).
+### 4. Pasang skill
+Skill per agent tercantum di header setiap `agents/*.md`. Berjalan di server OpenBot → clone https://github.com/coreyhaines31/marketingskills dan salin folder skill itu ke folder skill lokal OpenBot. Di tempat lain → tulis perintah persisnya di checklist (langkah 5).
 
-Done when every listed skill folder exists on the server, or its command is in the checklist.
+Selesai jika setiap folder skill yang tercantum sudah ada di server, atau perintahnya sudah ada di checklist.
 
-### 5. Hand-over checklist
-Write `SETUP-CHECKLIST.md` in the data repo with the steps only the owner can do, each with the exact value or block to paste:
-1. Create 5 OpenBot agents from `agents/*.md`, using the "Paste into the agent's instructions" blocks with `<DATA>` replaced by the data repo path on the server. Attach the skills.
-2. Add keys in OpenBot's key form: `POSTING_API_KEY` for Publisher (read-write) and Analyst (read-only when the tool offers it), `VOICE_API_KEY` for Voice.
-3. Connect Google Drive and Google Sheets in Composio, then share the Drive folder and the Sheet with that account. The Sheet needs the `Snapshots` tab and header row from `crew/CREW.md`.
-4. Connect Telegram to OpenBot.
-5. Build the 4 workflows from `workflows/`, triggers off.
-6. Run the posting tool's `accounts` operation (or read the ids in its dashboard), then fill `platforms.<p>.account_id`.
+### 5. Checklist serah terima
+Tulis `SETUP-CHECKLIST.md` di repo data berisi langkah yang hanya bisa dikerjakan owner, masing-masing dengan nilai atau blok persis yang harus ditempel:
+1. Buat 5 agent OpenBot dari `agents/*.md`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path repo data di server. Pasang skill-nya.
+2. Isi kunci di form kunci OpenBot: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Voice.
+3. Connect Google Drive dan Google Sheets di Composio, lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`.
+4. Hubungkan Telegram ke OpenBot.
+5. Susun 4 workflow dari `workflows/`, trigger dalam keadaan mati.
+6. Jalankan operasi `accounts` posting tool (atau baca id-nya di dashboard), lalu isi `platforms.<p>.account_id`.
 
-Done when every item names the exact value, block, or link.
+Selesai jika setiap item menyebut nilai, blok, atau link yang persis.
 
-### 6. Test run
-Walk through `README.md` "Uji manual" with the owner, one test at a time, and record the result of each in `SETUP-CHECKLIST.md`. Turn on triggers only after the owner confirms.
+### 6. Uji coba
+Jalani `README.md` bagian "Uji manual" bersama owner, satu uji per giliran, dan catat hasil setiap uji di `SETUP-CHECKLIST.md`. Nyalakan trigger hanya setelah owner mengonfirmasi.
 
-Done when every test is marked passed, or failed with the reason and the next action.
+Selesai jika setiap uji ditandai lolos, atau gagal beserta alasan dan tindakan berikutnya.

@@ -1,6 +1,6 @@
 # X
 
-- Asset: `final.mp4` attached.
-- Text: max 280 characters, including spaces. One sharp claim or question from the hook.
-- Hashtags: 0–1.
-- Links: leave them out unless the source link is the point; links cut reach, and some posting tools charge more for them (see the adapter's cost notes).
+- Aset: `final.mp4` dilampirkan.
+- Teks: maksimal 280 karakter, termasuk spasi. Satu klaim atau pertanyaan tajam dari hook.
+- Hashtag: 0–1.
+- Link: jangan dipakai kecuali link sumber memang intinya; link menurunkan jangkauan, dan sebagian posting tool menagih lebih untuk link (lihat catatan biaya di adapter).

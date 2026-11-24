@@ -1,33 +1,33 @@
-# CREATOR.md: who the content is from
+# CREATOR.md: siapa pemilik konten ini
 
-Fill every `<...>`. Planner, Writer, and Publisher read this before each run.
+Isi setiap `<...>`. Planner, Writer, dan Publisher membaca file ini sebelum setiap run.
 
 ## Positioning
-- Niche: <one line, e.g. "AI tools for Indonesian small businesses">
-- Promise to the audience: <what they get from following>
-- What you are known for: <unique angle or experience>
+- Niche: <satu baris, mis. "tools AI untuk UMKM Indonesia">
+- Janji ke audiens: <apa yang mereka dapat dengan mengikuti akunmu>
+- Dikenal karena: <sudut pandang atau pengalaman unik>
 
-## Audience
-- Who: <role, level, country>
-- Their top 3 problems: <...>
-- Words they use for those problems: <exact phrases from comments or searches>
+## Audiens
+- Siapa: <peran, level, negara>
+- 3 masalah utama mereka: <...>
+- Kata-kata yang mereka pakai untuk masalah itu: <frasa persis dari komentar atau pencarian>
 
-## Voice
-- Tone: <e.g. casual, direct, a bit funny>
-- Person: <aku/kamu | saya/Anda | I/you>
-- Sample sentences in your own voice (3–5, copied from your real posts):
+## Gaya bicara
+- Nada: <mis. santai, langsung, sedikit lucu>
+- Sapaan: <aku/kamu | saya/Anda | I/you>
+- Contoh kalimat dengan gayamu sendiri (3–5, disalin dari postingan aslimu):
   1. <...>
   2. <...>
   3. <...>
-- Words and phrases you never use: <...>
-- Pronunciation for VO (word → how it should be read): <e.g. "SaaS → sas">
+- Kata dan frasa yang tidak pernah kamu pakai: <...>
+- Pelafalan untuk VO (kata → cara dibaca): <mis. "SaaS → sas">
 
-## Series
-| series | format | example title | share of output |
+## Seri
+| seri | format | contoh judul | porsi output |
 |---|---|---|---|
-| <name> | <tutorial / myth vs fact / story / news> | <...> | <40%> |
+| <nama> | <tutorial / mitos vs fakta / cerita / berita> | <...> | <40%> |
 
-## Claims policy
-- Every fact, number, or quote needs a primary source URL in `script.md`.
-- Personal experience claims ("I tried X") only when listed here: <list of things you actually did>.
-- Topics out of bounds: <...>
+## Kebijakan klaim
+- Setiap fakta, angka, atau kutipan butuh URL sumber primer di `script.md`.
+- Klaim pengalaman pribadi ("aku sudah coba X") hanya untuk yang tercantum di sini: <daftar hal yang benar-benar pernah kamu lakukan>.
+- Topik terlarang: <...>

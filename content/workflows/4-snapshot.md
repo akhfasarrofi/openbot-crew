@@ -1,13 +1,13 @@
-# WF4 Snapshot (every 6 hours)
+# WF4 Snapshot (tiap 6 jam)
 
-Per-video analytics at 24 h and 7 d after posting, written to the owner's Google Sheet and summarised on Telegram. Covers every post on platforms the posting tool reports metrics for, including posts made outside the crew when the adapter supports `external_posts`.
+Analitik per video 24 jam dan 7 hari setelah tayang, ditulis ke Google Sheet owner dan diringkas di Telegram. Mencakup setiap posting di platform yang metriknya dilaporkan posting tool, termasuk posting di luar crew jika adapter mendukung `external_posts`.
 
-| # | node | config |
+| # | node | konfigurasi |
 |---|---|---|
-| 1 | Trigger: schedule | every 6 hours (00:00, 06:00, 12:00, 18:00 in `timezone`) |
-| 2 | Agent: Analyst | message: `Run SNAPSHOT.` |
+| 1 | Trigger: jadwal | tiap 6 jam (00:00, 06:00, 12:00, 18:00 dalam `timezone`) |
+| 2 | Agent: Analyst | pesan: `Jalankan SNAPSHOT.` |
 
-Notes:
-- Every 6 hours is frequent enough for posting tools that refresh metrics hourly to daily (see the adapter). A snapshot can land up to 6 hours after its checkpoint; with a daily-refresh tool, the `24h` row may still show the previous day's numbers.
-- TikTok and Meta can report with up to 48 h delay, so the `24h` row may undercount; the `7d` row is the reliable one.
-- No gate: the Analyst writes only to the sheet, `analytics-ledger.md`, and Telegram.
+Catatan:
+- Tiap 6 jam cukup untuk posting tool yang memperbarui metrik per jam sampai harian (lihat adapter). Snapshot bisa masuk sampai 6 jam setelah checkpoint-nya; dengan tool yang update harian, baris `24h` bisa masih berisi angka hari sebelumnya.
+- TikTok dan Meta bisa telat melapor sampai 48 jam, jadi baris `24h` bisa lebih rendah dari aslinya; baris `7d` yang bisa dipegang.
+- Tanpa gate: Analyst hanya menulis ke sheet, `analytics-ledger.md`, dan Telegram.

@@ -1,32 +1,32 @@
-# PROFILE.md: settings
+# PROFILE.md: pengaturan
 
 ```yaml
-data_root: <absolute path to the data repo on the VPS>
-timezone: <e.g. Asia/Jakarta>
-content_language: <e.g. id>   # language of scripts and captions
-notify_language: <e.g. id>    # language of Telegram messages
+data_root: <path absolut repo data di VPS>
+timezone: <mis. Asia/Jakarta>
+content_language: <mis. id>   # bahasa naskah dan caption
+notify_language: <mis. id>    # bahasa pesan Telegram
 
-posting_tool: <tebar | postiz | buffer>   # adapter in crew/tools/posting-<tool>.md
-posting_api_base: <only for self-hosted tools, e.g. https://postiz.example.com/api/public/v1>
+posting_tool: <tebar | postiz | buffer>   # adapter di crew/tools/posting-<tool>.md
+posting_api_base: <hanya untuk tool self-host, mis. https://postiz.example.com/api/public/v1>
 
-platforms:                    # remove a line to stop posting there; account_id comes from the adapter's accounts operation
-  tiktok:    { account_id: <id>, per_week: 5, post_time: "19:00", draft: false }   # draft: true sends to the TikTok app instead of posting
+platforms:                    # hapus satu baris untuk berhenti posting di sana; account_id dari operasi accounts di adapter
+  tiktok:    { account_id: <id>, per_week: 5, post_time: "19:00", draft: false }   # draft: true mengirim ke aplikasi TikTok sebagai draf, bukan langsung posting
   instagram: { account_id: <id>, per_week: 5, post_time: "19:00" }
   linkedin:  { account_id: <id>, per_week: 3, post_time: "10:00" }
   x:         { account_id: <id>, per_week: 5, post_time: "12:00" }
 
-pieces_per_day: 1             # how many new briefs WF1 starts per run
-bank_min_ideas: 10            # Planner refills content-bank.md below this
+pieces_per_day: 1             # berapa brief baru yang dimulai WF1 per run
+bank_min_ideas: 10            # Planner mengisi ulang content-bank.md jika di bawah angka ini
 
-voice_tool: <elevenlabs>      # adapter in crew/tools/voice-<tool>.md
+voice_tool: <elevenlabs>      # adapter di crew/tools/voice-<tool>.md
 voice:
   voice_id: <voice id>
-  model_id: <e.g. eleven_multilingual_v2>
-  monthly_char_budget: <e.g. 100000>
+  model_id: <mis. eleven_multilingual_v2>
+  monthly_char_budget: <mis. 100000>
 
-analytics_spreadsheet_id: <Google Sheet id with a tab named Snapshots; see CREW.md "Analytics sheet">
-drive_root_folder_id: <Google Drive folder id; media lives under produksi/<id>/ here>
+analytics_spreadsheet_id: <id Google Sheet dengan tab bernama Snapshots; lihat CREW.md "Sheet analitik">
+drive_root_folder_id: <id folder Google Drive; media disimpan di produksi/<id>/ di sini>
 
-research_sources:             # Planner starts here; primary sources for your niche
-  - <site or feed URL>
+research_sources:             # titik awal riset Planner; sumber primer untuk niche-mu
+  - <URL situs atau feed>
 ```

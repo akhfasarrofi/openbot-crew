@@ -28,7 +28,7 @@ Posting tool dan voice tool bisa diganti. `crew/PROFILE.md` menyebut pilihanmu (
 Voice: ElevenLabs (adapter tersedia). TTS lain butuh adapter baru yang menghasilkan timing per karakter.
 
 ## Penyimpanan media
-Agent **tidak menyimpan media di VPS**. `vo.mp3` dan `final.mp4` hanya ada di Google Drive lewat Composio (`GOOGLEDRIVE_*`). Kalau byte harus lewat VPS (respons voice tool, lampiran Telegram, upload ke posting tool), file ditaruh di `mktemp -d` dan dihapus di langkah yang sama. Teks (brief, naskah, caption, id file Drive) tetap di repo git. Aturan lengkap: `crew/CREW.md` → Media storage.
+Agent **tidak menyimpan media di VPS**. `vo.mp3` dan `final.mp4` hanya ada di Google Drive lewat Composio (`GOOGLEDRIVE_*`). Kalau byte harus lewat VPS (respons voice tool, lampiran Telegram, upload ke posting tool), file ditaruh di `mktemp -d` dan dihapus di langkah yang sama. Teks (brief, naskah, caption, id file Drive) tetap di repo git. Aturan lengkap: `crew/CREW.md` → Penyimpanan media.
 
 ## Isi
 
@@ -41,7 +41,7 @@ Agent **tidak menyimpan media di VPS**. `vo.mp3` dan `final.mp4` hanya ada di Go
 | `SETUP.md` | runbook untuk AI agent yang menyiapkan crew ini untukmu |
 | `crew/platforms/` | aturan caption per platform |
 | `content-bank.md` | tabel ide |
-| `agents/1-5` | Planner, Writer, Voice, Publisher, Analyst: blok "Paste into the agent's instructions" ditempel ke OpenBot |
+| `agents/1-5` | Planner, Writer, Voice, Publisher, Analyst: blok "Tempel ke instruksi agent" ditempel ke OpenBot |
 | `workflows/1-4` | spesifikasi node untuk kanvas Workflows |
 
 Agent dari awesome-openclaw-agents tidak di-install langsung: OpenBot tidak membaca `SOUL.md`. Bagian yang berguna sudah dilebur ke instruksi tiap agent (sumbernya tercatat di header file agent). `creative/video-ad-creator` dan `creative/short-form-video` bukan agent di sini: intinya tool `video_generate`/`music_generate` milik OpenClaw, sedangkan video kamu produksi sendiri. `video-scripter` dan `storyboard-writer` dilebur ke Writer (shot list, cover, open loop) dan Voice (timing per scene).

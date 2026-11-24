@@ -1,60 +1,60 @@
-# Tool adapters: the contract
+# Adapter tool: kontrak
 
-Agents name **operations**, never a vendor. `PROFILE.md` picks the vendor (`posting_tool`, `voice_tool`); the agent then reads `crew/tools/<kind>-<vendor>.md` for endpoints and quirks. Only adapter files mention vendors.
+Agent menyebut **operasi**, tidak pernah nama vendor. `PROFILE.md` memilih vendornya (`posting_tool`, `voice_tool`); agent lalu membaca `crew/tools/<kind>-<vendor>.md` untuk endpoint dan keunikan vendor itu. Hanya file adapter yang menyebut nama vendor.
 
-Every adapter section uses the operation names below as headings, so an agent can jump to `## create_post` in any adapter.
+Setiap adapter memakai nama operasi di bawah sebagai judul bagian, jadi agent bisa langsung ke `## create_post` di adapter mana pun.
 
-## Posting operations
+## Operasi posting
 
-| operation | input | output | required |
+| operasi | input | output | wajib |
 |---|---|---|---|
-| `accounts` | — | account id per platform (goes into `PROFILE.md` `platforms.<p>.account_id`) | yes |
-| `media_handoff` | Drive file id of `final.mp4` | the tool's media reference, saved in `posting.json` | yes |
-| `create_post` | account id, caption, media reference, scheduled time (ISO 8601 with offset), draft flag | post id per platform, saved in `posting.json` | yes |
-| `post_status` | post ids from `posting.json` | per post: `scheduled`, `published` (+ URL), or `failed` (+ error) | yes |
-| `retry` | failed post id | new or same post id | yes |
-| `account_posts` | account id, date range | posts with id, URL, published_at, caption | yes |
-| `post_metrics` | post id | metrics mapped to the Analytics sheet columns in `CREW.md` | yes |
-| `external_posts` | account id, date range | posts made outside the crew (outside this tool) | optional |
-| `sync` | — | asks the tool to refresh metrics now | optional |
+| `accounts` | — | id akun per platform (masuk ke `PROFILE.md` `platforms.<p>.account_id`) | ya |
+| `media_handoff` | id file Drive `final.mp4` | referensi media di tool, disimpan di `posting.json` | ya |
+| `create_post` | id akun, caption, referensi media, waktu jadwal (ISO 8601 dengan offset), flag draft | id posting per platform, disimpan di `posting.json` | ya |
+| `post_status` | id posting dari `posting.json` | per posting: `scheduled`, `published` (+ URL), atau `failed` (+ error) | ya |
+| `retry` | id posting yang gagal | id posting baru atau sama | ya |
+| `account_posts` | id akun, rentang tanggal | posting dengan id, URL, published_at, caption | ya |
+| `post_metrics` | id posting | metrik yang dipetakan ke kolom Sheet analitik di `CREW.md` | ya |
+| `external_posts` | id akun, rentang tanggal | posting yang dibuat di luar crew (di luar tool ini) | opsional |
+| `sync` | — | meminta tool memperbarui metrik sekarang | opsional |
 
-Rules every adapter states:
-- **Idempotency:** how to avoid a duplicate post when `create_post` is retried (a key header, or "list first, create only if missing").
-- **Media sharing:** how long the Drive link must stay public (until `media_handoff` returns, or until `published`).
-- **Metric coverage:** which platforms return which metrics; anything missing stays empty in the sheet.
-- **Cost notes:** anything that costs money per post or per plan.
+Aturan yang wajib dinyatakan setiap adapter:
+- **Idempotensi:** cara mencegah posting dobel saat `create_post` diulang (header kunci, atau "cek daftar dulu, buat hanya jika belum ada").
+- **Berbagi media:** berapa lama link Drive harus publik (sampai `media_handoff` selesai, atau sampai `published`).
+- **Cakupan metrik:** platform mana mengembalikan metrik apa; yang tidak ada dibiarkan kosong di sheet.
+- **Catatan biaya:** apa saja yang berbayar per posting atau per paket.
 
-## Capability summary
+## Ringkasan kemampuan
 
 | | Tebar | Postiz | Buffer |
 |---|---|---|---|
-| media_handoff | upload, or fetch from URL | upload, or upload-from-url + status poll | public URL only, fetched at publish time |
-| idempotency | `Idempotency-Key` header | list first | list first |
-| retry | retry endpoint | recreate | recreate |
-| post_metrics | TikTok incl. completion + traffic source; Instagram incl. skip rate; YouTube; Threads; Facebook | per post label series; LinkedIn personal not covered | daily refresh, personal key only |
-| external_posts | yes (45 days) | no | no |
-| LinkedIn / X metrics | no / no | no (personal) / per docs | partial / unverified |
-| TikTok draft to app | yes | `content_posting_method: UPLOAD` | unverified |
-| cost notes | paid plan for API; X per post | self-host free, or cloud plan | plan limits on API keys |
+| media_handoff | upload, atau ambil dari URL | upload, atau upload-from-url + cek status | hanya URL publik, diambil saat terbit |
+| idempotensi | header `Idempotency-Key` | cek daftar dulu | cek daftar dulu |
+| retry | endpoint retry | buat ulang | buat ulang |
+| post_metrics | TikTok termasuk completion + sumber traffic; Instagram termasuk skip rate; YouTube; Threads; Facebook | deret label per posting; LinkedIn personal tidak tercakup | update harian, hanya dengan key personal |
+| external_posts | ya (45 hari) | tidak | tidak |
+| metrik LinkedIn / X | tidak / tidak | tidak (personal) / sesuai docs | sebagian / belum terverifikasi |
+| draf TikTok ke aplikasi | ya | `content_posting_method: UPLOAD` | belum terverifikasi |
+| catatan biaya | paket berbayar untuk API; X bayar per posting | self-host gratis, atau paket cloud | batas key API per paket |
 
-Details and unverified points live in each adapter.
+Detail dan poin yang belum terverifikasi ada di setiap adapter.
 
-## Voice operation
+## Operasi voice
 
-| operation | input | output |
+| operasi | input | output |
 |---|---|---|
-| `synthesize` | VO text, voice settings from `PROFILE.md` `voice:` | an audio file in a temp directory + `timestamps.json` |
+| `synthesize` | teks VO, pengaturan voice dari `PROFILE.md` `voice:` | file audio di folder sementara + `timestamps.json` |
 
-`timestamps.json` shape, always:
+Bentuk `timestamps.json`, selalu:
 ```json
 {"characters": ["H","a"], "character_start_times_seconds": [0.0, 0.1], "character_end_times_seconds": [0.1, 0.2]}
 ```
-A TTS without timings needs a forced-alignment step in its adapter that produces this shape; Voice's Shot list timing depends on it.
+TTS tanpa timing butuh langkah forced alignment di adapter-nya yang menghasilkan bentuk ini; timing Shot list di Voice bergantung padanya.
 
-## Keys
+## Kunci
 
-`POSTING_API_KEY` and `VOICE_API_KEY`, set in OpenBot's key form. Adapters reference only these names.
+`POSTING_API_KEY` dan `VOICE_API_KEY`, diisi lewat form kunci OpenBot. Adapter hanya merujuk nama ini.
 
-## Adding an adapter
+## Menambah adapter
 
-Copy the closest adapter to `<kind>-<vendor>.md`, fill every required operation with the vendor's endpoint or MCP tool, state the four rules, add a column to the capability summary, and mark anything not confirmed in the vendor docs as `unverified`.
+Salin adapter yang paling mirip ke `<kind>-<vendor>.md`, isi setiap operasi wajib dengan endpoint atau tool MCP vendor itu, nyatakan empat aturan di atas, tambahkan kolom di ringkasan kemampuan, dan tandai hal yang belum dikonfirmasi di docs vendor sebagai `belum terverifikasi`.

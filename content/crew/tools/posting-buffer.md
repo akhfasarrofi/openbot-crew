@@ -1,50 +1,50 @@
 # Posting adapter: Buffer
 
-- Docs: https://developers.buffer.com (source of truth for queries and field names).
-- API: GraphQL, `POST https://api.buffer.com`. Buffer also lists an MCP server (setup page unverified).
-- Auth: `Authorization: Bearer $POSTING_API_KEY` (personal API key from https://publish.buffer.com/settings/api). Use a personal key, not OAuth: metrics are readable only with a personal key.
-- Rate limit per account: Free 150 / 15 min and 600 / 24 h; higher on paid plans. 429 carries `Retry-After`.
+- Docs: https://developers.buffer.com (acuan utama untuk query dan nama field).
+- API: GraphQL, `POST https://api.buffer.com`. Buffer juga menyebut MCP server (halaman setup belum terverifikasi).
+- Auth: `Authorization: Bearer $POSTING_API_KEY` (API key personal dari https://publish.buffer.com/settings/api). Pakai key personal, bukan OAuth: metrik hanya bisa dibaca dengan key personal.
+- Rate limit per akun: Free 150 / 15 menit dan 600 / 24 jam; lebih tinggi di paket berbayar. 429 disertai `Retry-After`.
 
 ## accounts
-Get the organization id (organizations query, see docs), then:
+Ambil id organisasi (query organizations, lihat docs), lalu:
 ```graphql
 query { channels(input: { organizationId: "<org>" }) { id name service } }
 ```
 `id` → `account_id`, `service` → platform.
 
 ## media_handoff
-Buffer has no upload endpoint and fetches the file **at publish time**. Share the Drive file as "anyone with the link" and use `https://drive.google.com/uc?export=download&id=<drive_file_id>` as the media reference. The link must stay public and stable until `post_status` says `published`. Drive serves a confirm page for large files instead of the video; if Buffer reports a fetch error, host the file at a direct public URL (unverified workaround: keep videos small).
+Buffer tidak punya endpoint upload dan mengambil file **saat jadwal terbit**. Bagikan file Drive sebagai "siapa saja dengan link" dan pakai `https://drive.google.com/uc?export=download&id=<drive_file_id>` sebagai referensi media. Link harus tetap publik dan stabil sampai `post_status` menyatakan `published`. Untuk file besar, Drive menampilkan halaman konfirmasi alih-alih videonya; jika Buffer melaporkan gagal mengambil file, taruh file di URL publik langsung (solusi belum terverifikasi: jaga ukuran video tetap kecil).
 
 ## create_post
 ```graphql
 mutation { createPost(input: {
   channelId: "<account_id>", text: "<caption>",
   schedulingType: automatic, mode: customScheduled, dueAt: "<ISO 8601 UTC>",
-  assets: [{ video: { url: "<media reference>" } }]
+  assets: [{ video: { url: "<referensi media>" } }]
 }) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }
 ```
-Per-platform options go in `metadata` (`instagram`, `tiktok`, `linkedin`, `twitter`, …). Instagram Reel and TikTok field names: unverified, read `PostInputMetaData` in the docs before first use. TikTok draft to app: unverified.
+Opsi per platform ada di `metadata` (`instagram`, `tiktok`, `linkedin`, `twitter`, …). Nama field Reel Instagram dan TikTok: belum terverifikasi, baca `PostInputMetaData` di docs sebelum pertama kali dipakai. Draf TikTok ke aplikasi: belum terverifikasi.
 
 ## post_status
-`post(input: { id: "<post id>" })`, or `posts(first: 20, input: { organizationId, filter: { channelIds: [...] } })`. Status values: scheduled, sent → published, error → failed.
+`post(input: { id: "<id posting>" })`, atau `posts(first: 20, input: { organizationId, filter: { channelIds: [...] } })`. Nilai status: scheduled, sent → published, error → failed.
 
 ## retry
-Recreate with `create_post`.
+Buat ulang dengan `create_post`.
 
 ## account_posts
-`posts(...)` with `filter: { status: [sent], channelIds: [...] }`, cursor pagination.
+`posts(...)` dengan `filter: { status: [sent], channelIds: [...] }`, paginasi cursor.
 
 ## post_metrics
-`Post.metrics` → items `{type, value}`: `views`, `reach`, `impressions`, `comments`, `shares`, `reposts`, `reactions`, `saves` (Instagram, Pinterest), `follows` (Instagram), `totalTimeWatched` (LinkedIn). Map by type; others stay empty. Metrics refresh about daily (new posts need ~24 h). X and TikTok coverage: unverified.
+`Post.metrics` → item `{type, value}`: `views`, `reach`, `impressions`, `comments`, `shares`, `reposts`, `reactions`, `saves` (Instagram, Pinterest), `follows` (Instagram), `totalTimeWatched` (LinkedIn). Petakan berdasarkan type; sisanya dibiarkan kosong. Metrik diperbarui sekitar harian (posting baru butuh ~24 jam). Cakupan X dan TikTok: belum terverifikasi.
 
 ## external_posts
-Not available.
+Tidak tersedia.
 
 ## sync
-Not available.
+Tidak tersedia.
 
-## Rules
-- Idempotency: none. Before `create_post`, list scheduled posts for the channel and skip when one with the same caption start and day exists.
-- Media sharing: public until `published`, then private.
-- Cost notes: API keys per plan (Free 1, Essentials 3, Team 5); posting limits follow your Buffer plan.
-- LinkedIn personal profile support: unverified.
+## Aturan
+- Idempotensi: tidak ada. Sebelum `create_post`, daftar posting terjadwal di channel itu dan lewati jika sudah ada yang awal caption dan harinya sama.
+- Berbagi media: publik sampai `published`, lalu private.
+- Catatan biaya: jumlah key API per paket (Free 1, Essentials 3, Team 5); batas posting mengikuti paket Buffer-mu.
+- Dukungan profil LinkedIn personal: belum terverifikasi.

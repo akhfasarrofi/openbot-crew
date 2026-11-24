@@ -1,11 +1,13 @@
-# WF4 Snapshot (tiap 6 jam)
+# WF4 Snapshot (berkala)
 
 Analitik per video 24 jam dan 7 hari setelah tayang, ditulis ke Google Sheet owner dan diringkas di Telegram. Mencakup setiap posting di platform yang metriknya dilaporkan posting tool, termasuk posting di luar crew jika adapter mendukung `external_posts`.
 
 | # | node | konfigurasi |
 |---|---|---|
-| 1 | Trigger: jadwal | tiap 6 jam (00:00, 06:00, 12:00, 18:00 dalam `timezone`) |
+| 1 | Trigger: jadwal | `PROFILE.md` → `schedules.wf4_snapshot` (dalam `timezone`) |
 | 2 | Agent: Analyst | pesan: `Jalankan SNAPSHOT.` |
+
+Aturan jadwal: jangan lebih sering dari kecepatan update metrik posting tool (lihat adapter); bawaan tiap 6 jam.
 
 Catatan:
 - Tiap 6 jam cukup untuk posting tool yang memperbarui metrik per jam sampai harian (lihat adapter). Snapshot bisa masuk sampai 6 jam setelah checkpoint-nya; dengan tool yang update harian, baris `24h` bisa masih berisi angka hari sebelumnya.

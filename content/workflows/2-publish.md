@@ -4,7 +4,7 @@ Video final → caption → gate G2 → jadwal lewat posting tool. Video masuk d
 
 | # | node | konfigurasi |
 |---|---|---|
-| 1 | Trigger: jadwal | setiap hari 15:00 |
+| 1 | Trigger: jadwal | `PROFILE.md` → `schedules.wf2_publikasi` (dalam `timezone`) |
 | 2 | Agent: Publisher | pesan: `Jalankan CONFIRM, lalu FIND.` |
 | 2b | Agent: Analyst | pesan: `Jalankan STUCK.` (memberi tahu owner hanya jika ada konten macet) |
 | 3 | Kondisi | balasan Publisher di node 2 tidak menyebut <id> berstatus `captioned` → akhiri run. |
@@ -12,6 +12,7 @@ Video final → caption → gate G2 → jadwal lewat posting tool. Video masuk d
 | 5 | Agent: Publisher | pesan: `G2 disetujui untuk <ids>. Jalankan SCHEDULE.` |
 | 6 | Agent: Publisher | pesan: `Owner menolak <ids> di G2 dengan alasan: <catatan deny>. Tulis rejected ke STATUS dan REJECTION.md (baris pertama gate: G2, lalu alasannya), lalu commit.` |
 
+Aturan jadwal: minimal 3 jam sebelum `post_time` paling awal di `PROFILE.md`, supaya ada waktu approve G2 sebelum slot. Approve setelah slot lewat mendapat slot berikutnya (dihitung FIND).
+
 Catatan:
-- Jam 15:00 memberi waktu untuk approve sebelum slot 19:00. Approve setelah slot lewat mendapat slot berikutnya (dihitung FIND).
 - Jika kanvas tidak punya node kondisi, biarkan node 4 jalan dengan kartu kosong lalu Deny.

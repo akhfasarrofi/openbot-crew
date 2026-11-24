@@ -11,6 +11,8 @@ WF2 harian         Analyst STUCK → notif kalau ada konten macet
 WF4 tiap 6 jam     Analyst SNAPSHOT → analitik per video (24 jam & 7 hari) ke Google Sheets + Telegram
 ```
 
+Jam di atas adalah bawaan; ubah di `crew/PROFILE.md` → `schedules`. Workflow tambahan (jalur berita, produksi kedua per hari, cek macet terpisah) ada di `workflows/opsional.md`; untuk membuat sendiri, pakai `workflows/_template.md`.
+
 ## Kenapa tanpa n8n
 - Jadwal + approval: OpenBot Workflows (trigger, agent, approval ke Telegram).
 - Posting + analitik: posting tool pilihanmu (Tebar, Postiz, atau Buffer) lewat API-nya.
@@ -42,7 +44,7 @@ Agent **tidak menyimpan media di VPS**. `vo.mp3` dan `final.mp4` hanya ada di Go
 | `crew/platforms/` | aturan caption per platform |
 | `content-bank.md` | tabel ide |
 | `agents/1-5` | Planner, Writer, Voice, Publisher, Analyst: blok "Tempel ke instruksi agent" ditempel ke OpenBot |
-| `workflows/1-4` | spesifikasi node untuk kanvas Workflows |
+| `workflows/` | spesifikasi node WF1–WF4, workflow opsional, dan template workflow buatan sendiri |
 
 Agent dari awesome-openclaw-agents tidak di-install langsung: OpenBot tidak membaca `SOUL.md`. Bagian yang berguna sudah dilebur ke instruksi tiap agent (sumbernya tercatat di header file agent). `creative/video-ad-creator` dan `creative/short-form-video` bukan agent di sini: intinya tool `video_generate`/`music_generate` milik OpenClaw, sedangkan video kamu produksi sendiri. `video-scripter` dan `storyboard-writer` dilebur ke Writer (shot list, cover, open loop) dan Voice (timing per scene).
 

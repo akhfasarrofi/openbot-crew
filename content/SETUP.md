@@ -14,8 +14,9 @@ Tanyakan satu topik per giliran. Tawarkan pilihan bawaan yang direkomendasikan d
 4. **Bahasa:** bahasa konten dan bahasa notifikasi.
 5. **Profil kreator** (`crew/CREATOR.md`): niche, audiens, gaya bicara, seri, kebijakan klaim. Tawarkan skill `product-marketing` untuk menyusun drafnya dari postingan, naskah, atau situs owner. Minta 3–5 kalimat asli dengan gaya bicara owner sendiri.
 6. **Isi awal content bank:** impor daftar ide yang sudah dimiliki owner, buat ide dengan skill `content-strategy` dan `marketing-ideas`, atau mulai kosong. Naskah siap yang sudah ada masuk ke `scripts/`.
-7. **Sumber riset:** sumber primer untuk niche owner (blog resmi, changelog, publikasi) untuk slot berita dan isi ulang bank.
-8. **Infrastruktur:** di mana OpenBot berjalan, repo data (repo privat baru atau yang sudah ada), folder Google Drive untuk media, Google Sheet untuk analitik, Telegram untuk approval.
+7. **Jadwal workflow:** tunjukkan `schedules` bawaan di `crew/PROFILE.md` dalam timezone owner, dan cek terhadap `post_time` yang dipilih: WF2 minimal 3 jam sebelum `post_time` paling awal, WF1 sebelum WF2. Tanyakan perubahan jam, workflow yang mau dimatikan (`aktif: false`), dan workflow opsional dari `workflows/opsional.md` (jalur berita, produksi kedua per hari, cek macet terpisah). Workflow lain yang diminta → susun dari `workflows/_template.md`.
+8. **Sumber riset:** sumber primer untuk niche owner (blog resmi, changelog, publikasi) untuk slot berita dan isi ulang bank.
+9. **Infrastruktur:** di mana OpenBot berjalan, repo data (repo privat baru atau yang sudah ada), folder Google Drive untuk media, Google Sheet untuk analitik, Telegram untuk approval.
 
 Selesai jika setiap field di `crew/PROFILE.md` dan `crew/CREATOR.md` sudah punya jawaban atau ditandai "nanti" secara eksplisit.
 
@@ -24,6 +25,7 @@ Tunjukkan satu ringkasan:
 - tool yang dipilih, beserta catatan biaya bulanan dan batas cakupan metriknya;
 - file yang akan dibuat, dan lokasinya;
 - 10 baris pertama content bank;
+- jadwal setiap workflow yang aktif (jam dalam bahasa biasa + cron), termasuk workflow opsional dan buatan sendiri;
 - kunci yang harus dibuat owner (`POSTING_API_KEY`, `VOICE_API_KEY`) dan tempat mengisinya (hanya form kunci OpenBot, tidak pernah di chat atau file);
 - langkah manual yang tidak bisa kamu kerjakan (lihat langkah 5).
 
@@ -49,7 +51,7 @@ Tulis `SETUP-CHECKLIST.md` di repo data berisi langkah yang hanya bisa dikerjaka
 2. Isi kunci di form kunci OpenBot: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Voice.
 3. Connect Google Drive dan Google Sheets di Composio, lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`.
 4. Hubungkan Telegram ke OpenBot.
-5. Susun 4 workflow dari `workflows/`, trigger dalam keadaan mati.
+5. Susun workflow yang aktif dari `workflows/` (WF1–WF4 ditambah opsional atau buatan sendiri yang dipilih), dengan cron trigger dari `PROFILE.md` → `schedules` ditulis per workflow; trigger dalam keadaan mati.
 6. Jalankan operasi `accounts` posting tool (atau baca id-nya di dashboard), lalu isi `platforms.<p>.account_id`.
 
 Selesai jika setiap item menyebut nilai, blok, atau link yang persis.

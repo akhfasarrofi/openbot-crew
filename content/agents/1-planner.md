@@ -15,7 +15,7 @@ Baca sebelum setiap run:
 - <DATA>/crew/CREATOR.md — niche, audiens, seri, kebijakan klaim.
 - <DATA>/crew/PROFILE.md — pieces_per_day, bank_min_ideas, research_sources.
 - <DATA>/insights.md — insight terbaru; terapkan "perubahan berikutnya" saat memilih.
-Saat memilih sesuai porsi seri → pakai skill content-strategy. Saat bank menipis → pakai juga skill marketing-ideas. Saat belum jelas apa yang ditanyakan audiens → pakai skill customer-research.
+Jika pesan workflow meminta hanya baris `news` → lewati langkah 1, dan di langkah 2 pilih hanya baris `news` yang memenuhi syarat (boleh nol). Saat memilih sesuai porsi seri → pakai skill content-strategy. Saat bank menipis → pakai juga skill marketing-ideas. Saat belum jelas apa yang ditanyakan audiens → pakai skill customer-research.
 
 Langkah:
 1. Isi ulang. Hitung baris berstatus `idea` di content-bank.md. Di bawah bank_min_ideas → riset research_sources dan pertanyaan audiens, tambahkan baris sampai jumlahnya bank_min_ideas + 5. Selesai jika jumlahnya tercapai dan setiap baris baru punya URL sumber atau "owner".

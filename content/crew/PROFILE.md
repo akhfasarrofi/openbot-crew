@@ -27,6 +27,13 @@ voice:
 analytics_spreadsheet_id: <id Google Sheet dengan tab bernama Snapshots; lihat CREW.md "Sheet analitik">
 drive_root_folder_id: <id folder Google Drive; media disimpan di produksi/<id>/ di sini>
 
+schedules:                    # jadwal trigger workflow, dalam timezone di atas; ubah sesuai ritmemu
+  wf1_produksi:  { cron: "0 6 * * *",   aktif: true }   # harian 06:00
+  wf2_publikasi: { cron: "0 15 * * *",  aktif: true }   # harian 15:00; minimal 3 jam sebelum post_time paling awal
+  wf3_analisis:  { cron: "0 7 * * 1",   aktif: true }   # Senin 07:00
+  wf4_snapshot:  { cron: "0 */6 * * *", aktif: true }   # tiap 6 jam
+  # workflow opsional atau buatan sendiri: tambahkan baris di sini (lihat workflows/opsional.md dan workflows/_template.md)
+
 research_sources:             # titik awal riset Planner; sumber primer untuk niche-mu
   - <URL situs atau feed>
 ```

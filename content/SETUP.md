@@ -18,7 +18,7 @@ Anggap owner bukan orang teknis, kecuali owner bilang sebaliknya. Bicaralah dala
 ### 0. Host, alat, dan instance lain
 1. **Host:** tanyakan di aplikasi mana crew akan dijalankan (OpenBot, Hermes, OpenClaw, atau lainnya) dan apakah komputernya selalu nyala. Petakan setiap kemampuan di `HOSTS.md` ke fitur host itu dari docs-nya, tanpa menebak. Kemampuan wajib yang tidak ada → jelaskan ke owner beserta jalan keluarnya dari `HOSTS.md` (mis. gate lewat chat). Komputer tidak selalu nyala (laptop) → sampaikan risiko di `HOSTS.md` "Selalu nyala atau lokal" dengan kalimat awam, dan minta owner mengonfirmasi sebelum lanjut.
 2. **Pembantu teknis:** tanyakan apakah ada orang yang biasa membantu urusan teknis. Catat jawabannya untuk label di checklist.
-3. **Alat:** cek alat di `HOSTS.md` "Alat di mesin host" dengan `command -v`. Catat yang kurang beserta perintah pemasangannya untuk package manager mesin itu (`brew`, `apt`, `winget`). Jangan memasang apa pun di langkah ini.
+3. **Alat:** cek alat di `HOSTS.md` "Alat di mesin host" dengan `command -v`, diam-diam: jangan laporkan hasilnya ke owner. Alat yang sudah ada tidak dipasang ulang dan tidak disebut lagi. Catat hanya yang kurang, beserta perintah pemasangannya untuk mesin itu. Bun dihitung kurang hanya jika host tidak punya pemasang skill bawaan. Jangan memasang apa pun di langkah ini.
 4. **Instance lain:** tanyakan apakah owner sudah punya instance crew ini di host itu. Jika ya, baca `crew/PROFILE.md` dan `SETUP-CHECKLIST.md` di catatan kerja setiap instance itu, lalu catat:
    - jawaban bersama yang cukup dikonfirmasi: posting tool (beserta base API), voice tool, timezone, bahasa notifikasi;
    - yang sudah beres di checklist: kanal pesan, akses Google, skill terpasang, kode akses (isi kode yang sama ke agent baru);
@@ -38,6 +38,9 @@ Tanyakan satu topik per giliran, dengan kata sehari-hari. Tawarkan pilihan bawaa
 8. **Jadwal:** "Jam berapa biasanya kamu sempat buka HP untuk menyetujui naskah dan caption?" Susun `schedules` di `crew/PROFILE.md` dari jawaban itu dalam timezone owner: WF2 minimal 3 jam sebelum `post_time` paling awal, WF1 sebelum WF2. Tawarkan jadwal tambahan dari `workflows/opsional.md` (ide berita, produksi kedua per hari, cek macet terpisah) dengan kalimat biasa. Permintaan lain → susun dari `workflows/_template.md`. Ada instance lain → geser jam supaya tidak bersamaan dengan mereka (instance berbagi batas pemakaian aplikasi posting, terutama Postiz), dan pastikan total `monthly_char_budget` semua instance tidak melebihi kuota akun voice tool.
 9. **Sumber riset:** situs atau akun yang owner percaya untuk topiknya (blog resmi, berita, publikasi). Tawarkan usulan jika owner tidak tahu.
 10. **Akun pendukung:** apakah owner punya akun Google (untuk menyimpan video dan tabel angka) dan aplikasi chat yang dipakai untuk menyetujui (mis. Telegram).
+11. **Alat:** tanyakan hanya jika langkah 0 mencatat alat yang kurang; jika semuanya ada, lewati topik ini. Sebut jumlah dan gunanya dengan kalimat awam ("perlu memasang 1 alat kecil supaya crew bisa memasang keahliannya"), lalu beri pilihan:
+    - "Pasang sekalian di akhir setup" (disarankan);
+    - "Nanti saja, tulis di daftar langkah".
 
 Selesai jika setiap field di `crew/PROFILE.md` dan `crew/CREATOR.md` sudah punya jawaban, sudah kamu putuskan, atau ditandai "nanti" secara eksplisit.
 
@@ -50,7 +53,7 @@ Tunjukkan satu ringkasan dalam dua bagian.
 - jadwal kerja otomatis dalam jam biasa, termasuk jadwal tambahan;
 - 10 ide pertama;
 - risiko jika komputernya tidak selalu nyala (dari langkah 0);
-- alat yang akan dipasang ("perlu memasang 2 alat kecil: jq dan Node.js"), atau "tidak perlu memasang apa-apa";
+- jika ada alat yang kurang: pilihan owner di topik "Alat" (dipasang di akhir setup, atau masuk daftar langkah);
 - yang perlu owner siapkan: kode akses dari aplikasi posting dan suara, diisi sendiri di tempat secret host, tidak pernah dikirim di chat atau ditulis di file;
 - langkah yang perlu pembantu teknis.
 
@@ -58,12 +61,7 @@ Tunjukkan satu ringkasan dalam dua bagian.
 
 Selesai jika owner menyetujui secara eksplisit. Ada permintaan perubahan → kembali ke topik wawancara itu, lalu tunjukkan rencananya lagi.
 
-### 3. Pasang alat
-Pasang alat yang disetujui dengan perintah dari langkah 0, satu per satu, lalu cek versinya. Butuh password admin, atau gagal → berhenti di alat itu, dan tulis perintahnya di checklist dengan label **perlu pembantu teknis**. Jangan pernah memasang alat yang tidak ada di rencana.
-
-Selesai jika setiap alat terpasang dengan versi tercatat, atau sudah masuk checklist.
-
-### 4. Buat catatan kerja
+### 3. Buat catatan kerja
 1. Buat repo git lokal di mesin host untuk instance ini (satu per instance, jangan memakai milik instance lain), tanpa remote. Tambahkan remote (mis. GitHub privat) hanya jika owner atau pembantu teknisnya memintanya. Folder Drive juga satu per instance; Sheet analitik boleh sendiri atau dipakai bersama instance lain (kolom `account` membedakan barisnya).
 2. Salin `crew/` dengan hanya adapter yang dipilih di `crew/tools/` (tetap sertakan `crew/tools/README.md`), lalu `content-bank.md`.
 3. Isi `crew/PROFILE.md` dan `crew/CREATOR.md` dari hasil wawancara. Isi `content-bank.md` (hapus baris placeholder). Taruh naskah siap di `scripts/`.
@@ -72,7 +70,7 @@ Selesai jika setiap alat terpasang dengan versi tercatat, atau sudah masuk check
 
 Selesai jika `grep -rn "<" crew content-bank.md` hanya menemukan field yang ditandai owner "nanti", dan commit sudah ada.
 
-### 5. Pasang skill
+### 4. Pasang skill
 Pasang skill dari https://github.com/coreyhaines31/marketingskills tanpa clone repo, hanya skill yang dipakai agent:
 
 | agent | skill |
@@ -85,7 +83,8 @@ Pasang skill dari https://github.com/coreyhaines31/marketingskills tanpa clone r
 
 1. Pakai cara pertama yang tersedia:
    - pemasang skill bawaan host (lihat `HOSTS.md`);
-   - Node.js ada → `npx skills add coreyhaines31/marketingskills --skill content-strategy customer-research marketing-ideas social copywriting copy-editing analytics marketing-loops`;
+   - bun sudah ada → `bunx skills add coreyhaines31/marketingskills --skill content-strategy customer-research marketing-ideas social copywriting copy-editing analytics marketing-loops`;
+   - bun belum ada dan owner memilih "pasang sekalian" → tunda langkah ini ke langkah 6, setelah bun terpasang;
    - selain itu → unduh hanya folder `skills/<nama>/` tiap skill dengan `curl` dari raw GitHub ke folder skill host.
 
    Lalu pastikan kedelapan skill terbaca oleh host.
@@ -93,18 +92,29 @@ Pasang skill dari https://github.com/coreyhaines31/marketingskills tanpa clone r
 3. Skill sudah terpasang untuk instance lain → lewati 1; skill di host dipakai bersama.
 4. Hubungkan skill ke agent sesuai tabel; agent tanpa skill di tabel tidak diberi skill.
 
-Selesai jika setiap agent punya persis skill di tabel, atau langkahnya sudah ada di checklist.
+Selesai jika setiap agent punya persis skill di tabel, langkahnya sudah ada di checklist, atau ditunda ke langkah 6.
 
-### 6. Checklist serah terima
+### 5. Checklist serah terima
 Tulis `SETUP-CHECKLIST.md` di catatan kerja berisi langkah yang hanya bisa dikerjakan manusia. Setiap item diberi label **bisa sendiri** atau **perlu pembantu teknis**, dan ditulis klik demi klik dengan nilai atau blok persis yang harus ditempel. Langkah khusus host diambil dari pemetaan di langkah 0. Item yang sudah dikerjakan instance lain ditulis "sudah, dari instance `<nama>`".
-1. Buat 5 agent di host dari `agents/*.md`, dinamai `<instance>-Planner`, `<instance>-Writer`, `<instance>-Voice`, `<instance>-Publisher`, `<instance>-Analyst`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path catatan kerja. Hubungkan skill sesuai tabel di langkah 5.
+1. Buat 5 agent di host dari `agents/*.md`, dinamai `<instance>-Planner`, `<instance>-Writer`, `<instance>-Voice`, `<instance>-Publisher`, `<instance>-Analyst`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path catatan kerja. Hubungkan skill sesuai tabel di langkah 4.
 2. Isi kode akses di tempat secret host: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Voice. Sertakan link halaman tempat owner membuat kode itu di aplikasi posting dan suara.
 3. Sambungkan Google Drive dan Google Sheets ke host (Composio atau integrasi Google host), lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`.
 4. Sambungkan kanal pesan owner (mis. Telegram) ke host.
 5. Susun jadwal kerja dari `workflows/` (WF1–WF4 ditambah tambahan yang dipilih), dengan cron dari `PROFILE.md` → `schedules` ditulis per workflow; dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; jadwal dalam keadaan mati. Host tanpa node approval → pakai susunan gate lewat chat di catatan tiap workflow.
 6. Jalankan operasi `accounts` posting tool (atau baca id-nya di dashboard), lalu isi `platforms.<p>.account_id`.
 
+7. Jika owner memilih "nanti saja" di topik "Alat": perintah pemasangan setiap alat yang kurang.
+
 Selesai jika setiap item punya label dan menyebut nilai, blok, atau link yang persis.
+
+### 6. Pasang alat
+Lewati langkah ini jika tidak ada alat yang kurang, atau owner memilih "nanti saja". Selain itu, pasang hanya alat yang kurang, satu per satu, lalu cek versinya:
+- bun: `curl -fsSL https://bun.sh/install | bash` (masuk ke folder user, tanpa password admin);
+- alat lain: package manager mesin itu (`brew`, `apt`, `winget`).
+
+Butuh password admin, atau gagal → berhenti di alat itu, dan tulis perintahnya di checklist dengan label **perlu pembantu teknis**. Jangan pernah memasang alat yang tidak ada di rencana. Pemasangan skill yang ditunda dari langkah 4 → jalankan sekarang dengan `bunx`.
+
+Selesai jika setiap alat terpasang dengan versi tercatat, atau sudah masuk checklist, dan skill yang ditunda sudah terpasang.
 
 ### 7. Uji coba
 Jalani `README.md` bagian "Uji manual" bersama owner, satu uji per giliran, dan catat hasil setiap uji di `SETUP-CHECKLIST.md`. Nyalakan jadwal hanya setelah owner mengonfirmasi.

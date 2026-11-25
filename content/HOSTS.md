@@ -43,12 +43,12 @@ Jadwal hanya berjalan saat mesin host hidup dan terhubung internet. Di laptop (m
 
 ## Alat di mesin host
 
-Perintah agent memakai bash dengan alat berikut. Agent setup mengecek dan memasang yang kurang (`SETUP.md` langkah 0).
+Perintah agent memakai bash dengan alat berikut. Agent setup mengecek di `SETUP.md` langkah 0 dan, jika owner memilih, memasang hanya yang kurang di langkah 6. Alat yang sudah ada tidak dipasang ulang.
 
 | alat | dipakai untuk |
 |---|---|
 | `git` | semua agent |
 | `curl`, `jq`, `base64` | voice tool dan posting tool |
-| Node.js (`npx`) | hanya jika skill dipasang lewat `npx skills` |
+| bun (`bunx`) | hanya jika host tidak punya pemasang skill bawaan; tanpa bun, skill diunduh dengan `curl` |
 
 Windows: butuh WSL atau Git Bash, karena perintah agent berbasis bash.

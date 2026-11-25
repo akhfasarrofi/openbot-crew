@@ -1,7 +1,7 @@
 # Posting adapter: Tebar
 
 - Docs: https://docs.tebar.app/api (acuan utama untuk isi request).
-- REST base: `https://api.tebar.app/v1`. MCP: `https://api.tebar.app/mcp` (pakai jika MCP jalan di OpenBot; operasinya sama).
+- REST base: `https://api.tebar.app/v1`. MCP: `https://api.tebar.app/mcp` (pakai jika host mendukung MCP; operasinya sama).
 - Auth: `Authorization: Bearer $POSTING_API_KEY` (format key `tb_live_…`, read atau read-write). API dan MCP butuh paket berbayar (Starter ke atas); paket Free mengembalikan 403 `plan_required`.
 - Rate limit: 60 request/menit + 5 per akun terhubung (maks 600), dipakai bersama oleh REST dan MCP. 429 disertai `Retry-After`.
 

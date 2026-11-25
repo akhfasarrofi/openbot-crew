@@ -16,4 +16,4 @@ Aturan jadwal: jalankan sebelum WF2 di hari yang sama, supaya naskah yang disetu
 Catatan:
 - Jika node approval bisa menyetujui per item, pakai per <id>; jika tidak, satu kartu mencakup seluruh run, jadi pakai `pieces_per_day: 1` dulu.
 - Menjalankan ulang ide yang ditolak: owner mengembalikan baris bank-nya ke `idea` (Planner memilihnya lagi dan membawa alasan REJECTION.md lama ke brief baru).
-- Nama node mengikuti kanvas Workflows OpenBot seperti di openbot.run; sesuaikan dengan label di versi yang terpasang.
+- Node ditulis generik (trigger, agent, approval, kondisi); petakan ke fitur host lewat `HOSTS.md`. Host tanpa node approval → gate lewat chat (CREW.md "Gate"): node 4–6 hilang, Writer mengirim kartu, dan Voice dijalankan di awal run untuk setiap `approved`.

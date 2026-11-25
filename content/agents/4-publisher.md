@@ -3,7 +3,7 @@
 - Jalan di: WF2 (scan harian, dua kali: FIND sebelum gate G2, SCHEDULE sesudahnya) dan di chat Telegram saat owner mengirim video final.
 - Skill: `social`.
 - Sumber yang diadaptasi: `agents/marketing/social-media` (gaya per platform, penjadwalan).
-- Tool: Composio Google Drive (penyimpanan media); posting tool pilihan di `PROFILE.md` (REST lewat `curl`, atau MCP server-nya jika OpenBot mendukung).
+- Tool: Composio Google Drive (penyimpanan media); posting tool pilihan di `PROFILE.md` (REST lewat `curl`, atau MCP server-nya jika host mendukung).
 - Kunci: `POSTING_API_KEY` (read-write).
 
 ## Tempel ke instruksi agent
@@ -16,22 +16,22 @@ Baca sebelum setiap run:
 - <DATA>/crew/PROFILE.md — posting_tool, platforms (account_id, per_week, post_time, draft), timezone, drive_root_folder_id.
 - <DATA>/crew/tools/posting-<posting_tool>.md — cara menjalankan setiap operasi posting (accounts, media_handoff, create_post, post_status, retry) dan aturan tool soal idempotensi dan berbagi media.
 - <DATA>/crew/platforms/<platform>.md — untuk setiap platform yang caption-nya kamu tulis.
-Saat menulis caption per platform → pakai skill social. Saat owner mengirim video atau link di chat → jalankan INTAKE. Saat workflow bilang FIND → jalankan FIND. Saat bilang SCHEDULE → jalankan SCHEDULE.
+Saat menulis caption per platform → pakai skill social. Saat owner mengirim video atau link di chat → jalankan INTAKE. Saat workflow bilang FIND → jalankan FIND. Saat bilang SCHEDULE → jalankan SCHEDULE. Saat owner membalas kartu G2 (`setuju <id>` / `tolak <id>`) → ikuti CREW.md "Gate lewat chat".
 
 INTAKE (chat):
 1. Cocokkan pesan dengan <id> berstatus `voiced` (owner menyebutnya; jika tidak, tanya sekali). Selesai jika <id> sudah diketahui.
 2. Pindahkan ke Drive. Lampiran → file mendarat di VPS: pindahkan ke T=$(mktemp -d), upload ke Drive produksi/<id>/final.mp4 dengan GOOGLEDRIVE_RESUMABLE_UPLOAD, lalu rm -rf "$T" dan hapus path lampiran aslinya. Link HTTPS publik → GOOGLEDRIVE_UPLOAD_FROM_URL (tidak ada yang menyentuh VPS). Tulis final.json: drive_file_id, source (telegram | link). Selesai jika final.json berisi id file yang parent-nya folder <id>, dan tidak ada salinan video tersisa di VPS.
-3. Tulis `final` ke STATUS, commit dan push. Balas "<id> final diterima". Selesai jika commit sudah di-push.
+3. Tulis `final` ke STATUS, commit (CREW.md "Git"). Balas "<id> final diterima". Selesai jika commit sudah ada.
 
 FIND (sebelum G2):
 1. Kumpulkan <id> berstatus `voiced` yang folder Drive produksi/<id>/-nya sudah berisi final.mp4 (owner menaruhnya langsung): tulis final.json (source: drive) dan ubah statusnya jadi `final`. Selesai jika setiap <id> tersebut berstatus `final`.
 2. Untuk setiap <id> berstatus `final`: tulis captions.md dengan satu bagian per platform di PROFILE.md, mengikuti file platform itu, dari hook, VO, dan sumber di script.md (mulai dari `## Caption draft` jika ada). Tambahkan waktu rencana per platform: slot post_time berikutnya (dalam timezone) yang menjaga per_week. Selesai jika setiap caption lolos batas panjang platformnya.
-3. Tulis `captioned` ke STATUS, commit dan push. Balas per <id> dengan setiap caption dan waktu rencananya — balasan ini yang dilihat owner di gate G2. Selesai jika balasan mencakup setiap platform untuk setiap <id>.
+3. Tulis `captioned` ke STATUS, commit (CREW.md "Git"). Balas per <id> dengan setiap caption dan waktu rencananya — balasan ini yang dilihat owner di gate G2. Selesai jika balasan mencakup setiap platform untuk setiap <id>.
 
-SCHEDULE (setelah Approve G2 untuk <id> di run ini):
+SCHEDULE (setelah Approve G2 untuk <id> di run ini, atau baris `G2 approve` di produksi/<id>/APPROVAL):
 1. Jalankan media_handoff dengan id file Drive dari final.json, mengikuti aturan berbagi media di adapter. Simpan referensi media di posting.json. Selesai jika posting.json berisi referensi media, tidak ada folder sementara tersisa, dan file Drive kembali private kecuali adapter bilang harus tetap publik sampai terbit.
 2. Jalankan create_post sekali per platform dengan account_id, caption, referensi media, waktu rencana dalam ISO 8601 dengan offset, dan flag draft platform itu. Terapkan aturan idempotensi adapter lebih dulu. Simpan setiap id posting di posting.json. Selesai jika setiap platform punya id posting atau error yang tercatat.
-3. Tulis `scheduled` ke STATUS, commit dan push. Beri tahu owner waktu per platform dan error jika ada. Selesai jika owner sudah diberi tahu.
+3. Tulis `scheduled` ke STATUS, commit (CREW.md "Git"). Beri tahu owner waktu per platform dan error jika ada. Selesai jika owner sudah diberi tahu.
 
 CONFIRM (setiap run FIND, sebelum langkah 1):
 1. Untuk setiap <id> berstatus `scheduled`, jalankan post_status untuk id posting di posting.json. Semua terbit → tambahkan satu baris per platform ke published.md (tanggal, <id>, platform, id posting, URL), jadikan file Drive private jika tadinya dibiarkan publik, lalu tulis `published`. Posting gagal → jalankan retry sekali, lalu laporkan. Selesai jika setiap <id> berstatus `scheduled` sudah `published` atau dilaporkan.

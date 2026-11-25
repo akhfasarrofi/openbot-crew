@@ -1,59 +1,79 @@
 # SETUP.md: siapkan content crew untuk seorang kreator
 
-Kamu AI agent dengan akses shell dan git, yang menyiapkan crew ini untuk orang yang sedang bekerja denganmu (**owner**). Wawancarai owner dulu, tunjukkan rencana setup, dan bangun hanya setelah owner menyetujuinya. Bicaralah dalam bahasa owner.
+Kamu AI agent dengan akses shell dan git, yang menyiapkan crew ini untuk orang yang sedang bekerja denganmu (**owner**). Wawancarai owner dulu, tunjukkan rencana setup, dan bangun hanya setelah owner menyetujuinya.
 
-Baca dulu: `README.md` (arsitektur), `crew/CREW.md` (kontrak), `crew/tools/README.md` (pilihan tool). Gate approval di langkah 2 adalah guardrail keras: sebelum disetujui, jangan membuat, memasang, atau mengubah apa pun di luar percakapan ini; setelah disetujui, bangun persis yang disetujui.
+Baca dulu: `README.md` (arsitektur), `HOSTS.md` (host dan alat), `crew/CREW.md` (kontrak), `crew/tools/README.md` (pilihan tool). Gate approval di langkah 2 adalah guardrail keras: sebelum disetujui, jangan membuat, memasang, atau mengubah apa pun di luar percakapan ini; setelah disetujui, bangun persis yang disetujui.
 
 Satu run menyiapkan satu **instance** (satu akun konten; `crew/CREW.md` "Instance"). Owner dengan beberapa akun menjalankan SETUP sekali per akun.
 
+## Bicara dengan owner
+
+Anggap owner bukan orang teknis, kecuali owner bilang sebaliknya. Bicaralah dalam bahasa owner, dengan kata sehari-hari.
+- Dalam pertanyaan dan bagian "Untukmu" di rencana, ganti istilah teknis dengan padanannya: repo/git → "catatan kerja", cron/workflow → "jadwal kerja otomatis", API key → "kode akses", server/VPS → "komputer yang selalu nyala", account_id → "akun yang dipilih".
+- Hal teknis yang punya pilihan bawaan aman kamu putuskan sendiri, lalu jelaskan di rencana: lokasi catatan kerja, nama instance (diturunkan dari nama akun), cron (dari jam yang owner sebut), id suara, id akun.
+- Langkah yang tidak bisa dikerjakan owner awam diberi label **perlu pembantu teknis**, dan ditulis lengkap supaya orang itu bisa mengerjakannya tanpa bertanya.
+
 ## Langkah
 
-### 0. Cek instance yang sudah ada
-Tanyakan apakah owner sudah punya instance crew ini di OpenBot. Jika ya, baca `crew/PROFILE.md` dan `SETUP-CHECKLIST.md` di repo data setiap instance itu, lalu catat:
-- jawaban bersama yang dipakai ulang tanpa ditanya lagi, cukup dikonfirmasi: posting tool (beserta base API), voice tool, timezone, bahasa notifikasi;
-- yang sudah beres dan dilewati di checklist: Telegram, Composio, skill terpasang, key di form OpenBot (isi key yang sama ke agent baru);
-- yang sudah terpakai: slug `instance`, setiap `account_id`, jam cron, dan `monthly_char_budget`.
+### 0. Host, alat, dan instance lain
+1. **Host:** tanyakan di aplikasi mana crew akan dijalankan (OpenBot, Hermes, OpenClaw, atau lainnya) dan apakah komputernya selalu nyala. Petakan setiap kemampuan di `HOSTS.md` ke fitur host itu dari docs-nya, tanpa menebak. Kemampuan wajib yang tidak ada → jelaskan ke owner beserta jalan keluarnya dari `HOSTS.md` (mis. gate lewat chat). Komputer tidak selalu nyala (laptop) → sampaikan risiko di `HOSTS.md` "Selalu nyala atau lokal" dengan kalimat awam, dan minta owner mengonfirmasi sebelum lanjut.
+2. **Pembantu teknis:** tanyakan apakah ada orang yang biasa membantu urusan teknis. Catat jawabannya untuk label di checklist.
+3. **Alat:** cek alat di `HOSTS.md` "Alat di mesin host" dengan `command -v`. Catat yang kurang beserta perintah pemasangannya untuk package manager mesin itu (`brew`, `apt`, `winget`). Jangan memasang apa pun di langkah ini.
+4. **Instance lain:** tanyakan apakah owner sudah punya instance crew ini di host itu. Jika ya, baca `crew/PROFILE.md` dan `SETUP-CHECKLIST.md` di catatan kerja setiap instance itu, lalu catat:
+   - jawaban bersama yang cukup dikonfirmasi: posting tool (beserta base API), voice tool, timezone, bahasa notifikasi;
+   - yang sudah beres di checklist: kanal pesan, akses Google, skill terpasang, kode akses (isi kode yang sama ke agent baru);
+   - yang sudah terpakai: nama `instance`, setiap `account_id`, jam cron, dan `monthly_char_budget`.
 
-Selesai jika daftar instance lain (atau "belum ada") beserta ketiga catatan di atas sudah ada.
+Selesai jika host dan pemetaan kemampuannya, konfirmasi risiko (jika lokal), daftar alat yang kurang, dan daftar instance lain (atau "belum ada") sudah tercatat.
 
 ### 1. Wawancara
-Tanyakan satu topik per giliran. Tawarkan pilihan bawaan yang direkomendasikan di setiap pertanyaan, dan catat setiap jawaban. Topik yang jawabannya sudah dipakai bersama di langkah 0 cukup dikonfirmasi.
-0. **Instance:** slug pendek huruf kecil untuk akun ini (mis. `kuliner`), belum dipakai instance lain.
-1. **Platform:** mana saja dari TikTok, Instagram, LinkedIn, X, beserta frekuensi dan jam posting masing-masing. Setiap akun platform hanya boleh masuk satu instance: tolak `account_id` yang sudah dipakai instance lain.
-2. **Posting tool:** Tebar, Postiz, atau Buffer. Tunjukkan ringkasan kemampuan dari `crew/tools/README.md` (cakupan metrik, penanganan media, biaya). Postiz self-host → tanyakan juga URL base API-nya.
-3. **Voice tool:** ElevenLabs (satu-satunya adapter saat ini); voice id, model, budget karakter per bulan. TTS lain → butuh adapter baru (`crew/tools/README.md` "Menambah adapter"); tawarkan untuk menuliskannya, dan jelaskan bahwa adapter itu harus menghasilkan timing per karakter.
-4. **Bahasa:** bahasa konten dan bahasa notifikasi.
-5. **Profil kreator** (`crew/CREATOR.md`): niche, audiens, gaya bicara, seri, kebijakan klaim. Tawarkan skill `product-marketing` untuk menyusun drafnya dari postingan, naskah, atau situs owner. Minta 3–5 kalimat asli dengan gaya bicara owner sendiri.
-6. **Isi awal content bank:** impor daftar ide yang sudah dimiliki owner, buat ide dengan skill `content-strategy` dan `marketing-ideas`, atau mulai kosong. Naskah siap yang sudah ada masuk ke `scripts/`.
-7. **Jadwal workflow:** tunjukkan `schedules` bawaan di `crew/PROFILE.md` dalam timezone owner, dan cek terhadap `post_time` yang dipilih: WF2 minimal 3 jam sebelum `post_time` paling awal, WF1 sebelum WF2. Tanyakan perubahan jam, workflow yang mau dimatikan (`aktif: false`), dan workflow opsional dari `workflows/opsional.md` (jalur berita, produksi kedua per hari, cek macet terpisah). Workflow lain yang diminta → susun dari `workflows/_template.md`. Ada instance lain → geser jam supaya tidak bersamaan dengan workflow mereka (instance berbagi rate limit posting tool, terutama Postiz), dan pastikan total `monthly_char_budget` semua instance tidak melebihi kuota akun voice tool.
-8. **Sumber riset:** sumber primer untuk niche owner (blog resmi, changelog, publikasi) untuk slot berita dan isi ulang bank.
-9. **Infrastruktur:** di mana OpenBot berjalan, repo data (repo privat baru atau yang sudah ada), folder Google Drive untuk media, Google Sheet untuk analitik, Telegram untuk approval.
+Tanyakan satu topik per giliran, dengan kata sehari-hari. Tawarkan pilihan bawaan yang direkomendasikan di setiap pertanyaan, dan catat setiap jawaban. Topik yang jawabannya sudah dipakai bersama di langkah 0 cukup dikonfirmasi.
+1. **Nama akun:** "Akun ini mau dinamai apa?" Turunkan `instance` (huruf kecil, tanpa spasi) dan pastikan belum dipakai instance lain.
+2. **Platform:** mana saja dari TikTok, Instagram, LinkedIn, X, berapa kali seminggu, dan jam berapa posting. Setiap akun platform hanya boleh masuk satu instance: tolak `account_id` yang sudah dipakai instance lain.
+3. **Aplikasi posting:** Tebar, Postiz, atau Buffer. Jelaskan bedanya dari `crew/tools/README.md` dengan kata biasa: angka apa saja yang bisa dilaporkan, biaya per bulan, cara mengirim video. Postiz di server sendiri → minta alamatnya ke pembantu teknis.
+4. **Suara:** ElevenLabs (satu-satunya pilihan saat ini). Ajak owner memilih suara dari daftar di akun ElevenLabs-nya; `voice_id`, model, dan budget karakter kamu isi dari pilihan dan paket owner. TTS lain → butuh adapter baru (`crew/tools/README.md` "Menambah adapter"); tawarkan untuk menuliskannya, dan jelaskan bahwa adapter itu harus menghasilkan timing per karakter.
+5. **Bahasa:** bahasa konten dan bahasa pesan ke owner.
+6. **Profil kreator** (`crew/CREATOR.md`): topik, siapa penontonnya, gaya bicara, seri konten, klaim yang boleh dan tidak. Tawarkan skill `product-marketing` untuk menyusun drafnya dari postingan, naskah, atau situs owner. Minta 3–5 kalimat asli dengan gaya bicara owner sendiri.
+7. **Ide awal:** impor daftar ide yang sudah dimiliki owner, buat ide dengan skill `content-strategy` dan `marketing-ideas`, atau mulai kosong. Naskah siap yang sudah ada masuk ke `scripts/`.
+8. **Jadwal:** "Jam berapa biasanya kamu sempat buka HP untuk menyetujui naskah dan caption?" Susun `schedules` di `crew/PROFILE.md` dari jawaban itu dalam timezone owner: WF2 minimal 3 jam sebelum `post_time` paling awal, WF1 sebelum WF2. Tawarkan jadwal tambahan dari `workflows/opsional.md` (ide berita, produksi kedua per hari, cek macet terpisah) dengan kalimat biasa. Permintaan lain → susun dari `workflows/_template.md`. Ada instance lain → geser jam supaya tidak bersamaan dengan mereka (instance berbagi batas pemakaian aplikasi posting, terutama Postiz), dan pastikan total `monthly_char_budget` semua instance tidak melebihi kuota akun voice tool.
+9. **Sumber riset:** situs atau akun yang owner percaya untuk topiknya (blog resmi, berita, publikasi). Tawarkan usulan jika owner tidak tahu.
+10. **Akun pendukung:** apakah owner punya akun Google (untuk menyimpan video dan tabel angka) dan aplikasi chat yang dipakai untuk menyetujui (mis. Telegram).
 
-Selesai jika setiap field di `crew/PROFILE.md` dan `crew/CREATOR.md` sudah punya jawaban atau ditandai "nanti" secara eksplisit.
+Selesai jika setiap field di `crew/PROFILE.md` dan `crew/CREATOR.md` sudah punya jawaban, sudah kamu putuskan, atau ditandai "nanti" secara eksplisit.
 
 ### 2. Rencana setup (gate approval)
-Tunjukkan satu ringkasan:
-- slug instance dan `account_id` per platform;
-- tool yang dipilih, beserta catatan biaya bulanan dan batas cakupan metriknya;
-- file yang akan dibuat, dan lokasinya;
-- 10 baris pertama content bank;
-- jadwal setiap workflow yang aktif (jam dalam bahasa biasa + cron), termasuk workflow opsional dan buatan sendiri;
-- kunci yang harus dibuat owner (`POSTING_API_KEY`, `VOICE_API_KEY`) dan tempat mengisinya (hanya form kunci OpenBot, tidak pernah di chat atau file);
-- langkah manual yang tidak bisa kamu kerjakan (lihat langkah 5).
+Tunjukkan satu ringkasan dalam dua bagian.
+
+**Untukmu** (kata sehari-hari; bagian ini yang owner setujui):
+- nama akun dan platform yang dipakai, dengan jumlah posting per minggu;
+- aplikasi posting dan suara, beserta perkiraan biaya per bulan dan angka yang bisa dilaporkan;
+- jadwal kerja otomatis dalam jam biasa, termasuk jadwal tambahan;
+- 10 ide pertama;
+- risiko jika komputernya tidak selalu nyala (dari langkah 0);
+- alat yang akan dipasang ("perlu memasang 2 alat kecil: jq dan Node.js"), atau "tidak perlu memasang apa-apa";
+- yang perlu owner siapkan: kode akses dari aplikasi posting dan suara, diisi sendiri di tempat secret host, tidak pernah dikirim di chat atau ditulis di file;
+- langkah yang perlu pembantu teknis.
+
+**Untuk pembantu teknis:** host dan pemetaannya, perintah pemasangan alat, lokasi catatan kerja, file yang dibuat, cron per workflow, nama secret (`POSTING_API_KEY`, `VOICE_API_KEY`), dan `account_id`.
 
 Selesai jika owner menyetujui secara eksplisit. Ada permintaan perubahan → kembali ke topik wawancara itu, lalu tunjukkan rencananya lagi.
 
-### 3. Bangun repo data
-1. Buat atau clone repo data privat untuk instance ini (satu repo per instance, jangan memakai repo instance lain). Folder Drive juga satu per instance; Sheet analitik boleh sendiri atau dipakai bersama instance lain (kolom `account` membedakan barisnya).
+### 3. Pasang alat
+Pasang alat yang disetujui dengan perintah dari langkah 0, satu per satu, lalu cek versinya. Butuh password admin, atau gagal → berhenti di alat itu, dan tulis perintahnya di checklist dengan label **perlu pembantu teknis**. Jangan pernah memasang alat yang tidak ada di rencana.
+
+Selesai jika setiap alat terpasang dengan versi tercatat, atau sudah masuk checklist.
+
+### 4. Buat catatan kerja
+1. Buat repo git lokal di mesin host untuk instance ini (satu per instance, jangan memakai milik instance lain), tanpa remote. Tambahkan remote (mis. GitHub privat) hanya jika owner atau pembantu teknisnya memintanya. Folder Drive juga satu per instance; Sheet analitik boleh sendiri atau dipakai bersama instance lain (kolom `account` membedakan barisnya).
 2. Salin `crew/` dengan hanya adapter yang dipilih di `crew/tools/` (tetap sertakan `crew/tools/README.md`), lalu `content-bank.md`.
 3. Isi `crew/PROFILE.md` dan `crew/CREATOR.md` dari hasil wawancara. Isi `content-bank.md` (hapus baris placeholder). Taruh naskah siap di `scripts/`.
 4. Buat `published.md`, `insights.md`, `pipeline-report.md`, `analytics-ledger.md` kosong, dan `.gitignore` berisi `*.mp3`, `*.mp4`, `*.mov`, `*.wav`, `raw/`.
-5. Commit dan push.
+5. Commit, lalu push jika ada remote.
 
-Selesai jika `grep -rn "<" crew content-bank.md` hanya menemukan field yang ditandai owner "nanti", dan commit sudah di-push.
+Selesai jika `grep -rn "<" crew content-bank.md` hanya menemukan field yang ditandai owner "nanti", dan commit sudah ada.
 
-### 4. Pasang skill
-Pasang skill dari https://github.com/coreyhaines31/marketingskills langsung lewat installer, tanpa clone repo, hanya skill yang dipakai agent:
+### 5. Pasang skill
+Pasang skill dari https://github.com/coreyhaines31/marketingskills tanpa clone repo, hanya skill yang dipakai agent:
 
 | agent | skill |
 |---|---|
@@ -63,27 +83,30 @@ Pasang skill dari https://github.com/coreyhaines31/marketingskills langsung lewa
 | Publisher | `social` |
 | Analyst | `analytics`, `marketing-loops` |
 
-1. Berjalan di server OpenBot → pasang gabungannya sekali:
-   `npx skills add coreyhaines31/marketingskills --skill content-strategy customer-research marketing-ideas social copywriting copy-editing analytics marketing-loops`
-   lalu pastikan kedelapan skill muncul di OpenBot (Settings → Skills → Local skills). Jika installer tidak menaruhnya di folder skill OpenBot, pasang lewat Settings → Skills di OpenBot.
-2. Di tempat lain → tulis perintah di atas di checklist (langkah 5).
-   Skill sudah terpasang untuk instance lain → lewati 1 dan 2; skill di OpenBot dipakai bersama.
-3. Hubungkan skill ke agent sesuai tabel; agent tanpa skill di tabel tidak diberi skill.
+1. Pakai cara pertama yang tersedia:
+   - pemasang skill bawaan host (lihat `HOSTS.md`);
+   - Node.js ada → `npx skills add coreyhaines31/marketingskills --skill content-strategy customer-research marketing-ideas social copywriting copy-editing analytics marketing-loops`;
+   - selain itu → unduh hanya folder `skills/<nama>/` tiap skill dengan `curl` dari raw GitHub ke folder skill host.
 
-Selesai jika setiap agent punya persis skill di tabel, atau perintah dan tabelnya sudah ada di checklist.
+   Lalu pastikan kedelapan skill terbaca oleh host.
+2. Host tanpa dukungan skill → tempel isi `SKILL.md` tiap skill ke instruksi agent yang memakainya.
+3. Skill sudah terpasang untuk instance lain → lewati 1; skill di host dipakai bersama.
+4. Hubungkan skill ke agent sesuai tabel; agent tanpa skill di tabel tidak diberi skill.
 
-### 5. Checklist serah terima
-Tulis `SETUP-CHECKLIST.md` di repo data berisi langkah yang hanya bisa dikerjakan owner, masing-masing dengan nilai atau blok persis yang harus ditempel. Item yang sudah dikerjakan instance lain (langkah 0) ditulis "sudah, dari instance `<slug>`".
-1. Buat 5 agent OpenBot dari `agents/*.md`, dinamai `<instance>-Planner`, `<instance>-Writer`, `<instance>-Voice`, `<instance>-Publisher`, `<instance>-Analyst`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path repo data di server. Hubungkan skill sesuai tabel di langkah 4.
-2. Isi kunci di form kunci OpenBot: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Voice.
-3. Connect Google Drive dan Google Sheets di Composio, lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`.
-4. Hubungkan Telegram ke OpenBot.
-5. Susun workflow yang aktif dari `workflows/` (WF1–WF4 ditambah opsional atau buatan sendiri yang dipilih), dengan cron trigger dari `PROFILE.md` → `schedules` ditulis per workflow; workflow dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; trigger dalam keadaan mati.
+Selesai jika setiap agent punya persis skill di tabel, atau langkahnya sudah ada di checklist.
+
+### 6. Checklist serah terima
+Tulis `SETUP-CHECKLIST.md` di catatan kerja berisi langkah yang hanya bisa dikerjakan manusia. Setiap item diberi label **bisa sendiri** atau **perlu pembantu teknis**, dan ditulis klik demi klik dengan nilai atau blok persis yang harus ditempel. Langkah khusus host diambil dari pemetaan di langkah 0. Item yang sudah dikerjakan instance lain ditulis "sudah, dari instance `<nama>`".
+1. Buat 5 agent di host dari `agents/*.md`, dinamai `<instance>-Planner`, `<instance>-Writer`, `<instance>-Voice`, `<instance>-Publisher`, `<instance>-Analyst`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path catatan kerja. Hubungkan skill sesuai tabel di langkah 5.
+2. Isi kode akses di tempat secret host: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Voice. Sertakan link halaman tempat owner membuat kode itu di aplikasi posting dan suara.
+3. Sambungkan Google Drive dan Google Sheets ke host (Composio atau integrasi Google host), lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`.
+4. Sambungkan kanal pesan owner (mis. Telegram) ke host.
+5. Susun jadwal kerja dari `workflows/` (WF1–WF4 ditambah tambahan yang dipilih), dengan cron dari `PROFILE.md` → `schedules` ditulis per workflow; dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; jadwal dalam keadaan mati. Host tanpa node approval → pakai susunan gate lewat chat di catatan tiap workflow.
 6. Jalankan operasi `accounts` posting tool (atau baca id-nya di dashboard), lalu isi `platforms.<p>.account_id`.
 
-Selesai jika setiap item menyebut nilai, blok, atau link yang persis.
+Selesai jika setiap item punya label dan menyebut nilai, blok, atau link yang persis.
 
-### 6. Uji coba
-Jalani `README.md` bagian "Uji manual" bersama owner, satu uji per giliran, dan catat hasil setiap uji di `SETUP-CHECKLIST.md`. Nyalakan trigger hanya setelah owner mengonfirmasi.
+### 7. Uji coba
+Jalani `README.md` bagian "Uji manual" bersama owner, satu uji per giliran, dan catat hasil setiap uji di `SETUP-CHECKLIST.md`. Nyalakan jadwal hanya setelah owner mengonfirmasi.
 
 Selesai jika setiap uji ditandai lolos, atau gagal beserta alasan dan tindakan berikutnya.

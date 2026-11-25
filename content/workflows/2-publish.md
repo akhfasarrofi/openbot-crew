@@ -1,6 +1,6 @@
 # WF2 Publikasi (harian)
 
-Video final → caption → gate G2 → jadwal lewat posting tool. Video masuk di luar workflow: owner mengirim `final.mp4` atau link ke Publisher di chat Telegram (INTAKE memindahkannya ke Drive), atau menaruhnya langsung di folder Drive `produksi/<id>/` (FIND menemukannya).
+Video final → caption → gate G2 → jadwal lewat posting tool. Video masuk di luar workflow: owner mengirim `final.mp4` atau link ke Publisher di kanal pesan owner (INTAKE memindahkannya ke Drive), atau menaruhnya langsung di folder Drive `produksi/<id>/` (FIND menemukannya).
 
 | # | node | konfigurasi |
 |---|---|---|
@@ -16,3 +16,4 @@ Aturan jadwal: minimal 3 jam sebelum `post_time` paling awal di `PROFILE.md`, su
 
 Catatan:
 - Jika kanvas tidak punya node kondisi, biarkan node 4 jalan dengan kartu kosong lalu Deny.
+- Host tanpa node approval → gate lewat chat (CREW.md "Gate"): node 3–6 hilang, Publisher mengirim kartu dari FIND, dan pesan node 2 menjadi `Jalankan CONFIRM, SCHEDULE untuk captioned yang punya G2 approve di APPROVAL, lalu FIND.`

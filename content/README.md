@@ -1,6 +1,10 @@
-# content crew (OpenBot)
+# content crew
 
-Template crew agent OpenBot untuk content creator mana pun: LinkedIn, TikTok, X, Instagram. Jalan otomatis 24x7. Kamu turun tangan di tiga titik: approve naskah (G1), produksi video dari VO, approve caption + jadwal (G2).
+Template crew agent untuk content creator mana pun: LinkedIn, TikTok, X, Instagram. Jalan di host agent mana pun yang punya kemampuan di `HOSTS.md` (OpenBot, Hermes, OpenClaw, …), otomatis 24x7 jika host-nya selalu nyala.
+
+> **Di laptop?** Jadwal hanya jalan saat laptop hidup. Konten tertunda tidak hilang, tapi jam posting bisa mundur ke slot berikutnya dan ide berita bisa basi. Untuk 24x7 pakai server/VPS. Detail: `HOSTS.md` → "Selalu nyala atau lokal".
+
+ Kamu turun tangan di tiga titik: approve naskah (G1), produksi video dari VO, approve caption + jadwal (G2).
 
 ```
 WF1 harian 06:00   Planner → Writer → ✋G1 naskah → Voice (voice tool) → notif ke kamu
@@ -37,28 +41,29 @@ Agent **tidak menyimpan media di VPS**. `vo.mp3` dan `final.mp4` hanya ada di Go
 | `crew/CREATOR.md` | positioning, audiens, suara, seri, kebijakan klaim (isi sendiri)                                 |
 | `crew/PROFILE.md` | pengaturan: bahasa, posting tool, voice tool, ritme per platform                                 |
 | `crew/tools/`     | kontrak operasi + adapter Tebar, Postiz, Buffer, ElevenLabs                                      |
+| `HOSTS.md`        | kemampuan host yang dibutuhkan, pemetaan per host, risiko host lokal, alat yang perlu ada              |
 | `SETUP.md`        | runbook untuk AI agent yang menyiapkan crew ini untukmu                                          |
 | `crew/platforms/` | aturan caption per platform                                                                      |
 | `content-bank.md` | tabel ide                                                                                        |
-| `agents/1-5`      | Planner, Writer, Voice, Publisher, Analyst: blok "Tempel ke instruksi agent" ditempel ke OpenBot |
+| `agents/1-5`      | Planner, Writer, Voice, Publisher, Analyst: blok "Tempel ke instruksi agent" ditempel ke host      |
 | `workflows/`      | spesifikasi node WF1–WF4, workflow opsional, dan template workflow buatan sendiri                |
 
-Agent dari awesome-openclaw-agents tidak di-install langsung: OpenBot tidak membaca `SOUL.md`. Bagian yang berguna sudah dilebur ke instruksi tiap agent (sumbernya tercatat di header file agent). `creative/video-ad-creator` dan `creative/short-form-video` bukan agent di sini: intinya tool `video_generate`/`music_generate` milik OpenClaw, sedangkan video kamu produksi sendiri. `video-scripter` dan `storyboard-writer` dilebur ke Writer (shot list, cover, open loop) dan Voice (timing per scene).
+Agent dari awesome-openclaw-agents tidak di-install langsung. Bagian yang berguna sudah dilebur ke instruksi tiap agent (sumbernya tercatat di header file agent). `creative/video-ad-creator` dan `creative/short-form-video` bukan agent di sini: intinya tool `video_generate`/`music_generate` milik OpenClaw, sedangkan video kamu produksi sendiri. `video-scripter` dan `storyboard-writer` dilebur ke Writer (shot list, cover, open loop) dan Voice (timing per scene).
 
 ## Setup
 
-Cara termudah: berikan repo ini ke AI agent-mu (Claude Code, Codex, atau agent OpenBot) dan katakan "siapkan content crew untukku". Agent mengikuti `SETUP.md`: wawancara (platform, posting tool, voice, niche, content bank), menunjukkan rencana setup, menunggu persetujuanmu, lalu menyiapkan repo data dan checklist langkah manual.
+Cara termudah: berikan repo ini ke AI agent-mu (Claude Code, Codex, atau agent di host-mu) dan katakan "siapkan content crew untukku". Agent mengikuti `SETUP.md`: wawancara (platform, posting tool, voice, niche, content bank), menunjukkan rencana setup, menunggu persetujuanmu, lalu menyiapkan repo data dan checklist langkah manual.
 
 Mau manual? Ikuti langkah di `SETUP.md` sendiri. Yang kamu butuhkan:
 
-1. **OpenBot di server** dengan provider CLI sudah login, Telegram, dan Composio (Google Drive + Google Sheets).
+1. **Host agent** (OpenBot, Hermes, OpenClaw, …) dengan kemampuan di `HOSTS.md`, kanal pesan (mis. Telegram), dan akses Google Drive + Sheets (mis. Composio). Alat yang kurang di mesin itu (git, jq, dan lainnya) dipasang oleh agent setup setelah kamu setuju.
 2. **Posting tool** (Tebar, Postiz, atau Buffer) dengan akun sosmed terhubung dan API key → `POSTING_API_KEY`.
 3. **Voice tool** (ElevenLabs): API key → `VOICE_API_KEY`, voice id, budget karakter.
-4. **Repo data privat** untuk `crew/` yang sudah diisi, `content-bank.md`, `scripts/`, dan hasil kerja agent.
+4. **Tidak perlu GitHub.** Catatan kerja (pengaturan, ide, naskah, laporan) disimpan sebagai repo git lokal di mesin host. GitHub atau remote lain opsional, untuk cadangan.
 
 ### Banyak akun
 
-Punya beberapa akun dengan niche dan tujuan berbeda (mis. 3 akun TikTok)? Jalankan setup sekali per akun. Setiap akun menjadi satu **instance**: repo data, `CREATOR.md`, content bank, folder Drive, jadwal, serta 5 agent dan workflow sendiri (dinamai `<instance>-Planner`, `<instance> WF1`, …). Yang dipakai bersama: OpenBot, Telegram, Composio, skill, posting tool, dan voice tool. Setiap pesan dan kartu approval diawali `[<instance>]`.
+Punya beberapa akun dengan niche dan tujuan berbeda (mis. 3 akun TikTok)? Jalankan setup sekali per akun. Setiap akun menjadi satu **instance**: repo data, `CREATOR.md`, content bank, folder Drive, jadwal, serta 5 agent dan workflow sendiri (dinamai `<instance>-Planner`, `<instance> WF1`, …). Yang dipakai bersama: host, kanal pesan, akses Google, skill, posting tool, dan voice tool. Setiap pesan dan kartu approval diawali `[<instance>]`.
 
 ## Uji manual (urut)
 
@@ -73,9 +78,9 @@ Punya beberapa akun dengan niche dan tujuan berbeda (mis. 3 akun TikTok)? Jalank
 
 ## Risiko
 
-- **Lisensi OpenBot PolyForm Noncommercial**: akun yang dimonetisasi butuh lisensi komersial.
+- **Lisensi host**: cek lisensi host-mu. OpenBot memakai PolyForm Noncommercial: akun yang dimonetisasi butuh lisensi komersial.
 - **Agent jalan `danger-full-access`** (bisa menjalankan perintah tanpa konfirmasi). Pakai key dengan scope minimum, VPS khusus, dan deploy key repo data saja.
 - **Posting otomatis**: Publisher hanya membuat posting setelah G2. Tetap pantau minggu pertama.
-- **Belum terverifikasi**: nama node kanvas OpenBot, dukungan MCP OpenBot, lokasi lampiran Telegram di VPS, apakah posting tool bisa fetch link download Drive (file besar memunculkan halaman konfirmasi Drive), nama tool Composio di instalasimu, dan poin bertanda `unverified` di adapter.
+- **Belum terverifikasi**: pemetaan host selain rancangan OpenBot (`HOSTS.md`), nama node dan dukungan MCP di host, lokasi lampiran chat di mesin host, apakah posting tool bisa fetch link download Drive (file besar memunculkan halaman konfirmasi Drive), nama tool Composio di instalasimu, dan poin bertanda `unverified` di adapter.
 - **Analitik**: cakupan metrik tergantung posting tool (lihat `crew/tools/README.md`); LinkedIn personal dan X umumnya tanpa metrik. Angka 24 jam bisa kurang karena platform telat melapor.
 - **Biaya**: paket posting tool (lihat cost notes di adapter) dan karakter voice tool.

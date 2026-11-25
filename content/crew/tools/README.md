@@ -53,7 +53,7 @@ TTS tanpa timing butuh langkah forced alignment di adapter-nya yang menghasilkan
 
 ## Kunci
 
-`POSTING_API_KEY` dan `VOICE_API_KEY`, diisi lewat form kunci OpenBot. Adapter hanya merujuk nama ini.
+`POSTING_API_KEY` dan `VOICE_API_KEY`, diisi lewat tempat secret host (`HOSTS.md`). Adapter hanya merujuk nama ini.
 
 ## Menambah adapter
 

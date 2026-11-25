@@ -1,11 +1,11 @@
 # PROFILE.md: pengaturan
 
 ```yaml
-instance: <slug, huruf kecil, mis. kuliner>   # nama instance; unik per akun di OpenBot ini
+instance: <slug, huruf kecil, mis. kuliner>   # nama instance; unik per akun di host ini
 data_root: <path absolut repo data di VPS>
 timezone: <mis. Asia/Jakarta>
 content_language: <mis. id>   # bahasa naskah dan caption
-notify_language: <mis. id>    # bahasa pesan Telegram
+notify_language: <mis. id>    # bahasa pesan ke owner
 
 posting_tool: <tebar | postiz | buffer>   # adapter di crew/tools/posting-<tool>.md
 posting_api_base: <hanya untuk tool self-host, mis. https://postiz.example.com/api/public/v1>

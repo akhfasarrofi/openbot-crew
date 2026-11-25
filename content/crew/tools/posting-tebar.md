@@ -33,12 +33,12 @@ Cakupan: TikTok, Instagram, YouTube, Threads, Facebook. LinkedIn dan X: tidak ad
 Kesegaran data: posting di bawah 2 hari diperbarui per jam, sampai 14 hari tiap 6 jam, setelahnya harian; TikTok/Meta bisa telat sampai 48 jam.
 
 ## external_posts
-`GET /v1/platform-posts?from=&to=` (maks 45 hari), posting yang dibuat di luar Tebar.
+`GET /v1/platform-posts?from=&to=` (maks 45 hari), posting yang dibuat di luar Tebar. Respons mencakup semua akun di workspace Tebar: ambil hanya `account_id` di `PROFILE.md`.
 
 ## sync
 `POST /v1/insights/sync` (maks sekali per 5 menit; 202 `running` → cek path yang sama dengan GET sampai `done`).
 
 ## Aturan
-- Idempotensi: header `Idempotency-Key: <id>-<platform>` di `create_post`.
+- Idempotensi: header `Idempotency-Key: <instance>-<id>-<platform>` di `create_post`.
 - Berbagi media: publik hanya sampai `media_handoff` selesai.
 - Catatan biaya: posting X dibayar dari saldo Tebar, Rp400 per posting, Rp4.000 jika berisi link (posting gagal dikembalikan).

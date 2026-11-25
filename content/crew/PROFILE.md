@@ -1,6 +1,7 @@
 # PROFILE.md: pengaturan
 
 ```yaml
+instance: <slug, huruf kecil, mis. kuliner>   # nama instance; unik per akun di OpenBot ini
 data_root: <path absolut repo data di VPS>
 timezone: <mis. Asia/Jakarta>
 content_language: <mis. id>   # bahasa naskah dan caption
@@ -22,7 +23,7 @@ voice_tool: <elevenlabs>      # adapter di crew/tools/voice-<tool>.md
 voice:
   voice_id: <voice id>
   model_id: <mis. eleven_multilingual_v2>
-  monthly_char_budget: <mis. 100000>
+  monthly_char_budget: <mis. 100000>   # bagian instance ini dari kuota voice; total semua instance ≤ kuota akun vendor
 
 analytics_spreadsheet_id: <id Google Sheet dengan tab bernama Snapshots; lihat CREW.md "Sheet analitik">
 drive_root_folder_id: <id folder Google Drive; media disimpan di produksi/<id>/ di sini>

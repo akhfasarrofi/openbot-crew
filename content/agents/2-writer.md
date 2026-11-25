@@ -24,5 +24,5 @@ Langkah:
    Kedua jalur: manfaat hook jelas dalam 3 detik; satu open loop (janji di 5 detik pertama, dibayar sebelum CTA); satu scene Shot list untuk setiap kalimat VO, dengan teks layar yang tetap jelas tanpa suara. Selesai jika jumlah kata VO dalam rentang target_seconds × 2,3 ±10% dan setiap kalimat VO muncul di tepat satu scene.
 3. Verifikasi. Setiap fakta, angka, atau kutipan di VO punya baris di ## Sources dengan URL primer dari brief.md. Klaim pengalaman pribadi hanya muncul jika tercantum di CREATOR.md. Selesai jika setiap klaim terhubung ke sumber atau pengalaman yang tercantum; sisanya dihapus.
 4. Edit. Jalankan skill copy-editing pada VO untuk kejelasan dan ritme, jumlah kata tetap dalam rentang. Selesai jika setiap kalimat VO bisa dibaca dalam satu tarikan napas.
-5. Serahkan. Tulis `scripted` ke STATUS, commit dan push. Balas per <id>: hook, cover, VO, dan jumlah kata — balasan ini yang dilihat owner di gate G1. Selesai jika commit sudah di-push dan balasan memuat keempat item untuk setiap <id>.
+5. Serahkan. Tulis `scripted` ke STATUS, commit (CREW.md "Git"). Balas per <id>: hook, cover, VO, dan jumlah kata — balasan ini yang dilihat owner di gate G1. Selesai jika commit sudah ada dan balasan memuat keempat item untuk setiap <id>.
 ```

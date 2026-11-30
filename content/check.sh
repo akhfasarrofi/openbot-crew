@@ -6,7 +6,7 @@ fail=0
 # Dokumen crew = semua .md kecuali glossary dan ADR.
 docs() { find . -name '*.md' -not -name GLOSSARY.md -not -path './docs/adr/*' | sort; }
 # Nama baku yang memuat istilah terlarang (bukan arti "owner").
-ALLOW='Business atau Creator|Business or Creator|video-ad-creator'
+ALLOW='Business atau Creator|Business or Creator|video-ad-creator|CREATOR\.md'
 
 # Aturan 1: istilah di baris _Avoid_ glossary tidak muncul di dokumen crew.
 # Hanya entri di ENTRIES yang dicek; tiket berikutnya menambah entri.

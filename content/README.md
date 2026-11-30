@@ -78,6 +78,19 @@ Mau manual? Ikuti langkah di `SETUP.md` sendiri. Yang kamu butuhkan:
 
 Punya beberapa akun dengan niche dan tujuan berbeda (mis. 3 akun TikTok)? Jalankan setup sekali per akun. Setiap akun menjadi satu **instance**: repo data, `NICHE.md`, content bank, folder Drive, jadwal, serta 5 agent dan workflow sendiri (dinamai `<instance>-Planner`, `<instance> WF1`, …). Yang dipakai bersama: host, kanal pesan, akses Google, skill, posting tool, dan voice tool. Setiap pesan dan kartu approval diawali `[<instance>]`.
 
+## Upgrade instance lama
+
+Instance yang dibuat sebelum modul opsional: di catatan kerja instance itu, ganti nama `crew/CREATOR.md` menjadi `crew/NICHE.md` (`git mv`), lalu tambahkan bagian ini ke `crew/NICHE.md` (ubah ke `nonaktif` bila owner tidak memakainya):
+
+```
+## Modul opsional
+- modul_suara: aktif
+- modul_maskot: aktif
+- modul_referensi: aktif
+```
+
+Ganti juga rujukan `CREATOR.md` di instruksi agent dan workflow instance itu menjadi `NICHE.md`. Jika `PROFILE.md` punya entri `youtube`, ganti `made_for_kids` yang belum dijawab owner dengan placeholder `<ya|tidak>`.
+
 ## Uji manual (urut)
 
 1. Workflow dummy dengan approval: kartu muncul di Telegram, Deny menghentikan run.

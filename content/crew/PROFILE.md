@@ -46,13 +46,9 @@ schedules:
   wf1_produksi:  { cron: "30 10 * * 1,3,5", aktif: true }   # Senin, Rabu, Jumat 10:30 (3x seminggu, sesuai per_week: 3)
   wf2_publikasi: { cron: "0 13 * * *",  aktif: true }   # harian 13:00; sekitar 6,5 jam sebelum post_time 19:30
   wf3_analisis:  { cron: "30 8 * * 1",   aktif: true }   # Senin 08:30
-  wf4_snapshot:  { cron: "0 9 * * 1",   aktif: false }  # nonaktif: digabung ke wf3 (snapshot lalu pipeline, Senin 08:30)
 
-research_sources:
-  - https://developer.mozilla.org/en-US/blog/
-  - https://github.blog/
-  - https://news.ycombinator.com/
-  - https://nvd.nist.gov/
-  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-  - blog resmi bahasa dan framework yang dibahas
+research_sources:   # diisi saat wawancara setup (SETUP.md): sumber primer niche owner
+  - <sumber riset 1: URL blog resmi, feed, atau dokumentasi>
+  - <sumber riset 2>
+  - <sumber riset 3>
 ```

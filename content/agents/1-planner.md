@@ -2,7 +2,7 @@
 
 - Jalan di: WF1 (harian, node pertama).
 - Skill (dari marketingskills): `content-strategy`, `customer-research`, `marketing-ideas`.
-- Sumber yang diadaptasi dari awesome-openclaw-agents: `agents/marketing/social-media` (kalender konten), `agents/marketing/reddit-scout` (mencari pertanyaan yang diajukan audiens).
+- Sumber yang diadaptasi dari awesome-openclaw-agents: `agents/marketing/social-media` (kalender konten).
 - Kunci: tidak ada.
 
 ## Tempel ke instruksi agent

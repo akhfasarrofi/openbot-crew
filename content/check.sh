@@ -113,7 +113,7 @@ rule_neutral_profile() {
 rule_role_map() {
   local row src dst table
   table=$(awk '/^## Peta peran/{f=1;next} /^## /{f=0} f&&/^\|/' ../README.md)
-  for row in 'TikTok|Writer' 'LinkedIn|Video Director' 'YouTube|Writer' 'Instagram|Writer' 'X|Writer' 'echo|Planner' 'multimedia-content-pipeline|Planner' 'social-media|Publisher' 'storyboard writer|Video Director' 'video scripter|Writer' 'report generator|Analyst'; do
+  for row in 'TikTok|platforms/tiktok.md' 'LinkedIn|platforms/linkedin.md' 'LinkedIn|Video Director' 'YouTube|platforms/youtube.md' 'Instagram|platforms/instagram.md' 'X|platforms/x.md' 'echo|Writer' 'multimedia-content-pipeline|bukan agent' 'social-media|Planner' 'social-media|Writer' 'social-media|Publisher' 'social-media|Analyst' 'storyboard writer|Video Director' 'video scripter|Writer' 'report generator|Analyst'; do
     src=${row%%|*}; dst=${row#*|}
     echo "$table" | awk -F'|' -v s="$src" -v d="$dst" '{gsub(/^ +| +$/,"",$2)} $2==s && index($3,d){ok=1} END{exit !ok}' \
       || { echo "FAIL [role-map] ../README.md: tabel Peta peran tidak punya baris \"$src\" → $dst"; fail=1; }

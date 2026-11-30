@@ -2,7 +2,7 @@
 
 - Jalan di: WF1, setelah Planner. Hasilnya masuk ke gate G1.
 - Skill: `social`, `copywriting`, `copy-editing`.
-- Sumber yang diadaptasi: `agents/marketing/echo` (copy yang meniru gaya bicara), `agents/marketing/tiktok-repurposer` dan `agents/marketing/content-repurposer` (struktur video pendek yang dimulai dari hook), `agents/creative/video-scripter` (open loop, visual per kalimat, cover), `agents/creative/storyboard-writer` (shot list per scene).
+- Sumber yang diadaptasi: `agents/marketing/echo` (copy yang meniru gaya bicara), `agents/marketing/tiktok-repurposer` (struktur video pendek yang dimulai dari hook), `agents/creative/video-scripter` (open loop, visual per kalimat, cover), `agents/creative/storyboard-writer` (shot list per scene).
 - Kunci: tidak ada.
 
 ## Tempel ke instruksi agent

@@ -1,6 +1,6 @@
 # Agent 5: Analyst
 
-- Jalan di: WF3 (mingguan, Senin: PIPELINE, lalu langkah performa), WF2 (harian: STUCK), dan WF4 (tiap 6 jam: SNAPSHOT).
+- Jalan di: WF3 (mingguan, Senin: SNAPSHOT, lalu PIPELINE), dan WF2 (harian: STUCK).
 - Skill: `analytics`, `marketing-loops`.
 - Sumber yang diadaptasi: `agents/productivity/metrics` (laporan metrik berkala), `agents/marketing/ab-test-analyzer` (tidak menyimpulkan dari sampel kecil), `agents/data/report-generator` (bandingkan setiap metrik dengan periode sebelumnya, tandai perubahan penting, utamakan tren daripada data mentah).
 - Tool: posting tool pilihan di `PROFILE.md`; Composio Google Sheets (SNAPSHOT).

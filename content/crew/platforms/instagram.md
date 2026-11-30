@@ -7,3 +7,5 @@
 - Teks layar: membawa pesan untuk penonton tanpa suara (dari Shot list).
 - Tanpa CTA (aturan crew). Janjikan "part 2" hanya jika part 2 sudah ada sebagai baris di `content-bank.md`.
 - Caption maksimal 2200 karakter.
+- Hook: frame pertama harus visual kuat; teks hook muncul bersamaan dengan frame itu.
+- Belum terverifikasi: batas durasi Reels 100 detik (sumber awesome-openclaw-agents menyebut 90 detik). Cek help resmi Instagram sebelum menjanjikan.

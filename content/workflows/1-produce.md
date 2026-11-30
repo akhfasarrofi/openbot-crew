@@ -10,12 +10,18 @@ Ide → brief → naskah → gate G1 → referensi Pinterest + storyboard (hyper
 | 4 | Approval: G1 | tampilkan balasan Writer. Approve → node 5. Deny → node 6. |
 | 5 | Agent: Video Director | pesan: `Tulis approved ke STATUS untuk <ids>, lalu jalankan langkah S1 sampai S3 (referensi Pinterest + storyboard; jika brief menargetkan LinkedIn, storyboard juga memuat rencana slideshow). Jangan buat suara.` |
 | 5a | Approval: GS | tampilkan pesan storyboard dari Video Director (lampiran `storyboard.html`). Approve → node 5a-ok. Deny dengan catatan → node 5a-fix. |
-| 5a-ok | Agent: Video Director | pesan: `GS disetujui untuk <ids>. Tulis storyboard-approved ke STATUS, lalu jalankan langkah 1 sampai 6 (suara, pratinjau video; jika brief menargetkan LinkedIn, juga pratinjau slideshow; jika hanya LinkedIn, tanpa suara).` |
+| 5a-ok | Agent: Video Director | pesan: `GS disetujui untuk <ids>. Tulis storyboard-approved ke STATUS, lalu jalankan langkah 1 sampai 6 (suara, pratinjau video; jika `modul_suara` nonaktif: langkah 4 sampai 6 saja; jika brief menargetkan LinkedIn, juga pratinjau slideshow; jika hanya LinkedIn, tanpa suara).` |
 | 5a-fix | Agent: Video Director | pesan: `Owner meminta perbaikan storyboard <ids>: <catatan>. Perbaiki sekali per catatan dan kirim storyboard baru (STATUS tetap storyboarded).` |
 | 5b | Approval: G1.5 | tampilkan pesan pratinjau dari Video Director (lampiran `preview.html`). Approve → node 5c. Deny dengan catatan → node 5d. |
 | 5c | Agent: Video Director | pesan: `G1.5 disetujui untuk <ids>. Tulis preview-approved ke STATUS, lalu jalankan langkah 7 sampai 9 (render video; jika brief menargetkan LinkedIn, juga ekspor slide PNG + slides.pdf ke Drive).` |
 | 5d | Agent: Video Director | pesan: `Owner meminta perbaikan pratinjau <ids>: <catatan>. Perbaiki sekali per catatan dan kirim pratinjau baru (STATUS tetap previewed).` |
 | 6 | Agent: Writer | pesan: `Owner menolak <ids> di G1 dengan alasan: <catatan deny>. Tulis rejected ke STATUS dan REJECTION.md (baris pertama gate: G1, lalu alasannya), lalu commit.` |
+
+Modul opsional (`NICHE.md` → `modul_suara`, `modul_maskot`, `modul_referensi`): Video Director membaca saklar di setiap node 5, 5a-ok, 5c. Modul nonaktif dilewati, bukan ditunggu; node dan gate tetap sama.
+- `modul_referensi: nonaktif`: node 5 melewati S1, storyboard langsung dari Shot list; kartu GS tanpa referensi.
+- `modul_suara: nonaktif`: node 5a-ok melewati langkah 1 sampai 3 (tanpa ElevenLabs, STATUS `voiced` tidak ditulis); pratinjau dibuat dari `storyboard-approved` dan STATUS menjadi `previewed`.
+- `modul_maskot: nonaktif`: storyboard, pratinjau, dan render tanpa maskot; nama akun tetap tampil.
+- Gate G1, GS, G1.5 dan nilai STATUS lain tidak berubah untuk kombinasi modul apa pun.
 
 Aturan jadwal: jalankan sebelum WF2 di hari yang sama, supaya video yang sudah dirender hari ini bisa masuk produksi caption.
 

@@ -44,7 +44,7 @@ Semua pekerjaan ada di `<DATA>`, repo git privat di VPS (path-nya diatur di `cre
 | `approved` | workflow, Approve G1 | owner menyetujui naskah |
 | `storyboarded` | Video Director | `storyboard.html` + `storyboard.md` sudah dikirim ke owner, menunggu gate GS. Belum ada suara ElevenLabs |
 | `storyboard-approved` | Video Director | owner menyetujui storyboard; suara ElevenLabs boleh dibuat |
-| `voiced` | Video Director | `vo.mp3` (suara dari `PROFILE.md`) ada di Drive, `vo.json` + `timestamps.json` sudah di-commit |
+| `voiced` | Video Director (dilewati jika `modul_suara: nonaktif`: `storyboard-approved` langsung ke `previewed`) | `vo.mp3` (suara dari `PROFILE.md`) ada di Drive, `vo.json` + `timestamps.json` sudah di-commit |
 | `previewed` | Video Director | `preview.html` sudah dikirim ke owner, menunggu gate G1.5 |
 | `preview-approved` | Video Director | owner menyetujui pratinjau; render MP4 boleh jalan |
 | `final` | Video Director (atau Publisher lewat INTAKE) | `final.mp4` ada di Drive, `final.json` sudah di-commit |
@@ -132,7 +132,7 @@ Satu repo data = satu **instance** = satu akun konten dengan niche dan tujuannya
 
 ## Identitas konten (maskot dan nama akun)
 
-Setiap video wajib memuat maskot dan nama akun tujuan posting sepanjang video (`mascot` dan `account_names` di `PROFILE.md`). Aset maskot ada di `branding/maskot-final/`. Maskot di pojok kiri atas, nama akun di sebelahnya; penutup memakai maskot besar tanpa ajakan apa pun. Tidak ada CTA sama sekali, baik di suara maupun di layar: tanpa "follow", "like", "komen", "share", atau tombol Follow. VO tidak pernah menyebut nama akun atau nama owner; nama akun hanya tampil di layar. Jika konten dijadwalkan ke beberapa platform, buat satu pratinjau/video per platform dengan nama akun masing-masing.
+Setiap video wajib memuat maskot (jika `modul_maskot: aktif` di `NICHE.md`; nonaktif: tanpa maskot, nama akun tetap) dan nama akun tujuan posting sepanjang video (`mascot` dan `account_names` di `PROFILE.md`). Aset maskot ada di `branding/maskot-final/`. Maskot di pojok kiri atas, nama akun di sebelahnya; penutup memakai maskot besar tanpa ajakan apa pun. Tidak ada CTA sama sekali, baik di suara maupun di layar: tanpa "follow", "like", "komen", "share", atau tombol Follow. VO tidak pernah menyebut nama akun atau nama owner; nama akun hanya tampil di layar. Jika konten dijadwalkan ke beberapa platform, buat satu pratinjau/video per platform dengan nama akun masing-masing.
 
 ## Format per platform
 

@@ -49,5 +49,5 @@ Dokumen tentang topik, suara, dan gaya konten owner. Disimpan di `crew/NICHE.md`
 _Avoid_: Creator profile, persona
 
 **Modul opsional**:
-Bagian pipeline video yang boleh dimatikan owner lewat `PROFILE.md` (suara, maskot, referensi visual).
+Bagian pipeline video yang boleh dimatikan owner lewat saklar `modul_*` di `crew/NICHE.md` (suara, maskot, referensi visual).
 _Avoid_: Plugin, fitur tambahan

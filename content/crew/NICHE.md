@@ -27,8 +27,14 @@ Isi setiap `<...>`. Planner, Writer, dan Publisher membaca file ini sebelum seti
 |---|---|---|---|
 | <nama> | <tutorial / mitos vs fakta / cerita / berita> | <...> | <40%> |
 
+## Modul opsional
+Saklar `aktif` atau `nonaktif`. Modul nonaktif dilewati crew: tidak ada langkah, secret, atau file terkait, dan STATUS tidak menunggunya.
+- modul_suara: aktif   # nonaktif: tanpa ElevenLabs, tanpa `VOICE_API_KEY`, video tanpa VO
+- modul_maskot: aktif   # nonaktif: tanpa maskot di layar; nama akun tetap tampil
+- modul_referensi: aktif   # nonaktif: tanpa referensi Pinterest; storyboard langsung dari Shot list
+
 ## Maskot dan nama akun
-- Maskot: <nama maskot>; aset di `branding/` (lihat `branding/README.md`).
+- Maskot (hanya jika `modul_maskot: aktif`): <nama maskot>; aset di `branding/` (lihat `branding/README.md`).
 - Nama akun per platform: <lihat `PROFILE.md` → `account_names`>. Nama tidak dibacakan di VO dan tidak ada CTA.
 
 ## Kebijakan klaim

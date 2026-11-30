@@ -40,7 +40,17 @@ rule_host_workflows() {
   done
 }
 
-# Aturan 3: nama fitur khusus host hanya di folder adapter (hosts/) dan kontrak (HOSTS.md).
+# Aturan 3: tiap saklar modul opsional ada di NICHE.md (aktif|nonaktif) dan dirujuk Video Director, WF1, dan SETUP.
+rule_optional_modules() {
+  local m f
+  for m in modul_suara modul_maskot modul_referensi; do
+    grep -Eq "^- $m: (aktif|nonaktif)( |$)" crew/NICHE.md || { echo "FAIL [optional-modules] crew/NICHE.md: saklar $m tidak ada"; fail=1; }
+    for f in agents/3-video-director.md workflows/1-produce.md SETUP.md; do
+      grep -q "$m" "$f" || { echo "FAIL [optional-modules] $f: tidak merujuk $m"; fail=1; }
+    done
+  done
+}
+# Aturan 4: nama fitur khusus host hanya di folder adapter (hosts/) dan kontrak (HOSTS.md).
 HOST_TERMS='OpenBot|node approval|SOUL\.md'
 rule_host_terms() {
   local f hit
@@ -53,7 +63,7 @@ rule_host_terms() {
   done
 }
 
-# Aturan 4: setiap adapter memuat bagian wajib (HOSTS.md "Bagian wajib adapter") dan baris status.
+# Aturan 5: setiap adapter memuat bagian wajib (HOSTS.md "Bagian wajib adapter") dan baris status.
 SECTIONS=("Instruksi agent" "Jadwal" "Gate" "Secret" "Skill" "Status" "Batasan diketahui")
 rule_adapter_sections() {
   local f s
@@ -67,7 +77,7 @@ rule_adapter_sections() {
   done
 }
 
-# Aturan 5: hanya OpenBot yang boleh berstatus "teruji".
+# Aturan 6: hanya OpenBot yang boleh berstatus "teruji".
 rule_only_openbot_teruji() {
   local f
   for f in hosts/*.md; do
@@ -80,6 +90,7 @@ rule_only_openbot_teruji() {
   done
 }
 
-RULES=(rule_avoid_terms rule_host_workflows rule_host_terms rule_adapter_sections rule_only_openbot_teruji)
+
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

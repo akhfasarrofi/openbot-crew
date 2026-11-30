@@ -25,7 +25,7 @@ openclaw automations add --name "<instance> WF1" --cron "30 10 * * 1,3,5" --tz "
 - Cron diambil dari `crew/PROFILE.md` → `schedules`. Cron 5 field masuk `--cron` dan timezone owner masuk `--tz`. Tanpa `--tz`, OpenClaw memakai timezone mesin Gateway.
 - `openclaw cron` adalah alias `openclaw automations`; subcommand `add` beralias `create`.
 - Job dan histori disimpan di database SQLite OpenClaw, bukan di file `cron/jobs.json`. Jangan membuat atau mengedit file itu.
-- Jadwal mulai mati: jalankan `openclaw automations disable <id>` setelah `add`, lalu `enable <id>` setelah owner mengonfirmasi (`SETUP.md`). Uji satu job dengan `run <id> --wait`. Lihat histori dengan `runs <id>`.
+- Jadwal mulai mati: jalankan `openclaw automations disable <id>` setelah `add`, lalu `enable <id>` setelah owner mengonfirmasi (`SETUP.md`). `add` dan `disable` dua perintah terpisah, tidak atomik (opsi membuat job dalam keadaan disabled tidak terverifikasi): job aktif sesaat. Buat job di luar menit terjadwalnya, lalu langsung `disable`. Uji satu job dengan `run <id> --wait`. Lihat histori dengan `runs <id>`.
 - Menit 0 dengan jam wildcard di-stagger sampai 5 menit; `--exact` mematikannya.
 - Day-of-month dan day-of-week bersamaan dihitung OR, bukan AND.
 - Satu job memicu satu agent. Langkah agent berikutnya di `workflows/*.md` dipicu job tambahan atau oleh agent itu sendiri (belum diverifikasi, lihat Batasan diketahui).

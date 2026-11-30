@@ -140,6 +140,16 @@ rule_made_for_kids() {
   return 0
 }
 
-RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan rule_platform_files rule_made_for_kids)
+# Aturan 13: adapter yang membuat jadwal lalu mematikannya (pause/disable) menyebut balapan dan menyuruh membuat di luar menit terjadwal.
+rule_pause_race() {
+  local f
+  for f in hosts/*.md; do
+    grep -qE 'cron pause|automations disable' "$f" || continue
+    grep -q 'di luar menit terjadwal' "$f" || { echo "FAIL [pause-race] $f: create lalu pause tidak atomik, tidak ada peringatan \"di luar menit terjadwal\""; fail=1; }
+  done
+  return 0
+}
+
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan rule_platform_files rule_made_for_kids rule_pause_race)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

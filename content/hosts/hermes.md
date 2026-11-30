@@ -32,7 +32,7 @@ hermes -p <instance>-planner cron create "30 10 * * 1,3,5" "<pesan node agent da
 
 - Pesan = teks pesan pada node agent di `workflows/*.md`. Langkah setelah gate dijalankan oleh balasan owner di chat (bagian Gate), bukan oleh cron.
 - Satu cron job memakai satu profile. Node yang dijalankan agent lain dipicu lewat balasan gate atau pesan chat ke profile itu; atau buat cron job tambahan untuk profile itu dengan jam digeser berurutan.
-- Jadwal dibuat dalam keadaan mati: `hermes cron pause <nama>` setelah `create`; `hermes cron resume <nama>` hanya setelah owner mengonfirmasi.
+- Jadwal dibuat dalam keadaan mati: `hermes cron pause <nama>` setelah `create`; `hermes cron resume <nama>` hanya setelah owner mengonfirmasi. `create` dan `pause` dua perintah terpisah, tidak atomik: docs tidak punya opsi membuat job dalam keadaan paused, jadi job aktif sesaat. Buat jadwal di luar menit terjadwal job itu (mis. buat pukul 10:00 untuk job 14:00), lalu langsung `pause`.
 - Kelola: `hermes cron list`, `edit <job> --schedule "..."`, `run <job>` (uji manual), `pause`, `resume`, `remove`.
 - Entri `schedules` dengan `aktif: false` tidak dibuat.
 - Sesi cron tidak boleh membuat cron lain.

@@ -133,6 +133,13 @@ rule_platform_files() {
   done
 }
 
-RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan rule_platform_files)
+# Aturan 12: PROFILE.md tidak membawa nilai made_for_kids konkret (harus placeholder; owner yang menjawab).
+rule_made_for_kids() {
+  grep -qE 'made_for_kids: *(true|false|ya|tidak)' crew/PROFILE.md \
+    && { echo "FAIL [made-for-kids] crew/PROFILE.md: made_for_kids berisi nilai konkret, harus placeholder"; fail=1; }
+  return 0
+}
+
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan rule_platform_files rule_made_for_kids)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

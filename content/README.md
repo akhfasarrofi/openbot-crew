@@ -39,7 +39,7 @@ Beberapa skill dan agent berasal dari repo lain dan tetap pada lisensinya masing
 - `video-director` (https://github.com/win4r/video-director): MIT.
 - `huashu-motion` (https://github.com/alchaincyf/huashu-motion): MIT. Karakter "bean Huashu" di dalamnya dikecualikan dan tidak berlisensi MIT untuk pemakaian lain.
 - `explainroo` (https://github.com/vincentsch/explainroo): MIT.
-- Skill pemasaran dari https://github.com/coreyhaines31/marketingskills.
+- Skill pemasaran dari https://github.com/coreyhaines31/marketingskills
 
 Agent dari awesome-openclaw-agents: lihat header file agent.
 

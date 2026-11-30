@@ -1,6 +1,6 @@
 # content crew
 
-Template crew agent untuk owner mana pun: TikTok, Instagram, dan LinkedIn (LinkedIn sebagai slideshow carousel tanpa suara). Jalan di host agent mana pun yang punya kemampuan di `HOSTS.md` (OpenBot, Hermes, OpenClaw, …), otomatis 24x7 jika host-nya selalu nyala.
+Template crew agent untuk owner mana pun: TikTok, Instagram, dan LinkedIn (LinkedIn sebagai slideshow carousel tanpa suara). Jalan di host agent mana pun yang punya kemampuan di `HOSTS.md` (adapter per host ada di `hosts/`), otomatis 24x7 jika host-nya selalu nyala.
 
 > **Di laptop?** Jadwal hanya jalan saat laptop hidup. Konten tertunda tidak hilang, tapi jam posting bisa mundur ke slot berikutnya dan ide berita bisa basi. Untuk 24x7 pakai server/VPS. Detail: `HOSTS.md` → "Selalu nyala atau lokal".
 
@@ -52,7 +52,8 @@ Agent dari awesome-openclaw-agents: lihat header file agent.
 | `crew/NICHE.md` | positioning, audiens, suara, seri, kebijakan klaim (isi sendiri)                                 |
 | `crew/PROFILE.md` | pengaturan: bahasa, posting tool, voice tool, ritme per platform                                 |
 | `crew/tools/`     | kontrak operasi + adapter Tebar, Postiz, Buffer, ElevenLabs                                      |
-| `HOSTS.md`        | kemampuan host yang dibutuhkan, pemetaan per host, risiko host lokal, alat yang perlu ada              |
+| `HOSTS.md`        | kontrak kemampuan host, bagian wajib adapter, risiko host lokal, alat yang perlu ada                 |
+| `hosts/`          | satu adapter per host (`hosts/<host>.md`); status per host                                       |
 | `SETUP.md`        | runbook untuk AI agent yang menyiapkan crew ini untukmu                                          |
 | `crew/platforms/` | aturan caption per platform                                                                      |
 | `content-bank.md` | tabel ide                                                                                        |
@@ -67,7 +68,7 @@ Cara termudah: berikan repo ini ke AI agent-mu (Claude Code, Codex, atau agent d
 
 Mau manual? Ikuti langkah di `SETUP.md` sendiri. Yang kamu butuhkan:
 
-1. **Host agent** (OpenBot, Hermes, OpenClaw, …) dengan kemampuan di `HOSTS.md`, kanal pesan (mis. Telegram), dan akses Google Drive + Sheets (mis. Composio). Alat yang kurang di mesin itu (git, jq, dan lainnya) dipasang oleh agent setup setelah kamu setuju.
+1. **Host agent** (adapter di `hosts/`) dengan kemampuan di `HOSTS.md`, kanal pesan (mis. Telegram), dan akses Google Drive + Sheets (mis. Composio). Alat yang kurang di mesin itu (git, jq, dan lainnya) dipasang oleh agent setup setelah kamu setuju.
 2. **Posting tool** (Tebar, Postiz, atau Buffer) dengan akun sosmed terhubung dan API key → `POSTING_API_KEY`.
 3. **Voice tool** (ElevenLabs): API key → `VOICE_API_KEY`, voice id, budget karakter.
 3b. **Alat render** untuk Video Director: Node 22, Chromium, FFmpeg, Python 3 dengan numpy dan Pillow. Dipasang agent setup setelah kamu setuju.
@@ -90,10 +91,10 @@ Punya beberapa akun dengan niche dan tujuan berbeda (mis. 3 akun TikTok)? Jalank
 
 ## Risiko
 
-- **Lisensi host**: cek lisensi host-mu. OpenBot memakai PolyForm Noncommercial: akun yang dimonetisasi butuh lisensi komersial.
+- **Lisensi host**: cek lisensi host-mu; beberapa host membatasi pemakaian komersial (lihat "Batasan diketahui" di adapter).
 - **Agent jalan `danger-full-access`** (bisa menjalankan perintah tanpa konfirmasi). Pakai key dengan scope minimum, VPS khusus, dan deploy key repo data saja.
 - **Posting otomatis**: Publisher hanya membuat posting setelah G2. Tetap pantau minggu pertama.
 - **Bahasa render**: `explainroo` tidak mendukung bahasa Indonesia, jadi video berbahasa Indonesia memakai `video-director` dan `huashu-motion`.
-- **Belum terverifikasi**: pemetaan host selain rancangan OpenBot (`HOSTS.md`), nama node dan dukungan MCP di host, lokasi lampiran chat di mesin host, apakah posting tool bisa fetch link download Drive (file besar memunculkan halaman konfirmasi Drive), nama tool Composio di instalasimu, dan poin bertanda `unverified` di adapter.
+- **Belum terverifikasi**: adapter berstatus "belum diuji" di `hosts/`, nama node dan dukungan MCP di host, lokasi lampiran chat di mesin host, apakah posting tool bisa fetch link download Drive (file besar memunculkan halaman konfirmasi Drive), nama tool Composio di instalasimu, dan poin bertanda `unverified` di adapter.
 - **Analitik**: cakupan metrik tergantung posting tool (lihat `crew/tools/README.md`); LinkedIn personal dan X umumnya tanpa metrik. Angka 24 jam bisa kurang karena platform telat melapor.
 - **Biaya**: paket posting tool (lihat cost notes di adapter) dan karakter voice tool.

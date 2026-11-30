@@ -50,8 +50,48 @@ rule_optional_modules() {
     done
   done
 }
+# Aturan 4: nama fitur khusus host hanya di folder adapter (hosts/) dan kontrak (HOSTS.md).
+HOST_TERMS='OpenBot|node approval|SOUL\.md'
+rule_host_terms() {
+  local f hit
+  for f in $(docs | grep -v -e '^./hosts/' -e '^./HOSTS.md$'); do
+    hit=$(grep -niE -- "$HOST_TERMS" "$f" | head -1)
+    if [ -n "$hit" ]; then
+      echo "FAIL [host-terms] $f: fitur khusus host di luar hosts/ dan HOSTS.md, baris ${hit%%:*}"
+      fail=1
+    fi
+  done
+}
 
-# Aturan 4: WF4 tidak ada lagi sebagai workflow (snapshot ada di WF3).
+# Aturan 5: setiap adapter memuat bagian wajib (HOSTS.md "Bagian wajib adapter") dan baris status.
+SECTIONS=("Instruksi agent" "Jadwal" "Gate" "Secret" "Skill" "Status" "Batasan diketahui")
+rule_adapter_sections() {
+  local f s
+  [ -f hosts/openbot.md ] || { echo "FAIL [adapter-sections] hosts/openbot.md tidak ada"; fail=1; }
+  for f in hosts/*.md; do
+    [ -f "$f" ] || continue
+    for s in "${SECTIONS[@]}"; do
+      grep -q "^## $s\$" "$f" || { echo "FAIL [adapter-sections] $f: bagian \"## $s\" tidak ada"; fail=1; }
+    done
+    grep -qE '^status: (teruji|belum diuji)$' "$f" || { echo "FAIL [adapter-sections] $f: baris \"status: teruji\" atau \"status: belum diuji\" tidak ada"; fail=1; }
+  done
+}
+
+# Aturan 6: hanya OpenBot yang boleh berstatus "teruji".
+rule_only_openbot_teruji() {
+  local f
+  for f in hosts/*.md; do
+    [ -f "$f" ] || continue
+    [ "$f" = hosts/openbot.md ] && continue
+    if grep -qE '^status: teruji$' "$f"; then
+      echo "FAIL [only-openbot-teruji] $f: hanya hosts/openbot.md boleh berstatus teruji"
+      fail=1
+    fi
+  done
+}
+
+
+# Aturan 7: WF4 tidak ada lagi sebagai workflow (snapshot ada di WF3).
 rule_no_wf4() {
   local f hit
   for f in $(docs); do
@@ -63,21 +103,22 @@ rule_no_wf4() {
   done
 }
 
-# Aturan 5: profil bawaan netral, tanpa sumber riset niche owner pertama (keamanan web).
+# Aturan 8: profil bawaan netral, tanpa sumber riset niche owner pertama (keamanan web).
 rule_neutral_profile() {
   grep -qiE 'nvd\.nist|cisa\.gov|developer\.mozilla|github\.blog|ycombinator|CVE|vulnerabilit' crew/PROFILE.md \
     && { echo "FAIL [neutral-profile] crew/PROFILE.md: sisa niche owner pertama"; fail=1; }
   grep -q '<sumber riset' crew/PROFILE.md || { echo "FAIL [neutral-profile] crew/PROFILE.md: research_sources bukan placeholder"; fail=1; }
 }
 
-# Aturan 6: README akar memuat peta peran sumber awesome-openclaw-agents.
+# Aturan 9: README akar memuat peta peran sumber awesome-openclaw-agents.
 rule_role_map() {
   local t
-  for t in TikTok LinkedIn YouTube Instagram '^[|] X [|]' echo multimedia-content-pipeline social-media 'storyboard writer.*Video Director' 'video scripter.*Writer' 'report generator.*Analyst'; do
+  for t in TikTok LinkedIn YouTube Instagram X echo multimedia-content-pipeline social-media 'storyboard writer.*Video Director' 'video scripter.*Writer' 'report generator.*Analyst'; do
     grep -qiE -- "$t" ../README.md || { echo "FAIL [role-map] ../README.md: tidak memuat \"$t\""; fail=1; }
   done
 }
 
-RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_no_wf4 rule_neutral_profile rule_role_map)
+
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

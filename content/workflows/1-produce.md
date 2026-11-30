@@ -26,7 +26,7 @@ Modul opsional (`NICHE.md` → `modul_suara`, `modul_maskot`, `modul_referensi`)
 Aturan jadwal: jalankan sebelum WF2 di hari yang sama, supaya video yang sudah dirender hari ini bisa masuk produksi caption.
 
 Catatan:
-- Jika node approval bisa menyetujui per item, pakai per <id>; jika tidak, satu kartu mencakup seluruh run, jadi pakai `pieces_per_day: 1` dulu.
+- Jika approval bawaan host bisa menyetujui per item, pakai per <id>; jika tidak, satu kartu mencakup seluruh run, jadi pakai `pieces_per_day: 1` dulu.
 - Menjalankan ulang ide yang ditolak: owner mengembalikan baris bank-nya ke `idea` (Planner memilihnya lagi dan membawa alasan REJECTION.md lama ke brief baru).
-- Node ditulis generik; petakan ke fitur host lewat `HOSTS.md`. Host tanpa node approval → gate lewat chat (CREW.md "Gate"): node 4–6, 5a, dan 5b–5d hilang. Writer mengirim kartu G1; Video Director dijalankan di awal run untuk setiap `approved` (storyboard), setiap `storyboard-approved` (suara + pratinjau), dan setiap `preview-approved` (render).
+- Node ditulis generik; petakan ke fitur host lewat `HOSTS.md`. Host tanpa approval bawaan → gate lewat chat (CREW.md "Gate"): node 4–6, 5a, dan 5b–5d hilang. Writer mengirim kartu G1; Video Director dijalankan di awal run untuk setiap `approved` (storyboard), setiap `storyboard-approved` (suara + pratinjau), dan setiap `preview-approved` (render).
 - Video Director mengirim pratinjau dengan cara di `PROFILE.md` → `preview_delivery`. MP4 tidak pernah dirender sebelum G1.5, dan suara ElevenLabs tidak pernah dibuat sebelum GS.

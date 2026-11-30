@@ -9,6 +9,6 @@ Sumber: help resmi YouTube (batas dan klasifikasi) dan dua agent YouTube (Shorts
 - Tag (field terpisah): 5–8, campuran luas dan spesifik, termasuk ejaan keliru yang umum. Peran tag kecil untuk penemuan; jangan dijadikan fokus. Batas total 500 karakter (dari dokumentasi Tebar; belum terverifikasi dari help resmi YouTube).
 - `made_for_kids`: wajib dijawab owner sekali di wawancara setup (`PROFILE.md` → `youtube.made_for_kids`). Jangan ditebak. Selama `PROFILE.md` masih berisi placeholder `<ya|tidak>`, berhenti dan tanya owner.
 - Privasi: `public` kecuali `PROFILE.md` berisi `youtube.privacy` lain.
-- Teks layar dan suara: sama dengan TikTok. Hook terlihat di 2 detik pertama. Teks layar memuat pesan tanpa suara (membantu SEO lewat caption).
+- Loop: akhir video kembali ke hook agar penonton memutar ulang (bukan CTA). Teks layar dan suara: sama dengan TikTok. Hook terlihat di 2 detik pertama. Teks layar memuat pesan tanpa suara (membantu SEO lewat caption).
 - Batas yang perlu dicek ke platform dan posting tool: kuota upload harian per akun (lihat adapter posting).
 - Belum terverifikasi: aturan SEO khusus Shorts dari help resmi YouTube; sumber awesome-openclaw-agents menyarankan Short maksimal 60 detik, sedangkan help resmi mengizinkan sampai 3 menit (crew memakai 80–100 detik).

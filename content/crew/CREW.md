@@ -136,6 +136,10 @@ Satu repo data = satu **instance** = satu akun konten dengan niche dan tujuannya
 
 Setiap video wajib memuat maskot (jika `modul_maskot: aktif` di `NICHE.md`; nonaktif: tanpa maskot, nama akun tetap) dan nama akun tujuan posting sepanjang video (`mascot` dan `account_names` di `PROFILE.md`). Aset maskot ada di `branding/maskot-final/`. Maskot di pojok kiri atas, nama akun di sebelahnya; penutup memakai maskot besar tanpa ajakan apa pun. Tidak ada CTA sama sekali, baik di suara maupun di layar: tanpa "follow", "like", "komen", "share", atau tombol Follow. VO tidak pernah menyebut nama akun atau nama owner; nama akun hanya tampil di layar. Jika konten dijadwalkan ke beberapa platform, buat satu pratinjau/video per platform dengan nama akun masing-masing.
 
+## Tanpa CTA
+
+CTA dilarang di mana pun: video (suara dan layar), slide, caption, judul, deskripsi, dan balasan. Tanpa ajakan follow, like, komen, share, save, subscribe, atau "komentar kata kunci". Aturan ini menang atas aturan platform mana pun. Pertanyaan diskusi yang tulus bukan CTA selama tidak meminta aksi.
+
 ## Format per platform
 
 Target platform tiap konten ada di `brief.md` (baris `platform:`). Satu konten bisa punya beberapa target; tiap target mendapat aset sendiri.

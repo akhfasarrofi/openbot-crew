@@ -164,6 +164,26 @@ rule_voiceless_timing() {
   return 0
 }
 
-RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan rule_platform_files rule_made_for_kids rule_pause_race rule_voiceless_timing)
+# Aturan 15: CTA dilarang di mana pun; CREW.md memuat aturannya dan setiap baris yang menyebut CTA menolaknya.
+rule_no_cta() {
+  local f hit
+  grep -q 'CTA dilarang' crew/CREW.md || { echo "FAIL [no-cta] crew/CREW.md: aturan \"CTA dilarang\" tidak ada"; fail=1; }
+  for f in $(docs); do
+    hit=$(grep -nw 'CTA' "$f" | grep -viE 'tanpa|tidak|dilarang' | head -1)
+    if [ -n "$hit" ]; then
+      echo "FAIL [no-cta] $f: CTA dipakai, bukan dilarang, baris ${hit%%:*}"
+      fail=1
+    fi
+  done
+  return 0
+}
+
+# Aturan 16: Analyst punya mode ENGAGEMENT dan glossary menyebutnya sebagai mode.
+rule_engagement_mode() {
+  grep -q 'ENGAGEMENT' agents/5-analyst.md || { echo "FAIL [engagement-mode] agents/5-analyst.md: mode ENGAGEMENT tidak ada"; fail=1; }
+  grep -qi 'engagement (Analyst)' GLOSSARY.md || { echo "FAIL [engagement-mode] GLOSSARY.md: Mode tidak menyebut engagement (Analyst)"; fail=1; }
+}
+
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan rule_platform_files rule_made_for_kids rule_pause_race rule_voiceless_timing rule_no_cta)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

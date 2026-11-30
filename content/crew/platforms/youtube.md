@@ -8,6 +8,7 @@ Sumber: help resmi YouTube (batas dan klasifikasi) dan dua agent YouTube (Shorts
 - Hashtag: 3 di akhir deskripsi, niche dulu. YouTube menampilkan sampai 3 hashtag dari deskripsi di atas judul; lebih dari 60 hashtag membuat semuanya diabaikan. Tanpa spasi di dalam hashtag.
 - Tag (field terpisah): 5–8, campuran luas dan spesifik, termasuk ejaan keliru yang umum. Peran tag kecil untuk penemuan; jangan dijadikan fokus. Batas total 500 karakter (dari dokumentasi Tebar; belum terverifikasi dari help resmi YouTube).
 - `made_for_kids`: wajib dijawab owner sekali di wawancara setup (`PROFILE.md` → `youtube.made_for_kids`). Jangan ditebak. Selama `PROFILE.md` masih berisi placeholder `<ya|tidak>`, berhenti dan tanya owner.
+- Closed captions: unggah SRT bila posting tool mendukung, untuk SEO dan aksesibilitas; tanpa dukungan, andalkan teks layar.
 - Privasi: `public` kecuali `PROFILE.md` berisi `youtube.privacy` lain.
 - Loop: akhir video kembali ke hook agar penonton memutar ulang (bukan CTA). Teks layar dan suara: sama dengan TikTok. Hook terlihat di 2 detik pertama. Teks layar memuat pesan tanpa suara (membantu SEO lewat caption).
 - Batas yang perlu dicek ke platform dan posting tool: kuota upload harian per akun (lihat adapter posting).

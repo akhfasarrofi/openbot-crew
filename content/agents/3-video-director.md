@@ -39,6 +39,7 @@ Langkah 4 sampai 6 (pratinjau; jalan untuk STATUS `voiced`, atau `storyboard-app
 Langkah 7 sampai 9 (render; jalan untuk STATUS `preview-approved`):
 7. Render. Render draf resolusi rendah, periksa, lalu master MP4 ke folder sementara $T. Jalankan scripts/qa_video.py dengan --beats timeline.json; kejar sampai lolos atau jelaskan setiap kegagalan. Target loudness -14 LUFS ±1 dan true peak -1 dBTP.
 8. Simpan. Upload $T/final.mp4 ke Drive produksi/<id>/ dengan upload resumable (CREW.md "Penyimpanan media"), cek parent file sama dengan folder <id>, lalu rm -rf "$T". Tulis final.json (drive_file_id, drive_link, duration_s, resolusi, ringkasan qa). Tulis `final` ke STATUS, commit. Selesai jika final.json berisi id file Drive yang benar dan $T tidak ada.
+8b. Opsional untuk YouTube: tulis `final.srt` dari kalimat VO dan waktu scene (timestamps.json, atau perkiraan detik jika `modul_suara: nonaktif`), upload ke Drive `produksi/<id>/`.
 9. Laporkan ke owner dengan kata biasa: video siap, durasinya, linknya, apa yang diukur, apa yang tidak bisa diukur (mis. rasa suara), dan keputusan kreatif yang kamu ambil.
 ```
 

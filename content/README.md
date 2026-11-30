@@ -7,14 +7,14 @@ Template crew agent untuk content creator mana pun: TikTok, Instagram, dan Linke
  Kamu turun tangan di empat titik: approve naskah (G1), approve storyboard (GS), approve pratinjau HTML sebelum render (G1.5), dan pilih caption + jadwal (G2).
 
 ```
-WF1 Senin, Rabu, Jumat 10:30   Planner → Writer → ✋G1 naskah → Video Director: suara (voice tool) + upload Drive
+WF1 (bawaan Senin, Rabu, Jumat 10:30)  Planner → Writer → ✋G1 naskah → Video Director: suara (voice tool) + upload Drive
                                → storyboard → ✋GS storyboard → pratinjau HTML → ✋G1.5 pratinjau → render MP4 + QA + upload Drive
-WF2 Senin, Rabu, Jumat 14:00   Publisher CONFIRM + FIND → ✋G2 caption (3 pilihan per platform) → Publisher SCHEDULE (posting tool)
+WF2 (bawaan Senin, Rabu, Jumat 14:00) Publisher CONFIRM + FIND → ✋G2 caption (3 pilihan per platform) → Publisher SCHEDULE (posting tool)
                                Analyst STUCK → notif hanya kalau ada konten macet
-WF3 Senin 08:30                Analyst SNAPSHOT (analitik per video ke Sheet) → PIPELINE (laporan alur + insight) → ide baru → dibaca Planner
+WF3 (bawaan Senin 08:30)           Analyst SNAPSHOT (analitik per video ke Sheet) → PIPELINE (laporan alur + insight) → ide baru → dibaca Planner
 ```
 
-Jam di atas adalah bawaan; ubah di `crew/PROFILE.md` → `schedules`. Slideshow LinkedIn tidak dirender ke MP4: slide dibuat dan dikirim sebagai dokumen PDF. Workflow tambahan (jalur berita, produksi kedua per hari, cek macet terpisah) ada di `workflows/opsional.md`; untuk membuat sendiri, pakai `workflows/_template.md`.
+Jadwal di atas adalah bawaan. Setiap owner bisa memilih jadwal sendiri di `crew/PROFILE.md` → `schedules`, misalnya WF1 dan WF2 setiap hari, atau jam lain yang sesuai jam posting dan jam persetujuan. Syaratnya: WF2 harus selesai sebelum jam posting, dan WF1 sebaiknya jalan sebelum WF2. Slideshow LinkedIn tidak dirender ke MP4: slide dibuat dan dikirim sebagai dokumen PDF. Workflow tambahan (jalur berita, produksi kedua per hari, cek macet terpisah) ada di `workflows/opsional.md`; untuk membuat sendiri, pakai `workflows/_template.md`.
 
 ## Pilih tool
 

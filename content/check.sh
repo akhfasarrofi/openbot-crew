@@ -73,7 +73,7 @@ rule_neutral_profile() {
 # Aturan 6: README akar memuat peta peran sumber awesome-openclaw-agents.
 rule_role_map() {
   local t
-  for t in TikTok LinkedIn YouTube Instagram X echo multimedia-content-pipeline social-media 'storyboard writer.*Video Director' 'video scripter.*Writer' 'report generator.*Analyst'; do
+  for t in TikTok LinkedIn YouTube Instagram '^[|] X [|]' echo multimedia-content-pipeline social-media 'storyboard writer.*Video Director' 'video scripter.*Writer' 'report generator.*Analyst'; do
     grep -qiE -- "$t" ../README.md || { echo "FAIL [role-map] ../README.md: tidak memuat \"$t\""; fail=1; }
   done
 }

@@ -153,6 +153,8 @@ Target platform tiap konten ada di `brief.md` (baris `platform:`). Satu konten b
 
 Sebelum membuat storyboard, Video Director mencari referensi visual di Pinterest (browser OpenBot; sesi login owner sudah tersimpan di browser itu) dengan 2–4 kata kunci yang SELALU memuat `motion graphic` ditambah TEMA konten itu sendiri, bukan kata kunci umum: `motion graphic` + nama topik/tool/kasusnya (mis. <contoh> Kuma → `<contoh> monitoring motion graphic`, cek bug → `security scan motion graphic`, <contoh> → `vulnerability score motion graphic`), metafora visualnya, dan gaya tampilannya. Jangan memakai kata kunci yang sama untuk konten berbeda; tulis kata kunci yang dipakai di `referensi.md`. Referensi dipilih hanya jika berupa motion graphic DAN cocok dengan tema, lalu menulis `produksi/<id>/referensi.md`: 3–5 pin (URL, apa yang diambil: tata letak, palet, tipografi, gerak) dan keputusan yang diambil. Hanya arah visual yang diambil, bukan gambar atau video orang lain. Jika Pinterest meminta login, minta takeover ke owner sekali; jika tetap tidak bisa, pakai pencarian web, catat itu di `referensi.md`, dan laporkan ke owner.
 
+Tab `Dashboard` (template, dibuat sekali): ringkasan per platform dari tab `Snapshots` lewat rumus, untuk 7 hari (posting, views, reach, likes, comments, shares, saves, rata-rata completion %), plus dua chart (views/reach/likes per platform, dan completion per platform). Tab ini hanya berisi rumus; jangan diisi manual. Angka 7 hari baru terisi setelah checkpoint `7d` masuk.
+
 ## Penyimpanan media
 
 Media (audio, video, gambar) hanya ada di Google Drive, diakses lewat tool Google Drive di host (Composio secara bawaan; nama tool `GOOGLEDRIVE_*` di bawah mengikuti Composio, lihat `HOSTS.md`). File teks tetap di git.

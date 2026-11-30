@@ -27,6 +27,10 @@ Isi setiap `<...>`. Planner, Writer, dan Publisher membaca file ini sebelum seti
 |---|---|---|---|
 | <nama> | <tutorial / mitos vs fakta / cerita / berita> | <...> | <40%> |
 
+## Maskot dan nama akun
+- Maskot: <nama maskot>; aset di `branding/` (lihat `branding/README.md`).
+- Nama akun per platform: <lihat `PROFILE.md` → `account_names`>. Nama tidak dibacakan di VO dan tidak ada CTA.
+
 ## Kebijakan klaim
 - Setiap fakta, angka, atau kutipan butuh URL sumber primer di `script.md`.
 - Klaim pengalaman pribadi ("aku sudah coba X") hanya untuk yang tercantum di sini: <daftar hal yang benar-benar pernah kamu lakukan>.

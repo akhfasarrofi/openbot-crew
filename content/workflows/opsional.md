@@ -1,6 +1,6 @@
 # Workflow opsional
 
-Tambahan yang bisa dipasang di samping WF1–WF4. Semuanya hanya memakai mode agent yang sudah ada. Untuk memasang: tambahkan baris jadwal di `PROFILE.md` → `schedules`, lalu susun node-nya di kanvas Workflows.
+Tambahan yang bisa dipasang di samping WF1–WF3. Semuanya hanya memakai mode agent yang sudah ada. Untuk memasang: tambahkan baris jadwal di `PROFILE.md` → `schedules`, lalu susun node-nya di kanvas Workflows.
 
 ## WF-berita: jalur berita
 

@@ -15,7 +15,7 @@ platforms:
   instagram: { account_id: <account_id>, per_week: 3, post_time: "19:30" }
   linkedin:  { account_id: <account_id>, per_week: 3, post_time: "19:30" }
 
-video_seconds: { min: 80, max: 100 }   # aturan owner: 1:20 sampai 1:40
+video_seconds: { min: 80, max: 100 }   # durasi video yang disepakati, dalam detik
 pieces_per_day: 1
 
 mascot:
@@ -23,7 +23,7 @@ mascot:
   files: branding/maskot-final/<maskot>.png   # ikon kecil: <maskot>-256.png
   placement: kiri atas sepanjang video; besar di penutup
 
-account_names:   # nama akun: tidak dibacakan di VO, tidak ada CTA; LinkedIn memakai maskot <maskot> saja di slide
+account_names:   # nama akun: tidak dibacakan di VO, tidak ada CTA; LinkedIn memakai maskot saja di slide
   tiktok: "@<akun>"
   instagram: "@<akun>"
   linkedin: "<nama akun>"
@@ -45,8 +45,7 @@ drive_root_folder_id: <folder_id>
 schedules:
   wf1_produksi:  { cron: "30 10 * * 1,3,5", aktif: true }   # Senin, Rabu, Jumat 10:30 (3x seminggu, sesuai per_week: 3)
   wf2_publikasi: { cron: "0 13 * * *",  aktif: true }   # harian 13:00; sekitar 6,5 jam sebelum post_time 19:30
-  wf3_analisis:  { cron: "30 8 * * 1",   aktif: true }   # Senin 08:30
-  wf4_snapshot:  { cron: "0 9 * * 1",   aktif: false }  # nonaktif: digabung ke wf3 (snapshot lalu pipeline, Senin 08:30)
+  wf3_analisis:  { cron: "30 8 * * 1",   aktif: false }   # Senin 08:30; termasuk snapshot analitik
 
 research_sources:
   - https://developer.mozilla.org/en-US/blog/

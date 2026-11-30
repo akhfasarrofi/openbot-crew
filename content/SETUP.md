@@ -78,6 +78,7 @@ Pasang skill dari https://github.com/coreyhaines31/marketingskills tanpa clone r
 | Planner | `content-strategy`, `customer-research`, `marketing-ideas` |
 | Writer | `social`, `copywriting`, `copy-editing` |
 | Video Director | `video-director` (utama), `huashu-motion`, `explainroo` (lihat catatan di bawah tabel) |
+| Writer (slideshow LinkedIn) | `slideshow` / `hyperframes` (lihat catatan di bawah tabel) |
 | Publisher | `social` |
 | Analyst | `analytics`, `marketing-loops` |
 
@@ -92,7 +93,7 @@ Pasang skill dari https://github.com/coreyhaines31/marketingskills tanpa clone r
 3. Skill sudah terpasang untuk instance lain → lewati 1; skill di host dipakai bersama.
 4. Hubungkan skill ke agent sesuai tabel; agent tanpa skill di tabel tidak diberi skill.
 
-Catatan: skill Video Director berasal dari repo masing-masing, bukan marketingskills. Pasang lewat pemasang skill host, atau salin folder skill-nya. Cek lisensi tiap repo sebelum dipakai. `explainroo` tidak mendukung bahasa Indonesia, jadi untuk video berbahasa Indonesia gunakan `video-director` dan `huashu-motion`.
+Catatan: skill Video Director dan slideshow berasal dari repo masing-masing, bukan marketingskills. `hyperframes` adalah skill render HTML (dipakai untuk storyboard dan slideshow). Sumber dan lisensi tiap skill tercantum di README. Pasang lewat pemasang skill host, atau salin folder skill-nya. Cek lisensi tiap repo sebelum dipakai. `explainroo` tidak mendukung bahasa Indonesia, jadi untuk video berbahasa Indonesia gunakan `video-director` dan `huashu-motion`.
 
 Selesai jika setiap agent punya persis skill di tabel, langkahnya sudah ada di checklist, atau ditunda ke langkah 6.
 
@@ -102,7 +103,7 @@ Tulis `SETUP-CHECKLIST.md` di catatan kerja berisi langkah yang hanya bisa diker
 2. Isi kode akses di tempat secret host: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Video Director. Sertakan link halaman tempat owner membuat kode itu di aplikasi posting dan suara.
 3. Sambungkan Google Drive dan Google Sheets ke host (Composio atau integrasi Google host), lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`. Tab `Dashboard` (ringkasan dan chart) bisa dibuat dari template di `crew/CREW.md`. Upload media dari VPS memakai upload resumable (lihat `crew/CREW.md` "Penyimpanan media").
 4. Sambungkan kanal pesan owner (mis. Telegram) ke host.
-5. Susun jadwal kerja dari `workflows/` (WF1–WF3 ditambah tambahan yang dipilih; WF3 sudah mencakup snapshot), dengan cron dari `PROFILE.md` → `schedules` ditulis per workflow; dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; jadwal dalam keadaan mati. Host tanpa node approval → pakai susunan gate lewat chat di catatan tiap workflow.
+5. Susun jadwal kerja dari `workflows/` (WF1 Senin/Rabu/Jumat, WF2 harian, WF3 mingguan yang mencakup snapshot; tambahan yang dipilih), dengan cron dari `PROFILE.md` → `schedules` ditulis per workflow; dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; jadwal dalam keadaan mati. Host tanpa node approval → pakai susunan gate lewat chat di catatan tiap workflow.
 6. Jalankan operasi `accounts` posting tool (atau baca id-nya di dashboard), lalu isi `platforms.<p>.account_id`.
 
 7. Jika owner memilih "nanti saja" di topik "Alat": perintah pemasangan setiap alat yang kurang.

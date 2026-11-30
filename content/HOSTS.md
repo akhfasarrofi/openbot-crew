@@ -7,8 +7,8 @@
 | kemampuan | dipakai untuk | jika host tidak punya |
 |---|---|---|
 | agent dengan instruksi sendiri, shell, git | 5 agent crew | tidak bisa dipakai |
-| jadwal (cron) yang memicu agent dengan pesan | WF1–WF4 | jalankan manual dengan mengirim pesan workflow ke agent |
-| gate approval manusia | G1, G2 | gate lewat chat (di bawah) |
+| jadwal (cron) yang memicu agent dengan pesan | WF1–WF3 | jalankan manual dengan mengirim pesan workflow ke agent |
+| gate approval manusia | G1 (naskah), GS (storyboard), G1.5 (pratinjau), G2 (caption) | gate lewat chat (di bawah) |
 | kanal pesan ke owner (Telegram, WhatsApp, atau chat host) | notifikasi, kartu gate, kirim video final | tidak bisa dipakai |
 | akses Google Drive dan Google Sheets | media, analitik | Composio, atau integrasi Google lain di host; tool bernama `GOOGLEDRIVE_*` di `crew/CREW.md` disesuaikan |
 | secret sebagai environment variable | `POSTING_API_KEY`, `VOICE_API_KEY` | file env milik host yang tidak masuk git |

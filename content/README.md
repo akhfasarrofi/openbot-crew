@@ -32,6 +32,17 @@ Voice: ElevenLabs (adapter tersedia). TTS lain butuh adapter baru yang menghasil
 
 Agent **tidak menyimpan media di VPS**. `vo.mp3` dan `final.mp4` hanya ada di Google Drive. Upload dari VPS memakai upload resumable (`COMPOSIO_PROXY_EXECUTE`), karena `GOOGLEDRIVE_UPLOAD_FILE` menolak file lokal. Kalau byte harus lewat VPS (respons voice tool, lampiran Telegram, upload ke posting tool), file ditaruh di `mktemp -d` dan dihapus di langkah yang sama. Teks (brief, naskah, caption, id file Drive) tetap di repo git. Aturan lengkap: `crew/CREW.md` → Penyimpanan media.
 
+## Sumber dan lisensi
+
+Beberapa skill dan agent berasal dari repo lain dan tetap pada lisensinya masing-masing:
+
+- `video-director` (https://github.com/win4r/video-director): MIT.
+- `huashu-motion` (https://github.com/alchaincyf/huashu-motion): MIT. Karakter "bean Huashu" di dalamnya dikecualikan dan tidak berlisensi MIT untuk pemakaian lain.
+- `explainroo` (https://github.com/vincentsch/explainroo): MIT.
+- Skill pemasaran dari https://github.com/coreyhaines31/marketingskills.
+
+Agent dari awesome-openclaw-agents: lihat header file agent.
+
 ## Isi
 
 | path              | fungsi                                                                                           |

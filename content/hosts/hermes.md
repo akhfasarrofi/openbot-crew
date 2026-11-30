@@ -4,7 +4,7 @@ Memetakan kemampuan di `HOSTS.md` ke fitur Hermes Agent (Nous Research). Fakta b
 
 ## Instruksi agent
 
-Satu agent = satu profile Hermes. Profile punya `config.yaml`, `.env`, `SOUL.md`, skill, cron, dan gateway sendiri ([profiles](https://hermes-agent.nousresearch.com/docs/user-guide/profiles)).
+Satu agent = satu profile Hermes. Profile punya `config.yaml`, `.env`, `SOUL.md`, skill, cron, dan gateway sendiri (docs Hermes, halaman profiles).
 
 1. Buat 5 profile, satu per `agents/*.md`:
    ```
@@ -12,13 +12,13 @@ Satu agent = satu profile Hermes. Profile punya `config.yaml`, `.env`, `SOUL.md`
    ```
    Ulangi untuk writer, video-director, publisher, analyst. Alias `<nama>` menjalankan `hermes -p <nama>`.
 2. Tempel blok "Tempel ke instruksi agent" dari `agents/*.md` ke `SOUL.md` profile itu (`~/.hermes/profiles/<nama>/SOUL.md`), dengan `<DATA>` diganti path catatan kerja.
-3. Di `config.yaml` tiap profile, isi `terminal.cwd` dengan path absolut catatan kerja. Profile bukan sandbox; `cwd` menentukan file proyek yang terbaca ([context files](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files)).
+3. Di `config.yaml` tiap profile, isi `terminal.cwd` dengan path absolut catatan kerja. Profile bukan sandbox; `cwd` menentukan file proyek yang terbaca (docs Hermes, halaman context files).
 
 `hermes profile create --clone` tidak menyalin cron job dan token bot, jadi buat keduanya per profile.
 
 ## Jadwal
 
-Hermes punya cron bawaan ([cron](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron)). Cron 5 field di `crew/PROFILE.md` → `schedules` dipakai langsung sebagai argumen jadwal. Satu cron job per workflow, dinamai `<instance> WF1` dan seterusnya, dibuat dengan profile agent yang menjalankan node pertama:
+Hermes punya cron bawaan (docs Hermes, halaman cron). Cron 5 field di `crew/PROFILE.md` → `schedules` dipakai langsung sebagai argumen jadwal. Satu cron job per workflow, dinamai `<instance> WF1` dan seterusnya, dibuat dengan profile agent yang menjalankan node pertama:
 
 ```
 hermes -p <profile> cron create "<schedules.<kunci>.cron>" "<pesan workflow>" --name "<instance> WF1" --timezone <timezone> --deliver telegram:<chat_id>
@@ -43,12 +43,12 @@ hermes -p <instance>-planner cron create "30 10 * * 1,3,5" "<pesan node agent da
 Hermes tidak punya node approval untuk gate crew. Pakai gate lewat chat (`HOSTS.md` "Gate lewat chat", `crew/CREW.md` "Gate"): owner membalas `setuju <id>` atau `tolak <id>: alasan` di chat gateway (Telegram, WhatsApp, dll.). Balasan chat biasa masuk sebagai pesan ke agent profile itu.
 - `/approve` dan `/deny` Hermes hanya untuk persetujuan perintah berbahaya. Jangan dipakai untuk gate crew.
 - Kanal: `hermes gateway setup`, lalu `hermes gateway start|status|stop`. Satu bot token hanya untuk satu profile, jadi tiap profile yang menerima balasan gate butuh bot sendiri.
-- Allowlist owner: `TELEGRAM_ALLOWED_USERS` (atau padanan platform lain) atau `GATEWAY_ALLOWED_USERS` di `.env`. Tanpa itu, user tidak dikenal ditolak. Alternatif: `hermes pairing approve <platform> <code>`.
+- Allowlist owner: `TELEGRAM_ALLOWED_USERS` (atau padanan platform lain) atau `GATEWAY_ALLOWED_USERS` di `.env`. Tanpa itu, pengirim tidak dikenal ditolak. Alternatif: `hermes pairing approve <platform> <code>`.
 - `--deliver telegram:<chat_id>` mengirim hasil cron ke chat owner. `[SILENT]` di jawaban akhir menahan kirim.
 
 ## Secret
 
-Simpan di `.env` profile: `~/.hermes/profiles/<nama>/.env` ([configuration](https://hermes-agent.nousresearch.com/docs/user-guide/configuration)).
+Simpan di `.env` profile: `~/.hermes/profiles/<nama>/.env` (docs Hermes, halaman configuration).
 
 ```
 hermes -p <nama> config set POSTING_API_KEY <nilai>
@@ -59,7 +59,7 @@ hermes -p <nama> config set VOICE_API_KEY <nilai>
 
 ## Skill
 
-Pasang skill ke profile agent yang butuh, sesuai tabel `SETUP.md` langkah 4 ([skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills)):
+Pasang skill ke profile agent yang butuh, sesuai tabel `SETUP.md` langkah 4 (docs Hermes, halaman skills):
 
 ```
 hermes -p <nama> skills install <id | https://.../SKILL.md> [--name <n>]

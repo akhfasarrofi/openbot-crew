@@ -91,6 +91,34 @@ rule_only_openbot_teruji() {
 }
 
 
-RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji)
+# Aturan 7: WF4 tidak ada lagi sebagai workflow (snapshot ada di WF3).
+rule_no_wf4() {
+  local f hit
+  for f in $(docs); do
+    hit=$(grep -niE 'WF4|wf4_|WF1.WF4' "$f" | head -1)
+    if [ -n "$hit" ]; then
+      echo "FAIL [no-wf4] $f: rujukan WF4, baris ${hit%%:*}"
+      fail=1
+    fi
+  done
+}
+
+# Aturan 8: profil bawaan netral, tanpa sumber riset niche owner pertama (keamanan web).
+rule_neutral_profile() {
+  grep -qiE 'nvd\.nist|cisa\.gov|developer\.mozilla|github\.blog|ycombinator|CVE|vulnerabilit' crew/PROFILE.md \
+    && { echo "FAIL [neutral-profile] crew/PROFILE.md: sisa niche owner pertama"; fail=1; }
+  grep -q '<sumber riset' crew/PROFILE.md || { echo "FAIL [neutral-profile] crew/PROFILE.md: research_sources bukan placeholder"; fail=1; }
+}
+
+# Aturan 9: README akar memuat peta peran sumber awesome-openclaw-agents.
+rule_role_map() {
+  local t
+  for t in TikTok LinkedIn YouTube Instagram X echo multimedia-content-pipeline social-media 'storyboard writer.*Video Director' 'video scripter.*Writer' 'report generator.*Analyst'; do
+    grep -qiE -- "$t" ../README.md || { echo "FAIL [role-map] ../README.md: tidak memuat \"$t\""; fail=1; }
+  done
+}
+
+
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

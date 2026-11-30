@@ -27,6 +27,9 @@ Isi setiap `<...>`. Planner, Writer, dan Publisher membaca file ini sebelum seti
 |---|---|---|---|
 | <nama> | <tutorial / mitos vs fakta / cerita / berita> | <...> | <40%> |
 
+## Campuran konten
+- Campuran terukur (mis. edukasi / opini / cerita) dan rasio nilai:promo 4:1 untuk LinkedIn dan X: <porsi per jenis>. Promo = konten yang menjual langsung; nilai = sisanya.
+
 ## Modul opsional
 Saklar `aktif` atau `nonaktif`. Modul nonaktif dilewati crew: tidak ada langkah, secret, atau file terkait, dan STATUS tidak menunggunya.
 - modul_suara: aktif   # nonaktif: tanpa ElevenLabs, tanpa `VOICE_API_KEY`, video tanpa VO

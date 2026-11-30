@@ -184,6 +184,6 @@ rule_engagement_mode() {
   grep -qi 'engagement (Analyst)' GLOSSARY.md || { echo "FAIL [engagement-mode] GLOSSARY.md: Mode tidak menyebut engagement (Analyst)"; fail=1; }
 }
 
-RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan rule_platform_files rule_made_for_kids rule_pause_race rule_voiceless_timing rule_no_cta)
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan rule_platform_files rule_made_for_kids rule_pause_race rule_voiceless_timing rule_no_cta rule_engagement_mode)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

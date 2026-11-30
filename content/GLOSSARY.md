@@ -17,7 +17,7 @@ Satu peran dengan instruksi sendiri (Planner, Writer, Video Director, Publisher,
 _Avoid_: Bot, worker
 
 **Mode**:
-Kemampuan khusus di dalam satu agent, bukan agent terpisah. Contoh: storyboard (Video Director), video scripter (Writer), laporan (Analyst).
+Kemampuan khusus di dalam satu agent, bukan agent terpisah. Contoh: storyboard (Video Director), video scripter (Writer), laporan dan engagement (Analyst).
 _Avoid_: Sub-agent, agent tambahan
 
 **Host**:

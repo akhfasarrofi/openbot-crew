@@ -18,7 +18,7 @@ platforms:
 video_seconds: { min: 80, max: 100 }   # aturan owner: 1:20 sampai 1:40
 pieces_per_day: 1
 
-mascot:
+mascot:   # dipakai hanya jika modul_maskot: aktif (NICHE.md)
   name: <maskot>
   files: branding/maskot-final/<maskot>.png   # ikon kecil: <maskot>-256.png
   placement: kiri atas sepanjang video; besar di penutup
@@ -32,7 +32,7 @@ preview_delivery: lampirkan preview.html ke kanal owner (chat ini), lalu minta p
 caption_options: 3   # G2: tampilkan 3 pilihan caption + hashtag, owner memilih
 bank_min_ideas: 10
 
-voice_tool: elevenlabs
+voice_tool: elevenlabs   # voice_tool dan voice dipakai hanya jika modul_suara: aktif (NICHE.md)
 voice:
   voice_id: <voice_id>   # <suara> - Indonesia (pilihan owner)
   speed: 0.95                      # tempo yang dipakai; cek durasi tetap 80-100 detik

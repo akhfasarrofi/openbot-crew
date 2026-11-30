@@ -31,7 +31,11 @@ Tanyakan satu topik per giliran, dengan kata sehari-hari. Tawarkan pilihan bawaa
 1. **Nama akun:** "Akun ini mau dinamai apa?" Turunkan `instance` (huruf kecil, tanpa spasi) dan pastikan belum dipakai instance lain.
 2. **Platform:** mana saja dari TikTok, Instagram, LinkedIn, X, berapa kali seminggu, dan jam berapa posting. LinkedIn dibuat sebagai slideshow carousel tanpa suara. Setiap akun platform hanya boleh masuk satu instance: tolak `account_id` yang sudah dipakai instance lain.
 3. **Aplikasi posting:** Tebar, Postiz, atau Buffer. Jelaskan bedanya dari `crew/tools/README.md` dengan kata biasa: angka apa saja yang bisa dilaporkan, biaya per bulan, cara mengirim video. Postiz di server sendiri → minta alamatnya ke pembantu teknis.
-4. **Suara:** ElevenLabs (satu-satunya pilihan saat ini). Ajak owner memilih suara dari daftar di akun ElevenLabs-nya; `voice_id`, model, dan budget karakter kamu isi dari pilihan dan paket owner. TTS lain → butuh adapter baru (`crew/tools/README.md` "Menambah adapter"); tawarkan untuk menuliskannya, dan jelaskan bahwa adapter itu harus menghasilkan timing per karakter.
+4. **Modul opsional:** tanyakan tiga hal satu per satu, bawaan "aktif", lalu tulis saklar `modul_suara`, `modul_maskot`, `modul_referensi` di `crew/NICHE.md`. Modul yang owner matikan tidak ditanyai lebih lanjut: tidak ada pertanyaan, secret, atau file terkaitnya.
+   - **Suara** (`modul_suara`): "Video mau ada suaranya?" Jika aktif: ElevenLabs (satu-satunya pilihan saat ini). Ajak owner memilih suara dari daftar di akun ElevenLabs-nya; `voice_id`, model, dan budget karakter kamu isi dari pilihan dan paket owner. Jika nonaktif: tanpa suara, `voice_id`, budget, `VOICE_API_KEY`, maupun adapter voice.
+   - **Maskot** (`modul_maskot`): "Video mau ada maskotnya?" Jika aktif: minta nama dan file gambar maskot (`branding/`). Jika nonaktif: tidak ada file maskot.
+   - **Referensi visual** (`modul_referensi`): "Mau cari referensi visual di Pinterest sebelum storyboard?" Jika aktif: pastikan owner sudah login Pinterest di browser host. Jika nonaktif: storyboard langsung dari shot list.
+   Detail suara berikut berlaku hanya jika suara aktif. TTS lain → butuh adapter baru (`crew/tools/README.md` "Menambah adapter"); tawarkan untuk menuliskannya, dan jelaskan bahwa adapter itu harus menghasilkan timing per karakter.
 5. **Bahasa:** bahasa konten dan bahasa pesan ke owner.
 6. **Profil niche** (`crew/NICHE.md`): topik, siapa penontonnya, gaya bicara, seri konten, klaim yang boleh dan tidak. Tawarkan skill `product-marketing` untuk menyusun drafnya dari postingan, naskah, atau situs owner. Minta 3–5 kalimat asli dengan gaya bicara owner sendiri.
 7. **Ide awal:** impor daftar ide yang sudah dimiliki owner, buat ide dengan skill `content-strategy` dan `marketing-ideas`, atau mulai kosong. Naskah siap yang sudah ada masuk ke `scripts/`.
@@ -49,21 +53,21 @@ Tunjukkan satu ringkasan dalam dua bagian.
 
 **Untukmu** (kata sehari-hari; bagian ini yang owner setujui):
 - nama akun dan platform yang dipakai, dengan jumlah posting per minggu;
-- aplikasi posting dan suara, beserta perkiraan biaya per bulan dan angka yang bisa dilaporkan;
+- aplikasi posting dan suara (jika suara aktif), modul yang dimatikan, beserta perkiraan biaya per bulan dan angka yang bisa dilaporkan;
 - jadwal kerja otomatis dalam jam biasa, termasuk jadwal tambahan;
 - 10 ide pertama;
 - risiko jika komputernya tidak selalu nyala (dari langkah 0);
 - jika ada alat yang kurang: pilihan owner di topik "Alat" (dipasang di akhir setup, atau masuk daftar langkah);
-- yang perlu owner siapkan: kode akses dari aplikasi posting dan suara, diisi sendiri di tempat secret host, tidak pernah dikirim di chat atau ditulis di file;
+- yang perlu owner siapkan: kode akses dari aplikasi posting dan suara (suara hanya jika aktif), diisi sendiri di tempat secret host, tidak pernah dikirim di chat atau ditulis di file;
 - langkah yang perlu pembantu teknis.
 
-**Untuk pembantu teknis:** host dan pemetaannya, perintah pemasangan alat, lokasi catatan kerja, file yang dibuat, cron per workflow, nama secret (`POSTING_API_KEY`, `VOICE_API_KEY`), dan `account_id`.
+**Untuk pembantu teknis:** host dan pemetaannya, perintah pemasangan alat, lokasi catatan kerja, file yang dibuat, cron per workflow, nama secret (`POSTING_API_KEY`, `VOICE_API_KEY` hanya jika suara aktif), dan `account_id`.
 
 Selesai jika owner menyetujui secara eksplisit. Ada permintaan perubahan → kembali ke topik wawancara itu, lalu tunjukkan rencananya lagi.
 
 ### 3. Buat catatan kerja
 1. Buat repo git lokal di mesin host untuk instance ini (satu per instance, jangan memakai milik instance lain), tanpa remote. Tambahkan remote (mis. GitHub privat) hanya jika owner atau pembantu teknisnya memintanya. Folder Drive juga satu per instance; Sheet analitik boleh sendiri atau dipakai bersama instance lain (kolom `account` membedakan barisnya).
-2. Salin `crew/` dengan hanya adapter yang dipilih di `crew/tools/` (tetap sertakan `crew/tools/README.md`), lalu `content-bank.md`.
+2. Salin `crew/` dengan hanya adapter yang dipilih di `crew/tools/` (tanpa adapter voice jika suara nonaktif) (tetap sertakan `crew/tools/README.md`), lalu `content-bank.md`.
 3. Isi `crew/PROFILE.md` dan `crew/NICHE.md` dari hasil wawancara. Isi `content-bank.md` (hapus baris placeholder). Taruh naskah siap di `scripts/`.
 4. Buat `published.md`, `insights.md`, `pipeline-report.md`, `analytics-ledger.md` kosong, dan `.gitignore` berisi `*.mp3`, `*.mp4`, `*.mov`, `*.wav`, `raw/`.
 5. Commit, lalu push jika ada remote.
@@ -102,7 +106,7 @@ Selesai jika setiap agent punya persis skill di tabel, langkahnya sudah ada di c
 ### 5. Checklist serah terima
 Tulis `SETUP-CHECKLIST.md` di catatan kerja berisi langkah yang hanya bisa dikerjakan manusia. Setiap item diberi label **bisa sendiri** atau **perlu pembantu teknis**, dan ditulis klik demi klik dengan nilai atau blok persis yang harus ditempel. Langkah khusus host diambil dari pemetaan di langkah 0. Item yang sudah dikerjakan instance lain ditulis "sudah, dari instance `<nama>`".
 1. Buat 5 agent di host dari `agents/*.md`, dinamai `<instance>-Planner`, `<instance>-Writer`, `<instance>-VideoDirector`, `<instance>-Publisher`, `<instance>-Analyst`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path catatan kerja. Hubungkan skill sesuai tabel di langkah 4.
-2. Isi kode akses di tempat secret host: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Video Director. Sertakan link halaman tempat owner membuat kode itu di aplikasi posting dan suara.
+2. Isi kode akses di tempat secret host: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Video Director (lewati jika `modul_suara` nonaktif). Sertakan link halaman tempat owner membuat kode itu di aplikasi posting dan suara.
 3. Sambungkan Google Drive dan Google Sheets ke host (Composio atau integrasi Google host), lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`. Tab `Dashboard` (ringkasan dan chart) bisa dibuat dari template di `crew/CREW.md`. Upload media dari VPS memakai upload resumable (lihat `crew/CREW.md` "Penyimpanan media").
 4. Sambungkan kanal pesan owner (mis. Telegram) ke host.
 5. Susun jadwal kerja dari `workflows/` (WF1, WF2, dan WF3 sesuai jadwal yang dipilih owner; WF3 mingguan dan mencakup snapshot; tambahan yang dipilih), dengan cron dari `PROFILE.md` → `schedules` ditulis per workflow; dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; jadwal dalam keadaan mati. Host tanpa node approval → pakai susunan gate lewat chat di catatan tiap workflow.

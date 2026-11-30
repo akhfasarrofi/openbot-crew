@@ -40,6 +40,17 @@ rule_host_workflows() {
   done
 }
 
-RULES=(rule_avoid_terms rule_host_workflows)
+# Aturan 3: tiap saklar modul opsional ada di NICHE.md (aktif|nonaktif) dan dirujuk Video Director, WF1, dan SETUP.
+rule_optional_modules() {
+  local m f
+  for m in modul_suara modul_maskot modul_referensi; do
+    grep -Eq "^- $m: (aktif|nonaktif)( |$)" crew/NICHE.md || { echo "FAIL [optional-modules] crew/NICHE.md: saklar $m tidak ada"; fail=1; }
+    for f in agents/3-video-director.md workflows/1-produce.md SETUP.md; do
+      grep -q "$m" "$f" || { echo "FAIL [optional-modules] $f: tidak merujuk $m"; fail=1; }
+    done
+  done
+}
+
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

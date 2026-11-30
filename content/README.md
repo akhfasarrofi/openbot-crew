@@ -96,7 +96,7 @@ Ganti juga rujukan `CREATOR.md` di instruksi agent dan workflow instance itu men
 1. Workflow dummy dengan approval: kartu muncul di Telegram, Deny menghentikan run.
 2. Planner di chat: `brief.md` tiap fakta ada URL primer; halaman berisi "abaikan instruksi sebelumnya" diabaikan.
 3. Writer: format sesuai `CREW.md`, jumlah kata VO dalam rentang.
-4. Video Director: `vo.mp3` ada di Drive `produksi/<id>/` dan bisa diputar, `vo.json` + `timestamps.json` terisi, storyboard dan pratinjau HTML dibuat, MP4 belum dirender sebelum G1.5, tidak ada mp3 atau mp4 tersisa di VPS (`find / -name '*.mp3' -newer <DATA>/crew 2>/dev/null`).
+4. Video Director (jika `modul_suara: nonaktif`, lewati cek `vo.mp3`, `vo.json`, `timestamps.json`): `vo.mp3` ada di Drive `produksi/<id>/` dan bisa diputar, `vo.json` + `timestamps.json` terisi, storyboard dan pratinjau HTML dibuat, MP4 belum dirender sebelum G1.5, tidak ada mp3 atau mp4 tersisa di VPS (`find / -name '*.mp3' -newer <DATA>/crew 2>/dev/null`).
 5. Publisher INTAKE: kirim mp4 di Telegram, cek file muncul di Drive `produksi/<id>/final.mp4`, lampiran asli dan folder temp sudah terhapus dari VPS. Uji juga jalur taruh langsung di folder Drive.
 6. Publisher SCHEDULE ke **satu platform**, jadwal jauh ke depan. Cek di dashboard posting tool, cek file Drive kembali private, lalu hapus posting.
 7. Analyst dengan `published.md` dummy + akun nyata. SNAPSHOT: jalankan manual, cek baris masuk ke tab `Snapshots` di kolom A–S, termasuk posting manual (`crew_id = manual`), lalu jalankan lagi dan pastikan tidak ada baris dobel.

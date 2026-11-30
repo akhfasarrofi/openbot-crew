@@ -53,6 +53,8 @@ Semua pekerjaan ada di `<DATA>`, repo git privat di VPS (path-nya diatur di `cre
 | `published` | Publisher | posting tool mengonfirmasi semua posting tayang, baris ditambahkan ke `published.md` |
 | `rejected` | workflow, Deny | owner menolak di sebuah gate; agent yang menjalankan node Deny menulis `REJECTION.md`: baris pertama `gate: G1` atau `gate: G2`, lalu alasannya |
 
+Jika `modul_suara: nonaktif`: sumber timing adalah perkiraan detik per scene di `storyboard.md` (dari durasi shot list di `script.md`); total harus masuk `video_seconds`, dan `final.json.duration_s` dari hasil render. `vo.mp3`, `vo.json`, `timestamps.json`, dan baris `voice-usage.md` tidak dibuat. Setiap cek yang bergantung VO (berkas itu ada, `video_seconds` diturunkan dari durasi VO, cue dari `timestamps.json`) dibebaskan.
+
 ## Gate
 
 **Gate** adalah langkah approval owner, dikirim lewat kanal pesan owner: approval bawaan workflow host, atau gate lewat chat (di bawah) untuk host tanpa approval bawaan (`HOSTS.md`).

@@ -40,6 +40,46 @@ rule_host_workflows() {
   done
 }
 
-RULES=(rule_avoid_terms rule_host_workflows)
+# Aturan 3: nama fitur khusus host hanya di folder adapter (hosts/) dan kontrak (HOSTS.md).
+HOST_TERMS='OpenBot|node approval|SOUL\.md'
+rule_host_terms() {
+  local f hit
+  for f in $(docs | grep -v -e '^./hosts/' -e '^./HOSTS.md$'); do
+    hit=$(grep -niE -- "$HOST_TERMS" "$f" | head -1)
+    if [ -n "$hit" ]; then
+      echo "FAIL [host-terms] $f: fitur khusus host di luar hosts/ dan HOSTS.md, baris ${hit%%:*}"
+      fail=1
+    fi
+  done
+}
+
+# Aturan 4: setiap adapter memuat bagian wajib (HOSTS.md "Bagian wajib adapter") dan baris status.
+SECTIONS=("Instruksi agent" "Jadwal" "Gate" "Secret" "Skill" "Status" "Batasan diketahui")
+rule_adapter_sections() {
+  local f s
+  [ -f hosts/openbot.md ] || { echo "FAIL [adapter-sections] hosts/openbot.md tidak ada"; fail=1; }
+  for f in hosts/*.md; do
+    [ -f "$f" ] || continue
+    for s in "${SECTIONS[@]}"; do
+      grep -q "^## $s\$" "$f" || { echo "FAIL [adapter-sections] $f: bagian \"## $s\" tidak ada"; fail=1; }
+    done
+    grep -qE '^status: (teruji|belum diuji)$' "$f" || { echo "FAIL [adapter-sections] $f: baris \"status: teruji\" atau \"status: belum diuji\" tidak ada"; fail=1; }
+  done
+}
+
+# Aturan 5: hanya OpenBot yang boleh berstatus "teruji".
+rule_only_openbot_teruji() {
+  local f
+  for f in hosts/*.md; do
+    [ -f "$f" ] || continue
+    [ "$f" = hosts/openbot.md ] && continue
+    if grep -qE '^status: teruji$' "$f"; then
+      echo "FAIL [only-openbot-teruji] $f: hanya hosts/openbot.md boleh berstatus teruji"
+      fail=1
+    fi
+  done
+}
+
+RULES=(rule_avoid_terms rule_host_workflows rule_host_terms rule_adapter_sections rule_only_openbot_teruji)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

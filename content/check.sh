@@ -90,7 +90,14 @@ rule_only_openbot_teruji() {
   done
 }
 
+# Aturan 7: adapter Muse berjalan mode ringan (shell tidak terbukti) dan mencatat /loop kedaluwarsa 7 hari.
+rule_muse_ringan() {
+  local f=hosts/muse.md
+  [ -f "$f" ] || { echo "FAIL [muse-ringan] $f tidak ada"; fail=1; return; }
+  grep -qi 'mode ringan' "$f" || { echo "FAIL [muse-ringan] $f: tidak menyebut mode ringan"; fail=1; }
+  grep -q '/loop' "$f" && grep -q '7 hari' "$f" || { echo "FAIL [muse-ringan] $f: batasan /loop 7 hari tidak ada"; fail=1; }
+}
 
-RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji)
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_muse_ringan)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi

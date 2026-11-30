@@ -90,14 +90,6 @@ rule_only_openbot_teruji() {
   done
 }
 
-# Aturan 10: adapter Muse berjalan mode ringan (shell tidak terbukti) dan mencatat /loop kedaluwarsa 7 hari.
-rule_muse_ringan() {
-  local f=hosts/muse.md
-  [ -f "$f" ] || { echo "FAIL [muse-ringan] $f tidak ada"; fail=1; return; }
-  grep -qi 'mode ringan' "$f" || { echo "FAIL [muse-ringan] $f: tidak menyebut mode ringan"; fail=1; }
-  grep -q '/loop' "$f" && grep -q '7 hari' "$f" || { echo "FAIL [muse-ringan] $f: batasan /loop 7 hari tidak ada"; fail=1; }
-}
-
 # Aturan 7: WF4 tidak ada lagi sebagai workflow (snapshot ada di WF3).
 rule_no_wf4() {
   local f hit
@@ -117,20 +109,33 @@ rule_neutral_profile() {
   grep -q '<sumber riset' crew/PROFILE.md || { echo "FAIL [neutral-profile] crew/PROFILE.md: research_sources bukan placeholder"; fail=1; }
 }
 
-# Aturan 9: README akar memuat peta peran sumber awesome-openclaw-agents.
+# Aturan 9: tabel "Peta peran" di README akar memuat tiap sumber awesome-openclaw-agents (sel pertama sama persis, huruf besar-kecil dihitung) dengan agent tujuannya.
 rule_role_map() {
-  local t
-  for t in TikTok LinkedIn YouTube Instagram X echo multimedia-content-pipeline social-media 'storyboard writer.*Video Director' 'video scripter.*Writer' 'report generator.*Analyst'; do
-    grep -qiE -- "$t" ../README.md || { echo "FAIL [role-map] ../README.md: tidak memuat \"$t\""; fail=1; }
+  local row src dst table
+  table=$(awk '/^## Peta peran/{f=1;next} /^## /{f=0} f&&/^\|/' ../README.md)
+  for row in 'TikTok|Writer' 'LinkedIn|Video Director' 'YouTube|Writer' 'Instagram|Writer' 'X|Writer' 'echo|Planner' 'multimedia-content-pipeline|Planner' 'social-media|Publisher' 'storyboard writer|Video Director' 'video scripter|Writer' 'report generator|Analyst'; do
+    src=${row%%|*}; dst=${row#*|}
+    echo "$table" | awk -F'|' -v s="$src" -v d="$dst" '{gsub(/^ +| +$/,"",$2)} $2==s && index($3,d){ok=1} END{exit !ok}' \
+      || { echo "FAIL [role-map] ../README.md: tabel Peta peran tidak punya baris \"$src\" → $dst"; fail=1; }
   done
 }
 
+# Aturan 10: adapter Muse berjalan mode ringan (shell tidak terbukti) dan mencatat /loop kedaluwarsa 7 hari.
+rule_muse_ringan() {
+  local f=hosts/muse.md
+  [ -f "$f" ] || { echo "FAIL [muse-ringan] $f tidak ada"; fail=1; return; }
+  grep -qi 'mode ringan' "$f" || { echo "FAIL [muse-ringan] $f: tidak menyebut mode ringan"; fail=1; }
+  grep -q '/loop' "$f" && grep -q '7 hari' "$f" || { echo "FAIL [muse-ringan] $f: batasan /loop 7 hari tidak ada"; fail=1; }
+}
+
 # Aturan 11: setiap platform di glossary punya file aturan crew/platforms/<nama>.md.
+# Konvensi nama file: kata pertama nama platform, huruf kecil ("YouTube Shorts" → youtube.md).
 rule_platform_files() {
   local p
-  for p in $(awk '/^\*\*Platform\*\*:/{f=1;next} f&&/\(/{sub(/^[^(]*\(/,"");sub(/\).*/,"");gsub(/,/,"");print tolower($0);exit}' GLOSSARY.md); do
+  while IFS= read -r p; do
+    [ -z "$p" ] && continue
     [ -f "crew/platforms/$p.md" ] || { echo "FAIL [platform-files] crew/platforms/$p.md tidak ada"; fail=1; }
-  done
+  done < <(awk '/^\*\*Platform\*\*:/{f=1;next} f&&/\(/{sub(/^[^(]*\(/,"");sub(/\).*/,"");print;exit}' GLOSSARY.md | tr ',' '\n' | awk '{print tolower($1)}')
 }
 
 # Aturan 12: PROFILE.md tidak membawa nilai made_for_kids konkret (harus placeholder; owner yang menjawab).

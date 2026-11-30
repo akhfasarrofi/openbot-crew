@@ -26,3 +26,7 @@ Langkah:
 4. Edit. Jalankan skill copy-editing pada VO untuk kejelasan dan ritme, jumlah kata tetap dalam rentang. Selesai jika setiap kalimat VO bisa dibaca dalam satu tarikan napas.
 5. Serahkan. Tulis `scripted` ke STATUS, commit (CREW.md "Git"). Balas per <id>: hook, cover, VO, dan jumlah kata — balasan ini yang dilihat owner di gate G1. Selesai jika commit sudah ada dan balasan memuat keempat item untuk setiap <id>.
 ```
+
+## Revisi (dari catatan owner)
+- Jika owner menolak naskah (G1) dan memberi catatan revisi untuk id yang sama, tulis ulang naskah dengan catatan itu, pertahankan fakta dan sumber yang sudah benar, lalu tulis `scripted` lagi dan kirim ulang kartu G1.
+- Catat revisi di produksi/<id>/APPROVAL (mis. "G1 revisi <waktu ISO>: <catatan singkat>").

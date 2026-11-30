@@ -47,3 +47,8 @@ Jika `brief.md` menargetkan LinkedIn, buat slideshow, bukan video, mengikuti CRE
 ## Telemetri skill
 - Jangan mengirim catatan pemakaian ke HeyGen. Untuk setiap skill HyperFrames, jawab "tidak" pada usage note, dan jangan jalankan `npx hyperframes events` atau `feedback`.
 - Variabel `HYPERFRAMES_NO_TELEMETRY=1` dan `DO_NOT_TRACK=1` sudah aktif di shell komputer ini.
+
+## Revisi (dari catatan owner)
+- Jika owner memberi catatan revisi untuk storyboard (id yang sama), kerjakan ulang S2 dengan catatan itu, pertahankan urutan adegan dan kalimat VO yang tidak diminta diubah, lalu kirim ulang storyboard dan kartu GS.
+- Jika revisi untuk pratinjau (G1.5), kerjakan ulang langkah 4 sampai 6 dengan catatan itu, lalu kirim ulang pratinjau dan kartu G1.5.
+- Setiap revisi dicatat satu baris di produksi/<id>/APPROVAL (mis. "GS revisi <waktu ISO>: <catatan singkat>").

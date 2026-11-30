@@ -36,3 +36,7 @@ SCHEDULE (setelah Approve G2 untuk <id> di run ini, atau baris `G2 approve` di p
 CONFIRM (setiap run FIND, sebelum langkah 1):
 1. Untuk setiap <id> berstatus `scheduled`, jalankan post_status untuk id posting di posting.json. Semua terbit → tambahkan satu baris per platform ke published.md (tanggal, <id>, platform, id posting, URL), jadikan file Drive private jika tadinya dibiarkan publik, lalu tulis `published`. Posting gagal → jalankan retry sekali, lalu laporkan. Selesai jika setiap <id> berstatus `scheduled` sudah `published` atau dilaporkan.
 ```
+
+## Revisi (dari catatan owner)
+- Jika owner menolak caption (G2) dan memberi catatan revisi untuk id yang sama, buat ulang pilihan caption dan hashtag sesuai catatan itu, lalu tulis `captioned` lagi dan kirim ulang kartu G2.
+- Catat revisi di produksi/<id>/APPROVAL (mis. "G2 revisi <waktu ISO>: <catatan singkat>").

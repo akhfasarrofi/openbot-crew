@@ -155,6 +155,12 @@ Sebelum membuat storyboard, Video Director mencari referensi visual di Pinterest
 
 Tab `Dashboard` (template, dibuat sekali): ringkasan per platform dari tab `Snapshots` lewat rumus, untuk 7 hari (posting, views, reach, likes, comments, shares, saves, rata-rata completion %), plus dua chart (views/reach/likes per platform, dan completion per platform). Tab ini hanya berisi rumus; jangan diisi manual. Angka 7 hari baru terisi setelah checkpoint `7d` masuk.
 
+## Revisi lewat chat
+Kartu persetujuan di workflow hanya punya Approve dan Deny. Deny menghentikan run, jadi revisi dilakukan lewat chat:
+1. Owner menolak kartu (Deny) dan menulis catatan revisi di chat ke Planner atau Video Director, atau ke orkestrator.
+2. Orkestrator meneruskan catatan itu ke agen pemilik langkah, dan menjalankan ulang langkah itu dari workflow (mulai dari node agen tersebut).
+3. Agen mengerjakan revisi, mencatat di APPROVAL, dan mengirim kartu baru. Revisi untuk naskah (G1) dikerjakan Writer; untuk storyboard (GS) dan pratinjau (G1.5) dikerjakan Video Director.
+
 ## Penyimpanan media
 
 Media (audio, video, gambar) hanya ada di Google Drive, diakses lewat tool Google Drive di host (Composio secara bawaan; nama tool `GOOGLEDRIVE_*` di bawah mengikuti Composio, lihat `HOSTS.md`). File teks tetap di git.

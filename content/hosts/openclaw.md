@@ -10,7 +10,7 @@ Satu agent crew = satu agent OpenClaw dengan workspace sendiri ([multi-agent](ht
    `openclaw agents add <instance>-Planner --workspace <dir> --non-interactive`
    Tiap agent punya `workspace` dan `agentDir` sendiri; jangan satu `agentDir` untuk dua agent. Workspace bukan sandbox.
 2. Tempel blok "Tempel ke instruksi agent" tiap file ke **`AGENTS.md`** di workspace agent itu, dengan `<DATA>` diganti path catatan kerja. `AGENTS.md` memuat aturan operasional dan dimuat tiap sesi. Catatan lingkungan lokal (path, alat) ditaruh di bagian `## Tools` dalam `AGENTS.md`.
-3. **`SOUL.md` hanya untuk nada dan batasan** (persona, gaya bicara, hal yang tidak boleh). Instruksi operasional tidak masuk `SOUL.md`. Ini mengoreksi pemetaan lama "blok instruksi dijadikan `SOUL.md`".
+3. **`SOUL.md` hanya untuk nada dan batasan** (kepribadian agent, gaya bicara, hal yang tidak boleh). Instruksi operasional tidak masuk `SOUL.md`. Ini mengoreksi pemetaan lama "blok instruksi dijadikan `SOUL.md`".
 4. Batas injeksi: default 20.000 karakter per file dan 60.000 total; file lebih besar dipotong. Jika blok instruksi sebuah agent melewati batas itu, ringkas isinya atau pecah sebagian ke skill workspace.
 5. Cek: `openclaw agents list --bindings`.
 

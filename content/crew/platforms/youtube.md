@@ -7,7 +7,7 @@ Sumber: help resmi YouTube (batas dan klasifikasi) dan dua agent YouTube (Shorts
 - Deskripsi: maksimal 5.000 karakter, tanpa `<` dan `>`. Kalimat pertama memuat kata kunci utama; hal terpenting ada di 2 baris pertama (itu yang tampil di preview). Pakai 1–2 kata kunci utama, sama dengan di judul. Unik per video, 2–4 kalimat. Tanpa timestamp (Short pendek). Tanpa CTA subscribe (aturan crew: tanpa CTA).
 - Hashtag: 3 di akhir deskripsi, niche dulu. YouTube menampilkan sampai 3 hashtag dari deskripsi di atas judul; lebih dari 60 hashtag membuat semuanya diabaikan. Tanpa spasi di dalam hashtag.
 - Tag (field terpisah): 5–8, campuran luas dan spesifik, termasuk ejaan keliru yang umum. Peran tag kecil untuk penemuan; jangan dijadikan fokus. Batas total 500 karakter (dari dokumentasi Tebar; belum terverifikasi dari help resmi YouTube).
-- `made_for_kids`: wajib dijawab owner sekali di wawancara setup (`PROFILE.md` → `youtube.made_for_kids`). Jangan ditebak.
+- `made_for_kids`: wajib dijawab owner sekali di wawancara setup (`PROFILE.md` → `youtube.made_for_kids`). Jangan ditebak. Selama `PROFILE.md` masih berisi placeholder `<ya|tidak>`, berhenti dan tanya owner.
 - Privasi: `public` kecuali `PROFILE.md` berisi `youtube.privacy` lain.
 - Teks layar dan suara: sama dengan TikTok. Hook terlihat di 2 detik pertama. Teks layar memuat pesan tanpa suara (membantu SEO lewat caption).
 - Batas yang perlu dicek ke platform dan posting tool: kuota upload harian per akun (lihat adapter posting).

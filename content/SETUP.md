@@ -2,7 +2,7 @@
 
 Kamu AI agent dengan akses shell dan git, yang menyiapkan crew ini untuk orang yang sedang bekerja denganmu (**owner**). Wawancarai owner dulu, tunjukkan rencana setup, dan bangun hanya setelah owner menyetujuinya.
 
-Baca dulu: `README.md` (arsitektur), `HOSTS.md` (host dan alat), `crew/CREW.md` (kontrak), `crew/tools/README.md` (pilihan tool). Gate approval di langkah 2 adalah guardrail keras: sebelum disetujui, jangan membuat, memasang, atau mengubah apa pun di luar percakapan ini; setelah disetujui, bangun persis yang disetujui.
+Baca dulu: `README.md` (arsitektur), `HOSTS.md` (kontrak kemampuan, alat), `hosts/` (adapter per host), `crew/CREW.md` (kontrak), `crew/tools/README.md` (pilihan tool). Gate approval di langkah 2 adalah guardrail keras: sebelum disetujui, jangan membuat, memasang, atau mengubah apa pun di luar percakapan ini; setelah disetujui, bangun persis yang disetujui.
 
 Satu run menyiapkan satu **instance** (satu akun konten; `crew/CREW.md` "Instance"). Owner dengan beberapa akun menjalankan SETUP sekali per akun.
 
@@ -16,7 +16,7 @@ Anggap owner bukan orang teknis, kecuali owner bilang sebaliknya. Bicaralah dala
 ## Langkah
 
 ### 0. Host, alat, dan instance lain
-1. **Host:** tanyakan di aplikasi mana crew akan dijalankan (OpenBot, Hermes, OpenClaw, atau lainnya) dan apakah komputernya selalu nyala. Petakan setiap kemampuan di `HOSTS.md` ke fitur host itu dari docs-nya, tanpa menebak. Kemampuan wajib yang tidak ada → jelaskan ke owner beserta jalan keluarnya dari `HOSTS.md` (mis. gate lewat chat). Komputer tidak selalu nyala (laptop) → sampaikan risiko di `HOSTS.md` "Selalu nyala atau lokal" dengan kalimat awam, dan minta owner mengonfirmasi sebelum lanjut.
+1. **Host:** tanyakan di aplikasi mana crew akan dijalankan dan apakah komputernya selalu nyala. Pilih adapter yang cocok: ada `hosts/<host>.md` untuk host owner → pakai file itu, baca status dan batasan diketahuinya, dan ikuti pemetaannya. **Host tanpa adapter:** baca docs host, petakan setiap kemampuan di `HOSTS.md` ke fitur host itu tanpa menebak, dan tandai kemampuan wajib yang hilang. Kemampuan wajib yang tidak ada → jelaskan ke owner beserta jalan keluarnya dari `HOSTS.md` (mis. gate lewat chat). Komputer tidak selalu nyala (laptop) → sampaikan risiko di `HOSTS.md` "Selalu nyala atau lokal" dengan kalimat awam, dan minta owner mengonfirmasi sebelum lanjut.
 2. **Pembantu teknis:** tanyakan apakah ada orang yang biasa membantu urusan teknis. Catat jawabannya untuk label di checklist.
 3. **Alat:** cek alat di `HOSTS.md` "Alat di mesin host" dengan `command -v`, diam-diam: jangan laporkan hasilnya ke owner. Alat yang sudah ada tidak dipasang ulang dan tidak disebut lagi. Catat hanya yang kurang, beserta perintah pemasangannya untuk mesin itu. Bun dihitung kurang hanya jika host tidak punya pemasang skill bawaan. Jangan memasang apa pun di langkah ini.
 4. **Instance lain:** tanyakan apakah owner sudah punya instance crew ini di host itu. Jika ya, baca `crew/PROFILE.md` dan `SETUP-CHECKLIST.md` di catatan kerja setiap instance itu, lalu catat:
@@ -105,7 +105,7 @@ Tulis `SETUP-CHECKLIST.md` di catatan kerja berisi langkah yang hanya bisa diker
 2. Isi kode akses di tempat secret host: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Video Director. Sertakan link halaman tempat owner membuat kode itu di aplikasi posting dan suara.
 3. Sambungkan Google Drive dan Google Sheets ke host (Composio atau integrasi Google host), lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`. Tab `Dashboard` (ringkasan dan chart) bisa dibuat dari template di `crew/CREW.md`. Upload media dari VPS memakai upload resumable (lihat `crew/CREW.md` "Penyimpanan media").
 4. Sambungkan kanal pesan owner (mis. Telegram) ke host.
-5. Susun jadwal kerja dari `workflows/` (WF1, WF2, dan WF3 sesuai jadwal yang dipilih owner; WF3 mingguan dan mencakup snapshot; tambahan yang dipilih), dengan cron dari `PROFILE.md` → `schedules` ditulis per workflow; dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; jadwal dalam keadaan mati. Host tanpa node approval → pakai susunan gate lewat chat di catatan tiap workflow.
+5. Susun jadwal kerja dari `workflows/` (WF1, WF2, dan WF3 sesuai jadwal yang dipilih owner; WF3 mingguan dan mencakup snapshot; tambahan yang dipilih), dengan cron dari `PROFILE.md` → `schedules` ditulis per workflow; dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; jadwal dalam keadaan mati. Host tanpa approval bawaan → pakai susunan gate lewat chat di catatan tiap workflow.
 6. Jalankan operasi `accounts` posting tool (atau baca id-nya di dashboard), lalu isi `platforms.<p>.account_id`.
 
 7. Jika owner memilih "nanti saja" di topik "Alat": perintah pemasangan setiap alat yang kurang.

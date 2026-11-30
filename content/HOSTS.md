@@ -1,6 +1,6 @@
 # HOSTS.md: menjalankan crew di host agent mana pun
 
-**Host** adalah aplikasi yang menjalankan agent crew ini: OpenBot, Hermes, OpenClaw, atau yang lain. Crew ini ditulis dalam istilah kemampuan, bukan nama produk. Agent setup (`SETUP.md`) memetakan setiap kemampuan ke fitur host yang dipakai owner.
+**Host** adalah aplikasi yang menjalankan agent crew ini. Dokumen ini adalah kontrak kemampuan yang tidak terikat host: crew ditulis dalam istilah kemampuan, bukan nama produk. Pemetaan ke fitur satu host ada di adapternya (`hosts/<host>.md`); agent setup (`SETUP.md`) memilih adapter sesuai host owner.
 
 ## Kemampuan yang dibutuhkan
 
@@ -8,26 +8,44 @@
 |---|---|---|
 | agent dengan instruksi sendiri, shell, git | 5 agent crew | tidak bisa dipakai |
 | jadwal (cron) yang memicu agent dengan pesan | WF1–WF3 | jalankan manual dengan mengirim pesan workflow ke agent |
-| gate approval manusia | G1 (naskah), GS (storyboard), G1.5 (pratinjau), G2 (caption) | gate lewat chat (di bawah) |
+| gate approval manusia (bawaan host atau lewat chat) | G1 (naskah), GS (storyboard), G1.5 (pratinjau), G2 (caption) | gate lewat chat (di bawah) |
 | kanal pesan ke owner (Telegram, WhatsApp, atau chat host) | notifikasi, kartu gate, kirim video final | tidak bisa dipakai |
 | akses Google Drive dan Google Sheets | media, analitik | Composio, atau integrasi Google lain di host; tool bernama `GOOGLEDRIVE_*` di `crew/CREW.md` disesuaikan |
 | secret sebagai environment variable | `POSTING_API_KEY`, `VOICE_API_KEY` | file env milik host yang tidak masuk git |
 | skill | skill marketingskills per agent | tempel isi `SKILL.md` ke instruksi agent |
 
-## Pemetaan host
+## Adapter host
 
-| host | instruksi agent | jadwal + gate | secret | skill | status |
-|---|---|---|---|---|---|
-| OpenBot | tempel blok "Tempel ke instruksi agent" | OpenBot Workflows: trigger jadwal, node agent, node approval ke Telegram | form kunci per agent | Settings → Skills → Local skills | rancangan rujukan; nama node dan dukungan cron belum diverifikasi |
-| OpenClaw | blok instruksi dijadikan `SOUL.md` per agent | belum diuji | belum diuji | belum diuji | belum diuji |
-| Hermes | belum diuji | belum diuji | belum diuji | belum diuji | belum diuji |
-| lainnya | — | — | — | — | agent setup membaca docs host dan mengisi baris ini di `SETUP-CHECKLIST.md` |
+Setiap host punya satu file `hosts/<host>.md` (**adapter host**, lihat `GLOSSARY.md`). Adapter baru (Hermes, OpenClaw, GrokBot, Muse, dan lainnya) cukup menambah satu file di `hosts/`, tanpa mengubah dokumen lain. Nama fitur khusus host hanya boleh muncul di adapter dan di dokumen ini; `check.sh` menjaganya.
 
-Kolom "belum diuji": agent setup memverifikasi dari docs host yang terpasang dan tidak menebak. Kemampuan wajib yang tidak ditemukan → beri tahu owner sebelum rencana setup.
+### Bagian wajib adapter
+
+Setiap adapter memuat tepat bagian berikut sebagai heading `##`, dengan nama persis:
+
+| bagian | isi |
+|---|---|
+| `## Instruksi agent` | cara membuat 5 agent dan memasang blok "Tempel ke instruksi agent" |
+| `## Jadwal` | cara membuat jadwal (cron) yang memicu agent dengan pesan workflow |
+| `## Gate` | cara gate berjalan: approval bawaan host, atau gate lewat chat (di bawah) |
+| `## Secret` | tempat menyimpan `POSTING_API_KEY` dan `VOICE_API_KEY`, dan cara mengambilnya |
+| `## Skill` | cara memasang skill dan menghubungkannya ke agent |
+| `## Status` | satu baris `status: teruji` atau `status: belum diuji`, lalu bukti atau catatan |
+| `## Batasan diketahui` | hal yang tidak jalan, belum diverifikasi, atau berbatas di host itu (mis. lisensi) |
+
+### Status
+
+- `status: teruji`: owner sudah menjalankan pemetaan itu di host asli. Saat ini hanya `hosts/openbot.md`.
+- `status: belum diuji`: pemetaan berasal dari docs atau rancangan. Agent setup memverifikasi dari docs host yang terpasang dan tidak menebak.
+
+Adapter baru mulai dari `belum diuji`. Mengubahnya menjadi `teruji` butuh bukti bahwa jadwal dan gate benar-benar jalan di host itu, dan perubahan aturan `check.sh` oleh owner.
+
+### Host tanpa adapter
+
+Agent setup membaca docs host, memetakan setiap kemampuan di tabel atas ke fitur host, dan mencatat hasilnya di `SETUP-CHECKLIST.md`. Kemampuan wajib yang tidak ditemukan → beri tahu owner sebelum rencana setup.
 
 ## Gate lewat chat
 
-Untuk host tanpa node approval: owner menyetujui dengan membalas `setuju <id>` atau `tolak <id>: alasan` di chat. Aturannya ada di `crew/CREW.md` "Gate"; susunan workflow-nya ada di catatan `workflows/1-produce.md` dan `workflows/2-publish.md`.
+Bawaan semua host kecuali host yang adapternya menyatakan approval bawaan yang teruji (ADR 0001). Owner menyetujui dengan membalas `setuju <id>` atau `tolak <id>: alasan` di chat. Aturannya ada di `crew/CREW.md` "Gate"; susunan workflow-nya ada di catatan `workflows/1-produce.md` dan `workflows/2-publish.md`.
 
 ## Selalu nyala atau lokal
 

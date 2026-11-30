@@ -140,7 +140,7 @@ Target platform tiap konten ada di `brief.md` (baris `platform:`). Satu konten b
 
 | platform | format | dibuat dengan | file di Drive `produksi/<id>/` |
 |---|---|---|---|
-| TikTok, Instagram | video 9:16 1080×1920, 80–100 detik, suara <suara> | skill `hyperframes` | `final.mp4` (Instagram: `final-instagram.mp4` jika nama akunnya beda) |
+| TikTok, Instagram, YouTube Shorts | video 9:16 1080×1920, 80–100 detik, suara <suara> | skill `hyperframes` | `final.mp4` (Instagram: `final-instagram.mp4` jika nama akunnya beda; YouTube memakai `final.mp4`, nama akun `account_names.youtube`) |
 | LinkedIn | slideshow (carousel dokumen), 6–10 slide 4:5 1080×1350, tanpa suara | skill `slideshow` (hyperframes); tiap slide diambil dengan `snapshot --at` | `linkedin/slide-01.png` … + `linkedin/slides.pdf` |
 
 - Slideshow LinkedIn memakai isi naskah yang sama (hook di slide 1, satu ide per slide, sumber di slide terakhir), palet dan maskot <maskot> yang sama, tanpa CTA. Teks layar minimal 40 px.
@@ -188,6 +188,7 @@ Kolom, berurutan (A–S):
 - `caption_start`: 60 karakter pertama caption.
 - Metrik yang tidak dilaporkan posting tool dibiarkan kosong (tidak dilaporkan bukan nol). Cakupan per tool: ringkasan kemampuan di `crew/tools/README.md`.
 - Platform yang tidak punya metrik di posting tool tidak mendapat baris.
+- YouTube Shorts masuk sheet yang sama: `platform` = `youtube`, `views`, `likes`, `comments`, `shares`, `avg_view_s` jika dilaporkan tool; `completion_pct`, `skip_rate_pct`, dan `top_traffic_source` dibiarkan kosong kecuali tool melaporkannya.
 
 ## Git
 

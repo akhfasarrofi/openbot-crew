@@ -14,6 +14,7 @@ platforms:
   tiktok:    { account_id: <account_id>, per_week: 3, post_time: "19:30", draft: false }
   instagram: { account_id: <account_id>, per_week: 3, post_time: "19:30" }
   linkedin:  { account_id: <account_id>, per_week: 3, post_time: "19:30" }
+  youtube:   { account_id: <account_id>, per_week: 3, post_time: "19:30", made_for_kids: false, privacy: public }   # opsional; made_for_kids dijawab owner di wawancara, jangan ditebak
 
 video_seconds: { min: 80, max: 100 }   # aturan owner: 1:20 sampai 1:40
 pieces_per_day: 1
@@ -27,6 +28,7 @@ account_names:   # nama akun: tidak dibacakan di VO, tidak ada CTA; LinkedIn mem
   tiktok: "@<akun>"
   instagram: "@<akun>"
   linkedin: "<nama akun>"
+  youtube: "@<channel>"
 
 preview_delivery: lampirkan preview.html ke kanal owner (chat ini), lalu minta penilaian (gate G1.5)
 caption_options: 3   # G2: tampilkan 3 pilihan caption + hashtag, owner memilih

@@ -34,6 +34,7 @@ Body request `POST /posts` maksimal 50 MB: rujuk media lewat id/path, jangan per
 - TikTok: `content_posting_method: "DIRECT_POST"` (langsung terbit) atau `"UPLOAD"` (draf ke inbox TikTok, saat `draft: true`); `privacy_level: "PUBLIC_TO_EVERYONE"`; `duet`, `stitch`, `comment`; `title` maks 90.
 - Instagram: `post_type: "post"` (satu video terbit sebagai Reel) atau `"story"`.
 - X: `who_can_reply_post: "everyone"`.
+- YouTube: `{"__type":"youtube","title":"<2–100 karakter, wajib>","type":"public|unlisted|private","selfDeclaredMadeForKids":"yes|no","tags":[{"value":"x","label":"x"}]}`; tepat satu lampiran dan harus video. Docs tidak menyebut Shorts atau flag Shorts: apakah video vertikal di bawah 3 menit tayang sebagai Short belum terverifikasi. Uji dengan satu posting sebelum dipakai.
 - LinkedIn: tidak ada pengaturan wajib untuk posting video.
 Respons: `[{postId, integration}]` → simpan per platform di `posting.json`.
 

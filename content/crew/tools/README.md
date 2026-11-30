@@ -33,6 +33,7 @@ Aturan yang wajib dinyatakan setiap adapter:
 | retry | endpoint retry | buat ulang | buat ulang |
 | post_metrics | TikTok termasuk completion + sumber traffic; Instagram termasuk skip rate; YouTube; Threads; Facebook | deret label per posting; LinkedIn personal tidak tercakup | update harian, hanya dengan key personal |
 | external_posts | ya (45 hari) | tidak | tidak |
+| YouTube Shorts | didukung, terverifikasi (video vertikal sampai 3 menit otomatis jadi Short; `title` dan `made_for_kids` wajib) | video didukung; Shorts tidak dibahas docs, belum terverifikasi | hanya di app Buffer; API belum terverifikasi |
 | metrik LinkedIn / X | tidak / tidak | tidak (personal) / sesuai docs | sebagian / belum terverifikasi |
 | draf TikTok ke aplikasi | ya | `content_posting_method: UPLOAD` | belum terverifikasi |
 | catatan biaya | paket berbayar untuk API; X bayar per posting | self-host gratis, atau paket cloud | batas key API per paket |

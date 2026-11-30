@@ -18,6 +18,8 @@ Batas file per paket: Starter 500 MB, Basic/Pro 1 GB. Batas platform juga berlak
 ## create_post
 `POST /v1/posts` dengan id akun, caption, id media, `scheduled_at` (mis. `2026-11-25T19:00:00+07:00`). Draf TikTok (`draft: true` di PROFILE.md) → pakai opsi draf Tebar yang mengirim ke aplikasi TikTok.
 
+Opsi YouTube Shorts (di `targets[].options`; kunci tak dikenal ditolak `400 invalid_options`): `title` wajib (1–100, tanpa `<` `>`), `made_for_kids` wajib (dari `PROFILE.md`, tidak ditebak), deskripsi = caption (maks 5.000), `privacy` `public|unlisted|private`, `tags` (total maks 500 karakter). Satu video per post, MP4 atau MOV; video vertikal atau persegi sampai 3 menit otomatis jadi Short. Maksimal 10 video/hari per akun Tebar. Thumbnail (`cover_media_id`): dua halaman docs bertentangan untuk Shorts, jangan dipakai.
+
 ## post_status
 `GET /v1/posts` (filter sesuai docs), cocokkan dengan id posting di `posting.json`.
 

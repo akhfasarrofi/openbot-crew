@@ -25,6 +25,8 @@ mutation { createPost(input: {
 ```
 Opsi per platform ada di `metadata` (`instagram`, `tiktok`, `linkedin`, `twitter`, …). Nama field Reel Instagram dan TikTok: belum terverifikasi, baca `PostInputMetaData` di docs sebelum pertama kali dipakai. Draf TikTok ke aplikasi: belum terverifikasi.
 
+YouTube Shorts: Buffer hanya mendukung YouTube Shorts (bukan video panjang), satu video per post, sampai 3 menit, 1:1 atau 9:16. Judul maks 100 (otomatis dari baris pertama caption), deskripsi maks 5.000, tanpa field tag (hashtag di caption), tanpa thumbnail kustom. Batas harian per channel: Free 2, berbayar tanpa email terverifikasi 5, dengan email terverifikasi 100. Dukungan API untuk channel YouTube dan cara mengisi judul lewat API: belum terverifikasi (docs API tidak menyebut YouTube). Sebelum dipakai, uji dengan satu posting; jika API menolak, posting YouTube lewat app Buffer dan tandai di `posting.json`.
+
 ## post_status
 `post(input: { id: "<id posting>" })`, atau `posts(first: 20, input: { organizationId, filter: { channelIds: [...] } })`. Nilai status: scheduled, sent → published, error → failed.
 

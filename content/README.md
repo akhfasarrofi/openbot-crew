@@ -1,6 +1,6 @@
 # content crew
 
-Template crew agent untuk owner mana pun: TikTok, Instagram, dan LinkedIn (LinkedIn sebagai slideshow carousel tanpa suara). Jalan di host agent mana pun yang punya kemampuan di `HOSTS.md` (adapter per host ada di `hosts/`), otomatis 24x7 jika host-nya selalu nyala.
+Template crew agent untuk owner mana pun: TikTok, Instagram, YouTube Shorts, dan LinkedIn (LinkedIn sebagai slideshow carousel tanpa suara). Jalan di host agent mana pun yang punya kemampuan di `HOSTS.md` (adapter per host ada di `hosts/`), otomatis 24x7 jika host-nya selalu nyala.
 
 > **Di laptop?** Jadwal hanya jalan saat laptop hidup. Konten tertunda tidak hilang, tapi jam posting bisa mundur ke slot berikutnya dan ide berita bisa basi. Untuk 24x7 pakai server/VPS. Detail: `HOSTS.md` → "Selalu nyala atau lokal".
 

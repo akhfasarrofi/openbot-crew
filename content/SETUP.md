@@ -29,13 +29,13 @@ Selesai jika host dan pemetaan kemampuannya, konfirmasi risiko (jika lokal), daf
 ### 1. Wawancara
 Tanyakan satu topik per giliran, dengan kata sehari-hari. Tawarkan pilihan bawaan yang direkomendasikan di setiap pertanyaan, dan catat setiap jawaban. Topik yang jawabannya sudah dipakai bersama di langkah 0 cukup dikonfirmasi.
 1. **Nama akun:** "Akun ini mau dinamai apa?" Turunkan `instance` (huruf kecil, tanpa spasi) dan pastikan belum dipakai instance lain.
-2. **Platform:** mana saja dari TikTok, Instagram, LinkedIn, X, berapa kali seminggu, dan jam berapa posting. Setiap akun platform hanya boleh masuk satu instance: tolak `account_id` yang sudah dipakai instance lain.
+2. **Platform:** mana saja dari TikTok, Instagram, LinkedIn, X, berapa kali seminggu, dan jam berapa posting. LinkedIn dibuat sebagai slideshow carousel tanpa suara. Setiap akun platform hanya boleh masuk satu instance: tolak `account_id` yang sudah dipakai instance lain.
 3. **Aplikasi posting:** Tebar, Postiz, atau Buffer. Jelaskan bedanya dari `crew/tools/README.md` dengan kata biasa: angka apa saja yang bisa dilaporkan, biaya per bulan, cara mengirim video. Postiz di server sendiri → minta alamatnya ke pembantu teknis.
 4. **Suara:** ElevenLabs (satu-satunya pilihan saat ini). Ajak owner memilih suara dari daftar di akun ElevenLabs-nya; `voice_id`, model, dan budget karakter kamu isi dari pilihan dan paket owner. TTS lain → butuh adapter baru (`crew/tools/README.md` "Menambah adapter"); tawarkan untuk menuliskannya, dan jelaskan bahwa adapter itu harus menghasilkan timing per karakter.
 5. **Bahasa:** bahasa konten dan bahasa pesan ke owner.
 6. **Profil kreator** (`crew/CREATOR.md`): topik, siapa penontonnya, gaya bicara, seri konten, klaim yang boleh dan tidak. Tawarkan skill `product-marketing` untuk menyusun drafnya dari postingan, naskah, atau situs owner. Minta 3–5 kalimat asli dengan gaya bicara owner sendiri.
 7. **Ide awal:** impor daftar ide yang sudah dimiliki owner, buat ide dengan skill `content-strategy` dan `marketing-ideas`, atau mulai kosong. Naskah siap yang sudah ada masuk ke `scripts/`.
-8. **Jadwal:** "Jam berapa biasanya kamu sempat buka HP untuk menyetujui naskah dan caption?" Susun `schedules` di `crew/PROFILE.md` dari jawaban itu dalam timezone owner: WF2 minimal 3 jam sebelum `post_time` paling awal, WF1 sebelum WF2. Tawarkan jadwal tambahan dari `workflows/opsional.md` (ide berita, produksi kedua per hari, cek macet terpisah) dengan kalimat biasa. Permintaan lain → susun dari `workflows/_template.md`. Ada instance lain → geser jam supaya tidak bersamaan dengan mereka (instance berbagi batas pemakaian aplikasi posting, terutama Postiz), dan pastikan total `monthly_char_budget` semua instance tidak melebihi kuota akun voice tool.
+8. **Jadwal:** "Jam berapa biasanya kamu sempat buka HP untuk menyetujui naskah dan caption?" Susun `schedules` di `crew/PROFILE.md` dari jawaban itu dalam timezone owner: WF1 berjalan Senin, Rabu, dan Jumat (bawaan 10:30) dan harus selesai sebelum WF2; WF2 harian (bawaan 13:00), caption disetujui minimal 3 jam sebelum `post_time` paling awal; WF3 Senin (bawaan 08:30) mencakup snapshot analitik. Tawarkan jadwal tambahan dari `workflows/opsional.md` (ide berita, produksi kedua per hari, cek macet terpisah) dengan kalimat biasa. Permintaan lain → susun dari `workflows/_template.md`. Ada instance lain → geser jam supaya tidak bersamaan dengan mereka (instance berbagi batas pemakaian aplikasi posting, terutama Postiz), dan pastikan total `monthly_char_budget` semua instance tidak melebihi kuota akun voice tool.
 9. **Sumber riset:** situs atau akun yang owner percaya untuk topiknya (blog resmi, berita, publikasi). Tawarkan usulan jika owner tidak tahu.
 10. **Akun pendukung:** apakah owner punya akun Google (untuk menyimpan video dan tabel angka) dan aplikasi chat yang dipakai untuk menyetujui (mis. Telegram).
 11. **Alat:** tanyakan hanya jika langkah 0 mencatat alat yang kurang; jika semuanya ada, lewati topik ini. Sebut jumlah dan gunanya dengan kalimat awam ("perlu memasang 1 alat kecil supaya crew bisa memasang keahliannya"), lalu beri pilihan:
@@ -77,7 +77,7 @@ Pasang skill dari https://github.com/coreyhaines31/marketingskills tanpa clone r
 |---|---|
 | Planner | `content-strategy`, `customer-research`, `marketing-ideas` |
 | Writer | `social`, `copywriting`, `copy-editing` |
-| Voice | — |
+| Video Director | `video-director` (utama), `huashu-motion`, `explainroo` (lihat catatan di bawah tabel) |
 | Publisher | `social` |
 | Analyst | `analytics`, `marketing-loops` |
 
@@ -87,20 +87,22 @@ Pasang skill dari https://github.com/coreyhaines31/marketingskills tanpa clone r
    - bun belum ada dan owner memilih "pasang sekalian" → tunda langkah ini ke langkah 6, setelah bun terpasang;
    - selain itu → unduh hanya folder `skills/<nama>/` tiap skill dengan `curl` dari raw GitHub ke folder skill host.
 
-   Lalu pastikan kedelapan skill terbaca oleh host.
+   Lalu pastikan semua skill terbaca oleh host.
 2. Host tanpa dukungan skill → tempel isi `SKILL.md` tiap skill ke instruksi agent yang memakainya.
 3. Skill sudah terpasang untuk instance lain → lewati 1; skill di host dipakai bersama.
 4. Hubungkan skill ke agent sesuai tabel; agent tanpa skill di tabel tidak diberi skill.
+
+Catatan: skill Video Director berasal dari repo masing-masing, bukan marketingskills. Pasang lewat pemasang skill host, atau salin folder skill-nya. Cek lisensi tiap repo sebelum dipakai. `explainroo` tidak mendukung bahasa Indonesia, jadi untuk video berbahasa Indonesia gunakan `video-director` dan `huashu-motion`.
 
 Selesai jika setiap agent punya persis skill di tabel, langkahnya sudah ada di checklist, atau ditunda ke langkah 6.
 
 ### 5. Checklist serah terima
 Tulis `SETUP-CHECKLIST.md` di catatan kerja berisi langkah yang hanya bisa dikerjakan manusia. Setiap item diberi label **bisa sendiri** atau **perlu pembantu teknis**, dan ditulis klik demi klik dengan nilai atau blok persis yang harus ditempel. Langkah khusus host diambil dari pemetaan di langkah 0. Item yang sudah dikerjakan instance lain ditulis "sudah, dari instance `<nama>`".
-1. Buat 5 agent di host dari `agents/*.md`, dinamai `<instance>-Planner`, `<instance>-Writer`, `<instance>-Voice`, `<instance>-Publisher`, `<instance>-Analyst`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path catatan kerja. Hubungkan skill sesuai tabel di langkah 4.
-2. Isi kode akses di tempat secret host: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Voice. Sertakan link halaman tempat owner membuat kode itu di aplikasi posting dan suara.
-3. Sambungkan Google Drive dan Google Sheets ke host (Composio atau integrasi Google host), lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`.
+1. Buat 5 agent di host dari `agents/*.md`, dinamai `<instance>-Planner`, `<instance>-Writer`, `<instance>-VideoDirector`, `<instance>-Publisher`, `<instance>-Analyst`, memakai blok "Tempel ke instruksi agent" dengan `<DATA>` diganti path catatan kerja. Hubungkan skill sesuai tabel di langkah 4.
+2. Isi kode akses di tempat secret host: `POSTING_API_KEY` untuk Publisher (read-write) dan Analyst (read-only jika tool menyediakannya), `VOICE_API_KEY` untuk Video Director. Sertakan link halaman tempat owner membuat kode itu di aplikasi posting dan suara.
+3. Sambungkan Google Drive dan Google Sheets ke host (Composio atau integrasi Google host), lalu bagikan folder Drive dan Sheet ke akun itu. Sheet butuh tab `Snapshots` dan baris header dari `crew/CREW.md`. Upload media dari VPS memakai upload resumable (lihat `crew/CREW.md` "Penyimpanan media").
 4. Sambungkan kanal pesan owner (mis. Telegram) ke host.
-5. Susun jadwal kerja dari `workflows/` (WF1–WF4 ditambah tambahan yang dipilih), dengan cron dari `PROFILE.md` → `schedules` ditulis per workflow; dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; jadwal dalam keadaan mati. Host tanpa node approval → pakai susunan gate lewat chat di catatan tiap workflow.
+5. Susun jadwal kerja dari `workflows/` (WF1–WF3 ditambah tambahan yang dipilih; WF3 sudah mencakup snapshot), dengan cron dari `PROFILE.md` → `schedules` ditulis per workflow; dinamai `<instance> WF1` dan seterusnya, memakai agent instance ini; jadwal dalam keadaan mati. Host tanpa node approval → pakai susunan gate lewat chat di catatan tiap workflow.
 6. Jalankan operasi `accounts` posting tool (atau baca id-nya di dashboard), lalu isi `platforms.<p>.account_id`.
 
 7. Jika owner memilih "nanti saja" di topik "Alat": perintah pemasangan setiap alat yang kurang.
@@ -110,6 +112,7 @@ Selesai jika setiap item punya label dan menyebut nilai, blok, atau link yang pe
 ### 6. Pasang alat
 Lewati langkah ini jika tidak ada alat yang kurang, atau owner memilih "nanti saja". Selain itu, pasang hanya alat yang kurang, satu per satu, lalu cek versinya:
 - bun: `curl -fsSL https://bun.sh/install | bash` (masuk ke folder user, tanpa password admin);
+- render Video Director: Node 22, Chromium, FFmpeg, dan Python 3 dengan numpy dan Pillow (paket sistem atau nvm untuk Node);
 - alat lain: package manager mesin itu (`brew`, `apt`, `winget`).
 
 Butuh password admin, atau gagal → berhenti di alat itu, dan tulis perintahnya di checklist dengan label **perlu pembantu teknis**. Jangan pernah memasang alat yang tidak ada di rencana. Pemasangan skill yang ditunda dari langkah 4 → jalankan sekarang dengan `bunx`.

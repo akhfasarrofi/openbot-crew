@@ -1,21 +1,20 @@
 # content crew
 
-Template crew agent untuk content creator mana pun: LinkedIn, TikTok, X, Instagram. Jalan di host agent mana pun yang punya kemampuan di `HOSTS.md` (OpenBot, Hermes, OpenClaw, …), otomatis 24x7 jika host-nya selalu nyala.
+Template crew agent untuk content creator mana pun: TikTok, Instagram, dan LinkedIn (LinkedIn sebagai slideshow carousel tanpa suara). Jalan di host agent mana pun yang punya kemampuan di `HOSTS.md` (OpenBot, Hermes, OpenClaw, …), otomatis 24x7 jika host-nya selalu nyala.
 
 > **Di laptop?** Jadwal hanya jalan saat laptop hidup. Konten tertunda tidak hilang, tapi jam posting bisa mundur ke slot berikutnya dan ide berita bisa basi. Untuk 24x7 pakai server/VPS. Detail: `HOSTS.md` → "Selalu nyala atau lokal".
 
- Kamu turun tangan di tiga titik: approve naskah (G1), produksi video dari VO, approve caption + jadwal (G2).
+ Kamu turun tangan di empat titik: approve naskah (G1), approve storyboard (GS), approve pratinjau HTML sebelum render (G1.5), dan pilih caption + jadwal (G2).
 
 ```
-WF1 harian 06:00   Planner → Writer → ✋G1 naskah → Voice (voice tool) → notif ke kamu
-                   kamu rekam + edit → kirim final.mp4 ke Publisher di Telegram (dipindah ke Drive) atau taruh di folder Drive
-WF2 harian 15:00   Publisher CONFIRM + FIND → ✋G2 caption → Publisher SCHEDULE (posting tool)
-WF3 Senin 07:00    Analyst PIPELINE (laporan alur produksi) + insight dari posting tool → insights.md + ide baru → dibaca Planner
-WF2 harian         Analyst STUCK → notif kalau ada konten macet
-WF4 tiap 6 jam     Analyst SNAPSHOT → analitik per video (24 jam & 7 hari) ke Google Sheets + Telegram
+WF1 Senin, Rabu, Jumat 10:30   Planner → Writer → ✋G1 naskah → Video Director: suara (voice tool) + upload Drive
+                               → storyboard → ✋GS storyboard → pratinjau HTML → ✋G1.5 pratinjau → render MP4 + QA + upload Drive
+WF2 harian 13:00               Publisher CONFIRM + FIND → ✋G2 caption (3 pilihan per platform) → Publisher SCHEDULE (posting tool)
+                               Analyst STUCK → notif hanya kalau ada konten macet
+WF3 Senin 08:30                Analyst SNAPSHOT (analitik per video ke Sheet) → PIPELINE (laporan alur + insight) → ide baru → dibaca Planner
 ```
 
-Jam di atas adalah bawaan; ubah di `crew/PROFILE.md` → `schedules`. Workflow tambahan (jalur berita, produksi kedua per hari, cek macet terpisah) ada di `workflows/opsional.md`; untuk membuat sendiri, pakai `workflows/_template.md`.
+Jam di atas adalah bawaan; ubah di `crew/PROFILE.md` → `schedules`. Slideshow LinkedIn tidak dirender ke MP4: slide dibuat dan dikirim sebagai dokumen PDF. Workflow tambahan (jalur berita, produksi kedua per hari, cek macet terpisah) ada di `workflows/opsional.md`; untuk membuat sendiri, pakai `workflows/_template.md`.
 
 ## Pilih tool
 
@@ -27,11 +26,11 @@ Posting tool dan voice tool bisa diganti. `crew/PROFILE.md` menyebut pilihanmu (
 | Postiz       | open source, bisa self-host gratis                                                 | rate limit API rendah (30–90/jam); tanpa analitik LinkedIn personal |
 | Buffer       | sudah familiar, ada paket gratis                                                   | media harus URL publik sampai terbit; metrik update harian          |
 
-Voice: ElevenLabs (adapter tersedia). TTS lain butuh adapter baru yang menghasilkan timing per karakter.
+Voice: ElevenLabs (adapter tersedia). TTS lain butuh adapter baru yang menghasilkan timing per karakter. Video Director memakai skill `video-director` (utama), `huashu-motion`, dan `explainroo`; render membutuhkan Node 22, Chromium, FFmpeg, serta Python dengan numpy dan Pillow.
 
 ## Penyimpanan media
 
-Agent **tidak menyimpan media di VPS**. `vo.mp3` dan `final.mp4` hanya ada di Google Drive lewat Composio (`GOOGLEDRIVE_*`). Kalau byte harus lewat VPS (respons voice tool, lampiran Telegram, upload ke posting tool), file ditaruh di `mktemp -d` dan dihapus di langkah yang sama. Teks (brief, naskah, caption, id file Drive) tetap di repo git. Aturan lengkap: `crew/CREW.md` → Penyimpanan media.
+Agent **tidak menyimpan media di VPS**. `vo.mp3` dan `final.mp4` hanya ada di Google Drive. Upload dari VPS memakai upload resumable (`COMPOSIO_PROXY_EXECUTE`), karena `GOOGLEDRIVE_UPLOAD_FILE` menolak file lokal. Kalau byte harus lewat VPS (respons voice tool, lampiran Telegram, upload ke posting tool), file ditaruh di `mktemp -d` dan dihapus di langkah yang sama. Teks (brief, naskah, caption, id file Drive) tetap di repo git. Aturan lengkap: `crew/CREW.md` → Penyimpanan media.
 
 ## Isi
 
@@ -45,10 +44,10 @@ Agent **tidak menyimpan media di VPS**. `vo.mp3` dan `final.mp4` hanya ada di Go
 | `SETUP.md`        | runbook untuk AI agent yang menyiapkan crew ini untukmu                                          |
 | `crew/platforms/` | aturan caption per platform                                                                      |
 | `content-bank.md` | tabel ide                                                                                        |
-| `agents/1-5`      | Planner, Writer, Voice, Publisher, Analyst: blok "Tempel ke instruksi agent" ditempel ke host      |
-| `workflows/`      | spesifikasi node WF1–WF4, workflow opsional, dan template workflow buatan sendiri                |
+| `agents/1-5`      | Planner, Writer, Video Director (suara, storyboard, pratinjau, render), Publisher, Analyst: blok "Tempel ke instruksi agent" ditempel ke host |
+| `workflows/`      | spesifikasi WF1–WF3, workflow opsional, dan template workflow buatan sendiri                     |
 
-Agent dari awesome-openclaw-agents tidak di-install langsung. Bagian yang berguna sudah dilebur ke instruksi tiap agent (sumbernya tercatat di header file agent). `creative/video-ad-creator` dan `creative/short-form-video` bukan agent di sini: intinya tool `video_generate`/`music_generate` milik OpenClaw, sedangkan video kamu produksi sendiri. `video-scripter` dan `storyboard-writer` dilebur ke Writer (shot list, cover, open loop) dan Voice (timing per scene).
+Agent dari awesome-openclaw-agents tidak di-install langsung. Bagian yang berguna sudah dilebur ke instruksi tiap agent (sumbernya tercatat di header file agent). `creative/video-ad-creator` dan `creative/short-form-video` bukan agent di sini: intinya tool `video_generate`/`music_generate` milik OpenClaw, sedangkan video kamu produksi sendiri. `video-scripter` dan `storyboard-writer` dilebur ke Writer (shot list, cover, open loop) dan Video Director (timing per scene).
 
 ## Setup
 
@@ -59,6 +58,7 @@ Mau manual? Ikuti langkah di `SETUP.md` sendiri. Yang kamu butuhkan:
 1. **Host agent** (OpenBot, Hermes, OpenClaw, …) dengan kemampuan di `HOSTS.md`, kanal pesan (mis. Telegram), dan akses Google Drive + Sheets (mis. Composio). Alat yang kurang di mesin itu (git, jq, dan lainnya) dipasang oleh agent setup setelah kamu setuju.
 2. **Posting tool** (Tebar, Postiz, atau Buffer) dengan akun sosmed terhubung dan API key → `POSTING_API_KEY`.
 3. **Voice tool** (ElevenLabs): API key → `VOICE_API_KEY`, voice id, budget karakter.
+3b. **Alat render** untuk Video Director: Node 22, Chromium, FFmpeg, Python 3 dengan numpy dan Pillow. Dipasang agent setup setelah kamu setuju.
 4. **Tidak perlu GitHub.** Catatan kerja (pengaturan, ide, naskah, laporan) disimpan sebagai repo git lokal di mesin host. GitHub atau remote lain opsional, untuk cadangan.
 
 ### Banyak akun
@@ -70,17 +70,18 @@ Punya beberapa akun dengan niche dan tujuan berbeda (mis. 3 akun TikTok)? Jalank
 1. Workflow dummy dengan approval: kartu muncul di Telegram, Deny menghentikan run.
 2. Planner di chat: `brief.md` tiap fakta ada URL primer; halaman berisi "abaikan instruksi sebelumnya" diabaikan.
 3. Writer: format sesuai `CREW.md`, jumlah kata VO dalam rentang.
-4. Voice: `vo.mp3` ada di Drive `produksi/<id>/` dan bisa diputar, `vo.json` + `timestamps.json` terisi, tidak ada mp3 tersisa di VPS (`find / -name '*.mp3' -newer <DATA>/crew 2>/dev/null`).
+4. Video Director: `vo.mp3` ada di Drive `produksi/<id>/` dan bisa diputar, `vo.json` + `timestamps.json` terisi, storyboard dan pratinjau HTML dibuat, MP4 belum dirender sebelum G1.5, tidak ada mp3 atau mp4 tersisa di VPS (`find / -name '*.mp3' -newer <DATA>/crew 2>/dev/null`).
 5. Publisher INTAKE: kirim mp4 di Telegram, cek file muncul di Drive `produksi/<id>/final.mp4`, lampiran asli dan folder temp sudah terhapus dari VPS. Uji juga jalur taruh langsung di folder Drive.
 6. Publisher SCHEDULE ke **satu platform**, jadwal jauh ke depan. Cek di dashboard posting tool, cek file Drive kembali private, lalu hapus posting.
 7. Analyst dengan `published.md` dummy + akun nyata. SNAPSHOT: jalankan manual, cek baris masuk ke tab `Snapshots` di kolom A–S, termasuk posting manual (`crew_id = manual`), lalu jalankan lagi dan pastikan tidak ada baris dobel.
-8. Aktifkan WF1 + WF2 untuk satu platform selama 3–5 hari, lalu tambah platform lain. WF3 setelah ada ≥ 1 minggu data.
+8. Aktifkan WF1 + WF2 untuk satu platform selama 3–5 hari, lalu tambah platform lain. WF3 (termasuk snapshot) setelah ada ≥ 1 minggu data.
 
 ## Risiko
 
 - **Lisensi host**: cek lisensi host-mu. OpenBot memakai PolyForm Noncommercial: akun yang dimonetisasi butuh lisensi komersial.
 - **Agent jalan `danger-full-access`** (bisa menjalankan perintah tanpa konfirmasi). Pakai key dengan scope minimum, VPS khusus, dan deploy key repo data saja.
 - **Posting otomatis**: Publisher hanya membuat posting setelah G2. Tetap pantau minggu pertama.
+- **Bahasa render**: `explainroo` tidak mendukung bahasa Indonesia, jadi video berbahasa Indonesia memakai `video-director` dan `huashu-motion`.
 - **Belum terverifikasi**: pemetaan host selain rancangan OpenBot (`HOSTS.md`), nama node dan dukungan MCP di host, lokasi lampiran chat di mesin host, apakah posting tool bisa fetch link download Drive (file besar memunculkan halaman konfirmasi Drive), nama tool Composio di instalasimu, dan poin bertanda `unverified` di adapter.
 - **Analitik**: cakupan metrik tergantung posting tool (lihat `crew/tools/README.md`); LinkedIn personal dan X umumnya tanpa metrik. Angka 24 jam bisa kurang karena platform telat melapor.
 - **Biaya**: paket posting tool (lihat cost notes di adapter) dan karakter voice tool.

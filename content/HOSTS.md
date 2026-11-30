@@ -18,7 +18,7 @@
 
 | host | instruksi agent | jadwal + gate | secret | skill | status |
 |---|---|---|---|---|---|
-| OpenBot | tempel blok "Tempel ke instruksi agent" | Workflows: trigger jadwal, node agent, node approval ke Telegram | form kunci per agent | Settings → Skills → Local skills | rancangan rujukan; nama node dan dukungan cron belum diverifikasi |
+| OpenBot | tempel blok "Tempel ke instruksi agent" | OpenBot Workflows: trigger jadwal, node agent, node approval ke Telegram | form kunci per agent | Settings → Skills → Local skills | rancangan rujukan; nama node dan dukungan cron belum diverifikasi |
 | OpenClaw | blok instruksi dijadikan `SOUL.md` per agent | belum diuji | belum diuji | belum diuji | belum diuji |
 | Hermes | belum diuji | belum diuji | belum diuji | belum diuji | belum diuji |
 | lainnya | — | — | — | — | agent setup membaca docs host dan mengisi baris ini di `SETUP-CHECKLIST.md` |

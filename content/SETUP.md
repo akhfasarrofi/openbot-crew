@@ -1,4 +1,4 @@
-# SETUP.md: siapkan content crew untuk seorang kreator
+# SETUP.md: siapkan content crew untuk seorang owner
 
 Kamu AI agent dengan akses shell dan git, yang menyiapkan crew ini untuk orang yang sedang bekerja denganmu (**owner**). Wawancarai owner dulu, tunjukkan rencana setup, dan bangun hanya setelah owner menyetujuinya.
 
@@ -33,7 +33,7 @@ Tanyakan satu topik per giliran, dengan kata sehari-hari. Tawarkan pilihan bawaa
 3. **Aplikasi posting:** Tebar, Postiz, atau Buffer. Jelaskan bedanya dari `crew/tools/README.md` dengan kata biasa: angka apa saja yang bisa dilaporkan, biaya per bulan, cara mengirim video. Postiz di server sendiri → minta alamatnya ke pembantu teknis.
 4. **Suara:** ElevenLabs (satu-satunya pilihan saat ini). Ajak owner memilih suara dari daftar di akun ElevenLabs-nya; `voice_id`, model, dan budget karakter kamu isi dari pilihan dan paket owner. TTS lain → butuh adapter baru (`crew/tools/README.md` "Menambah adapter"); tawarkan untuk menuliskannya, dan jelaskan bahwa adapter itu harus menghasilkan timing per karakter.
 5. **Bahasa:** bahasa konten dan bahasa pesan ke owner.
-6. **Profil kreator** (`crew/CREATOR.md`): topik, siapa penontonnya, gaya bicara, seri konten, klaim yang boleh dan tidak. Tawarkan skill `product-marketing` untuk menyusun drafnya dari postingan, naskah, atau situs owner. Minta 3–5 kalimat asli dengan gaya bicara owner sendiri.
+6. **Profil niche** (`crew/NICHE.md`): topik, siapa penontonnya, gaya bicara, seri konten, klaim yang boleh dan tidak. Tawarkan skill `product-marketing` untuk menyusun drafnya dari postingan, naskah, atau situs owner. Minta 3–5 kalimat asli dengan gaya bicara owner sendiri.
 7. **Ide awal:** impor daftar ide yang sudah dimiliki owner, buat ide dengan skill `content-strategy` dan `marketing-ideas`, atau mulai kosong. Naskah siap yang sudah ada masuk ke `scripts/`.
 8. **Jadwal:** "Jam berapa biasanya kamu sempat buka HP untuk menyetujui naskah dan caption?" Susun `schedules` di `crew/PROFILE.md` dari jawaban itu dalam timezone owner: WF1 berjalan (bawaan Senin, Rabu, Jumat 10:30; boleh setiap hari) dan sebaiknya selesai sebelum WF2; WF2 (bawaan Senin, Rabu, Jumat 14:00; boleh setiap hari atau jam lain), caption disetujui minimal 3 jam sebelum `post_time` paling awal; WF3 (bawaan Senin 08:30) mencakup snapshot analitik. Tanyakan ke owner jadwal mana yang cocok, lalu tulis di `PROFILE.md`. Tawarkan jadwal tambahan dari `workflows/opsional.md` (ide berita, produksi kedua per hari, cek macet terpisah) dengan kalimat biasa. Permintaan lain → susun dari `workflows/_template.md`. Ada instance lain → geser jam supaya tidak bersamaan dengan mereka (instance berbagi batas pemakaian aplikasi posting, terutama Postiz), dan pastikan total `monthly_char_budget` semua instance tidak melebihi kuota akun voice tool.
 9. **Sumber riset:** situs atau akun yang owner percaya untuk topiknya (blog resmi, berita, publikasi). Tawarkan usulan jika owner tidak tahu.
@@ -42,7 +42,7 @@ Tanyakan satu topik per giliran, dengan kata sehari-hari. Tawarkan pilihan bawaa
     - "Pasang sekalian di akhir setup" (disarankan);
     - "Nanti saja, tulis di daftar langkah".
 
-Selesai jika setiap field di `crew/PROFILE.md` dan `crew/CREATOR.md` sudah punya jawaban, sudah kamu putuskan, atau ditandai "nanti" secara eksplisit.
+Selesai jika setiap field di `crew/PROFILE.md` dan `crew/NICHE.md` sudah punya jawaban, sudah kamu putuskan, atau ditandai "nanti" secara eksplisit.
 
 ### 2. Rencana setup (gate approval)
 Tunjukkan satu ringkasan dalam dua bagian.
@@ -64,7 +64,7 @@ Selesai jika owner menyetujui secara eksplisit. Ada permintaan perubahan → kem
 ### 3. Buat catatan kerja
 1. Buat repo git lokal di mesin host untuk instance ini (satu per instance, jangan memakai milik instance lain), tanpa remote. Tambahkan remote (mis. GitHub privat) hanya jika owner atau pembantu teknisnya memintanya. Folder Drive juga satu per instance; Sheet analitik boleh sendiri atau dipakai bersama instance lain (kolom `account` membedakan barisnya).
 2. Salin `crew/` dengan hanya adapter yang dipilih di `crew/tools/` (tetap sertakan `crew/tools/README.md`), lalu `content-bank.md`.
-3. Isi `crew/PROFILE.md` dan `crew/CREATOR.md` dari hasil wawancara. Isi `content-bank.md` (hapus baris placeholder). Taruh naskah siap di `scripts/`.
+3. Isi `crew/PROFILE.md` dan `crew/NICHE.md` dari hasil wawancara. Isi `content-bank.md` (hapus baris placeholder). Taruh naskah siap di `scripts/`.
 4. Buat `published.md`, `insights.md`, `pipeline-report.md`, `analytics-ledger.md` kosong, dan `.gitignore` berisi `*.mp3`, `*.mp4`, `*.mov`, `*.wav`, `raw/`.
 5. Commit, lalu push jika ada remote.
 
@@ -114,7 +114,7 @@ Selesai jika setiap item punya label dan menyebut nilai, blok, atau link yang pe
 
 ### 6. Pasang alat
 Lewati langkah ini jika tidak ada alat yang kurang, atau owner memilih "nanti saja". Selain itu, pasang hanya alat yang kurang, satu per satu, lalu cek versinya:
-- bun: `curl -fsSL https://bun.sh/install | bash` (masuk ke folder user, tanpa password admin);
+- bun: `curl -fsSL https://bun.sh/install | bash` (masuk ke folder home, tanpa password admin);
 - render Video Director: Node 22, Chromium, FFmpeg, dan Python 3 dengan numpy dan Pillow (paket sistem atau nvm untuk Node);
 - alat lain: package manager mesin itu (`brew`, `apt`, `winget`).
 

@@ -8,7 +8,7 @@ Semua pekerjaan ada di `<DATA>`, repo git privat di VPS (path-nya diatur di `cre
 
 ```
 <DATA>/
-  crew/                 salinan CREW, CREATOR, PROFILE, platforms/, tools/ yang sudah diisi
+  crew/                 salinan CREW, NICHE, PROFILE, platforms/, tools/ yang sudah diisi
   content-bank.md       tabel ide (Planner + Analyst menambah, Planner memilih)
   scripts/              naskah siap milik owner, format bebas, dirujuk kolom `script` di bank
   published.md          satu baris per posting yang tayang (Publisher)
@@ -79,7 +79,7 @@ Judul bagian (`## Hook`, `## VO`, dan seterusnya) adalah penanda format: tulis p
 
 ```markdown
 # <judul>
-series: <nama seri dari CREATOR.md>
+series: <nama seri dari NICHE.md>
 target_seconds: <80-100>
 
 ## Hook
@@ -109,7 +109,7 @@ Batas kata untuk `## VO`: `target_seconds × 2,3` kata (sekitar 140 kata/menit),
 
 Durasi konten: minimal 80 detik (1:20), maksimal 100 detik (1:40), jadi `target_seconds` 80–100 dan VO sekitar 165–253 kata. Durasi suara dan video final juga harus masuk rentang itu; jika di luar, laporkan ke owner.
 
-**Hook** wajib dimulai dari satu kebingungan atau kekhawatiran nyata target penonton (CREATOR.md → Audiens), bukan dari nama tool atau fitur.
+**Hook** wajib dimulai dari satu kebingungan atau kekhawatiran nyata target penonton (NICHE.md → Audiens), bukan dari nama tool atau fitur.
 
 ## Kepemilikan file
 

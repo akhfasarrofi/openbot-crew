@@ -6,7 +6,7 @@ Template tim agent yang memproduksi dan menerbitkan konten sosial media untuk sa
 
 **Owner**:
 Manusia pemilik akun dan keputusan akhir. Satu-satunya yang menyetujui gate.
-_Avoid_: Creator, pengguna, klien, user
+_Avoid_: Creator, kreator, pengguna, klien, user
 
 **Crew**:
 Kumpulan agent dan workflow di folder ini yang bekerja untuk satu owner.
@@ -45,7 +45,7 @@ Tahap satu konten di alur produksi, dicatat per `<id>` dan menentukan agent mana
 _Avoid_: State, fase
 
 **Profil niche**:
-Dokumen tentang topik, suara, dan gaya konten owner. Menggantikan nama lama `CREATOR.md`.
+Dokumen tentang topik, suara, dan gaya konten owner. Disimpan di `crew/NICHE.md`, menggantikan nama lama `CREATOR.md`.
 _Avoid_: Creator profile, persona
 
 **Modul opsional**:

@@ -1,4 +1,4 @@
-# CREATOR.md: siapa pemilik konten ini
+# NICHE.md: siapa pemilik konten ini
 
 Isi setiap `<...>`. Planner, Writer, dan Publisher membaca file ini sebelum setiap run.
 

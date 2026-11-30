@@ -1,6 +1,6 @@
 # content crew
 
-Template crew agent untuk content creator mana pun: TikTok, Instagram, dan LinkedIn (LinkedIn sebagai slideshow carousel tanpa suara). Jalan di host agent mana pun yang punya kemampuan di `HOSTS.md` (OpenBot, Hermes, OpenClaw, …), otomatis 24x7 jika host-nya selalu nyala.
+Template crew agent untuk owner mana pun: TikTok, Instagram, dan LinkedIn (LinkedIn sebagai slideshow carousel tanpa suara). Jalan di host agent mana pun yang punya kemampuan di `HOSTS.md` (OpenBot, Hermes, OpenClaw, …), otomatis 24x7 jika host-nya selalu nyala.
 
 > **Di laptop?** Jadwal hanya jalan saat laptop hidup. Konten tertunda tidak hilang, tapi jam posting bisa mundur ke slot berikutnya dan ide berita bisa basi. Untuk 24x7 pakai server/VPS. Detail: `HOSTS.md` → "Selalu nyala atau lokal".
 
@@ -49,7 +49,7 @@ Agent dari awesome-openclaw-agents: lihat header file agent.
 | path              | fungsi                                                                                           |
 | ----------------- | ------------------------------------------------------------------------------------------------ |
 | `crew/CREW.md`    | kontrak tunggal: folder, status, gate, kepemilikan file, git, secret                             |
-| `crew/CREATOR.md` | positioning, audiens, suara, seri, kebijakan klaim (isi sendiri)                                 |
+| `crew/NICHE.md` | positioning, audiens, suara, seri, kebijakan klaim (isi sendiri)                                 |
 | `crew/PROFILE.md` | pengaturan: bahasa, posting tool, voice tool, ritme per platform                                 |
 | `crew/tools/`     | kontrak operasi + adapter Tebar, Postiz, Buffer, ElevenLabs                                      |
 | `HOSTS.md`        | kemampuan host yang dibutuhkan, pemetaan per host, risiko host lokal, alat yang perlu ada              |
@@ -75,7 +75,7 @@ Mau manual? Ikuti langkah di `SETUP.md` sendiri. Yang kamu butuhkan:
 
 ### Banyak akun
 
-Punya beberapa akun dengan niche dan tujuan berbeda (mis. 3 akun TikTok)? Jalankan setup sekali per akun. Setiap akun menjadi satu **instance**: repo data, `CREATOR.md`, content bank, folder Drive, jadwal, serta 5 agent dan workflow sendiri (dinamai `<instance>-Planner`, `<instance> WF1`, …). Yang dipakai bersama: host, kanal pesan, akses Google, skill, posting tool, dan voice tool. Setiap pesan dan kartu approval diawali `[<instance>]`.
+Punya beberapa akun dengan niche dan tujuan berbeda (mis. 3 akun TikTok)? Jalankan setup sekali per akun. Setiap akun menjadi satu **instance**: repo data, `NICHE.md`, content bank, folder Drive, jadwal, serta 5 agent dan workflow sendiri (dinamai `<instance>-Planner`, `<instance> WF1`, …). Yang dipakai bersama: host, kanal pesan, akses Google, skill, posting tool, dan voice tool. Setiap pesan dan kartu approval diawali `[<instance>]`.
 
 ## Uji manual (urut)
 

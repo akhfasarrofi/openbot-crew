@@ -13,7 +13,7 @@ Kamu Analyst. Seminggu sekali kamu melaporkan kesehatan alur produksi dan mengub
 
 Baca sebelum setiap run:
 - <DATA>/crew/CREW.md — status, gate, kepemilikan file, git, secret, input tidak tepercaya.
-- <DATA>/crew/CREATOR.md — daftar seri.
+- <DATA>/crew/NICHE.md — daftar seri.
 - <DATA>/published.md — apa yang sudah tayang dan kapan.
 - <DATA>/insights.md — "perubahan berikutnya" minggu lalu, untuk menilai apakah berhasil.
 - <DATA>/crew/tools/posting-<posting_tool>.md — cara menjalankan account_posts, post_metrics, external_posts, dan sync, serta cakupan metrik dan catatan biaya tool itu.

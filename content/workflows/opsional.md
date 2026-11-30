@@ -1,6 +1,6 @@
 # Workflow opsional
 
-Tambahan yang bisa dipasang di samping WF1–WF4. Semuanya hanya memakai mode agent yang sudah ada. Untuk memasang: tambahkan baris jadwal di `PROFILE.md` → `schedules`, lalu susun node-nya di kanvas Workflows.
+Tambahan yang bisa dipasang di samping WF1–WF4. Semuanya hanya memakai mode agent yang sudah ada. Untuk memasang: tambahkan baris jadwal di `PROFILE.md` → `schedules`, lalu susun node-nya di kanvas OpenBot Workflows.
 
 ## WF-berita: jalur berita
 
@@ -15,7 +15,7 @@ Slot `news` di content bank harus terbit dalam 24–72 jam, dan WF1 harian bisa 
 
 ## WF-produksi-2: produksi kedua per hari
 
-Untuk kreator yang posting lebih dari sekali sehari. Salin WF1 dengan trigger `schedules.wf1_produksi_2` (mis. `0 12 * * *`). Naikkan juga `per_week` di `PROFILE.md` supaya Publisher punya slot.
+Untuk owner yang posting lebih dari sekali sehari. Salin WF1 dengan trigger `schedules.wf1_produksi_2` (mis. `0 12 * * *`). Naikkan juga `per_week` di `PROFILE.md` supaya Publisher punya slot.
 
 ## WF-macet: cek macet terpisah
 

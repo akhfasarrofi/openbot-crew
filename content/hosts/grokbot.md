@@ -6,7 +6,7 @@ Memetakan kemampuan di `HOSTS.md` ke fitur Grok Bot (xAI). Fakta dari dokumentas
 
 Mode: **penuh dengan batasan.** Dua syarat terverifikasi di docs:
 - Jadwal: routine terjadwal ada, dibuat lewat chat dengan bahasa natural ([skills-routines-and-automations](https://docs.x.ai/grok-bot/skills-routines-and-automations.md)).
-- Shell: tiap user punya persistent cloud computer dengan browser, command line, dan filesystem di `/workspace` ([computer-and-apps](https://docs.x.ai/grok-bot/computer-and-apps.md)).
+- Shell: tiap owner punya persistent cloud computer dengan browser, command line, dan filesystem di `/workspace` ([computer-and-apps](https://docs.x.ai/grok-bot/computer-and-apps.md)).
 
 Batasan di bawah (gate, instruksi, git/curl/jq) membuat sebagian langkah tetap manual atau perlu verifikasi. Jika owner tidak punya paket yang memenuhi syarat, atau routine tidak jalan, pakai mode manual (bagian "Jadwal").
 

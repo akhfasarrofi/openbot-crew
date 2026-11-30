@@ -9,7 +9,7 @@ Template crew agent untuk content creator mana pun: TikTok, Instagram, dan Linke
 ```
 WF1 Senin, Rabu, Jumat 10:30   Planner → Writer → ✋G1 naskah → Video Director: suara (voice tool) + upload Drive
                                → storyboard → ✋GS storyboard → pratinjau HTML → ✋G1.5 pratinjau → render MP4 + QA + upload Drive
-WF2 harian 13:00               Publisher CONFIRM + FIND → ✋G2 caption (3 pilihan per platform) → Publisher SCHEDULE (posting tool)
+WF2 Senin, Rabu, Jumat 14:00   Publisher CONFIRM + FIND → ✋G2 caption (3 pilihan per platform) → Publisher SCHEDULE (posting tool)
                                Analyst STUCK → notif hanya kalau ada konten macet
 WF3 Senin 08:30                Analyst SNAPSHOT (analitik per video ke Sheet) → PIPELINE (laporan alur + insight) → ide baru → dibaca Planner
 ```

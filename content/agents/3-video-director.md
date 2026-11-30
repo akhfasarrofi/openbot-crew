@@ -43,3 +43,7 @@ Langkah 7 sampai 9 (render; jalan untuk STATUS `preview-approved`):
 
 ## LinkedIn: slideshow
 Jika `brief.md` menargetkan LinkedIn, buat slideshow, bukan video, mengikuti CREW.md "Format per platform": skill `slideshow` (hyperframes), 6–10 slide 4:5 1080×1350, isi dari script.md (hook di slide 1, satu ide per slide, sumber di slide terakhir), maskot <maskot>, tanpa CTA, tanpa suara. Storyboard (GS) dan pratinjau (G1.5) memuat slideshow ini. Setelah G1.5 disetujui: `snapshot --at` tiap slide → PNG + gabung jadi `slides.pdf` di folder sementara, upload ke Drive `produksi/<id>/linkedin/`, hapus folder sementara, catat id file di `produksi/<id>/linkedin/slides.json`. Jangan pernah render slideshow ke MP4.
+
+## Telemetri skill
+- Jangan mengirim catatan pemakaian ke HeyGen. Untuk setiap skill HyperFrames, jawab "tidak" pada usage note, dan jangan jalankan `npx hyperframes events` atau `feedback`.
+- Variabel `HYPERFRAMES_NO_TELEMETRY=1` dan `DO_NOT_TRACK=1` sudah aktif di shell komputer ini.

@@ -93,7 +93,9 @@ Pasang skill dari https://github.com/coreyhaines31/marketingskills tanpa clone r
 3. Skill sudah terpasang untuk instance lain → lewati 1; skill di host dipakai bersama.
 4. Hubungkan skill ke agent sesuai tabel; agent tanpa skill di tabel tidak diberi skill.
 
-Catatan: skill Video Director dan slideshow berasal dari repo masing-masing, bukan marketingskills. `hyperframes` adalah skill render HTML (dipakai untuk storyboard dan slideshow). Sumber dan lisensi tiap skill tercantum di README. Pasang lewat pemasang skill host, atau salin folder skill-nya. Cek lisensi tiap repo sebelum dipakai. `explainroo` tidak mendukung bahasa Indonesia, jadi untuk video berbahasa Indonesia gunakan `video-director` dan `huashu-motion`.
+Catatan: skill Video Director berasal dari repo masing-masing, bukan marketingskills. `hyperframes` dan `slideshow` berasal dari https://github.com/heygen-com/hyperframes (Apache 2.0). Pasang kedua skill itu saja.
+
+**Jangan pasang `hyperframes-cli` tanpa persetujuan owner.** Skill itu meminta izin untuk mengirim catatan pemakaian ke HeyGen, yang bisa terhubung ke akun owner. Jika owner tidak setuju, `hyperframes` dan `slideshow` tetap bisa dipakai. Sumber dan lisensi tiap skill tercantum di README. Pasang lewat pemasang skill host, atau salin folder skill-nya. Cek lisensi tiap repo sebelum dipakai. `explainroo` tidak mendukung bahasa Indonesia, jadi untuk video berbahasa Indonesia gunakan `video-director` dan `huashu-motion`.
 
 Selesai jika setiap agent punya persis skill di tabel, langkahnya sudah ada di checklist, atau ditunda ke langkah 6.
 

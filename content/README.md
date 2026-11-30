@@ -40,6 +40,7 @@ Beberapa skill dan agent berasal dari repo lain dan tetap pada lisensinya masing
 - `huashu-motion` (https://github.com/alchaincyf/huashu-motion): MIT. Karakter "bean Huashu" di dalamnya dikecualikan dan tidak berlisensi MIT untuk pemakaian lain.
 - `explainroo` (https://github.com/vincentsch/explainroo): MIT.
 - Skill pemasaran dari https://github.com/coreyhaines31/marketingskills
+- `hyperframes` dan `slideshow` dari https://github.com/heygen-com/hyperframes (Apache 2.0). Skill `hyperframes-cli` di repo yang sama mengirim catatan pemakaian ke HeyGen, dan catatan itu bisa terhubung ke akun. Jangan pasang `hyperframes-cli` tanpa persetujuan owner; lihat `SETUP.md`.
 
 Agent dari awesome-openclaw-agents: lihat header file agent.
 

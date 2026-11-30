@@ -125,7 +125,14 @@ rule_role_map() {
   done
 }
 
+# Aturan 11: setiap platform di glossary punya file aturan crew/platforms/<nama>.md.
+rule_platform_files() {
+  local p
+  for p in $(awk '/^\*\*Platform\*\*:/{f=1;next} f&&/\(/{sub(/^[^(]*\(/,"");sub(/\).*/,"");gsub(/,/,"");print tolower($0);exit}' GLOSSARY.md); do
+    [ -f "crew/platforms/$p.md" ] || { echo "FAIL [platform-files] crew/platforms/$p.md tidak ada"; fail=1; }
+  done
+}
 
-RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan)
+RULES=(rule_avoid_terms rule_host_workflows rule_optional_modules rule_host_terms rule_adapter_sections rule_only_openbot_teruji rule_no_wf4 rule_neutral_profile rule_role_map rule_muse_ringan rule_platform_files)
 for r in "${RULES[@]}"; do $r; done
 if [ $fail = 0 ]; then echo "OK: semua aturan lulus"; else exit 1; fi
